@@ -45,20 +45,24 @@
   --accent:                 var(--primitive-orange-500);
   --accent-soft:            var(--primitive-orange-900);
   --accent-ink:             var(--primitive-orange-400);
-  --accent-on:              #ffffff;
+  --accent-on:              var(--primitive-slate-950);
   --accent-alt:             var(--primitive-cyan-400);
   --accent-alt-soft:        var(--primitive-cyan-900);
 
-  /* Algorithmic & State tokens */
+  /* Algorithmic, State & Chart Series tokens */
   --state-idle:             var(--primitive-slate-700);
   --state-candidate:        var(--primitive-cyan-400);
   --state-active:           var(--primitive-orange-500);
   --state-committed:        var(--primitive-emerald-400);
   --state-rejected:         var(--primitive-rose-500);
+  --series-1:               #ff7a4d;
+  --series-2:               #60a5fa;
+  --series-3:               #34d399;
 
   /* Typography tokens */
-  --font-display:           'Archivo Black', sans-serif;
-  --font-primary:           'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-display:           'Archivo Black', "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-display-weight:    400;
+  --font-primary:           'Space Grotesk', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
   --font-mono:              "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
   --font-code:              var(--font-mono);
 

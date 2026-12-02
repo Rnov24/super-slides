@@ -1,7 +1,7 @@
 # Super Slides Core Deck Engine & Architecture
 
 * **Author:** @team
-* **Status:** Proposed
+* **Status:** Superseded (by `0002-super-slides-skill-specification.md` and the single-file `DeckEngine` runtime in `templates/deck-skeleton.html`)
 * **Date:** 2026-11-13
 
 --------------------------------------------------------------------------------

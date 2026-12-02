@@ -23,7 +23,7 @@ npx skills ls -g
 `super-slides` enforces a strict dual-modality interaction boundary:
 
 - **Macro Deck Navigation (Keyboard and Touch)**: Horizontal slide translations and fragment reveals are controlled exclusively through keyboard shortcuts and touch swipe gestures.
-- **Micro In-Slide Interactivity (Pointer / Mouse)**: The 1920x1080 slide canvas is reserved entirely for internal element interactions (bento card hover lift, tabbed inspections, SVG node highlights).
+- **Micro In-Slide Interactivity (Pointer / Mouse)**: The 1920x1080 slide canvas is reserved entirely for internal element interactions (scrollable code blocks marked `data-prevent-slide-swipe`, SVG node highlights, and interactive state inspections).
 - **Zero Screen Clutter**: No persistent floating navigation docks, overlay arrows, or bottom control bars exist to obstruct content or cause accidental mis-clicks.
 
 ## Canonical Keyboard Navigation
@@ -42,12 +42,17 @@ npx skills ls -g
 
 ## Cross-Window Synchronization
 
-The runtime includes a lightweight `BroadcastChannel('super-slides-sync')` integration.
+The runtime includes a lightweight scoped `BroadcastChannel('super-slides-sync:<deck-scope>')` integration with an initial `request-state` handshake, dispatches a bubbling `slidechange` `CustomEvent` on slide settle, and supports `[data-noscale]` on `#deck-viewport` for 1:1 `1920x1080` capture.
 Note that cross-window presenter synchronization works only over `http://localhost`, never over `file://` (browsers enforce opaque origins `origin: null` on local file paths, preventing cross-window channel communication). When viewed offline via `file://`, the deck operates in self-contained single-window presentation mode.
 
-## Architectural Decision: Golden Reference Deck
+## Modular Component Library
 
-The single 8-slide golden example `examples/technical-architecture.html` (Packet 2) covers both the 0002 and 0003 demo checklists, so no separate `technical-deep-dive.html` file will be created.
+`library/` provides 4 WCAG-verified themes, 7 unboxed spatial layouts, 9 inline SVG diagram archetypes (including `sequence-flow` and `before-after-delta`), and 6 CSS micro-patterns (`accent-focal-block`, `callout-strip`, `code-block`, `data-table`, `diff-block`, `roadmap-grid`).
+
+## Reference Example Decks
+
+- `examples/technical-architecture.html`: 8-slide dark engineering deck demonstrating crossfade motion, `data-transition="cut"`, `data-prevent-slide-swipe`, inline SVGs, and `#shortcut-hud`.
+- `examples/executive-pitch.html`: 6-slide warm editorial pitch deck demonstrating typographic hierarchy, numeric highlights, and offline font embedding.
 
 ## Repository and Package Boundary
 
@@ -58,9 +63,10 @@ The distributed skill package includes `SKILL.md`, `README.md`, `references/`, `
 Generated decks are verified against strict offline invariants:
 
 1. **Zero External Requests**: Disconnect network or open DevTools Network tab. Confirm 0 failed HTTP/HTTPS requests.
-2. **Viewport Invariance**: Resize browser window across ultra-wide, standard 16:9, 4:3, and portrait dimensions. The CSS transform matrix scale preserves 16:9 proportions with clean letterboxing and zero vertical page scrollbars.
-3. **Automated Verification**: Run the project verification suite:
+2. **Viewport Invariance & Print Fidelity**: Resize browser window across ultra-wide, standard 16:9, 4:3, and portrait dimensions. The CSS transform matrix scale preserves 16:9 proportions with clean letterboxing and zero vertical page scrollbars; `@media print` preserves background colors (`print-color-adjust: exact`) and avoids trailing blank pages (`:last-child`).
+3. **Automated Verification**: Run the project verification suite (or target a generated deck):
 
 ```bash
 npm test
+npm test -- path/to/slides.html
 ```

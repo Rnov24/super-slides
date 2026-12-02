@@ -1,4 +1,6 @@
-# super-slides Dual-Modality Interaction & Motion Architecture
+# super-slides Dual-Modality Interaction & Motion Architecture (Archived Ideation)
+
+> **Archived Notice:** Moved from repository root to `docs/archive/`. Superseded by the crossfade runtime in `templates/deck-skeleton.html` and `SKILL.md`.
 
 * **Author:** @rnov24
 * **Date:** 2026-11-14
@@ -8,7 +10,7 @@
 `super-slides` introduces a dual-modality interaction and motion architecture designed for technical presentations. It establishes an absolute architectural boundary between two operational planes:
 
 1. **Macro Presentation Navigation (Keyboard/Swipe Driven):** Manages directional slide-push transitions with smooth cubic-bezier easing, transition throttling, and input debounce protection. This replaces instant jump cuts from legacy presentation tools while maintaining zero external runtime dependencies.
-2. **Micro In-Slide Interactivity (Mouse/Pointer Driven):** Enables deep content engagement within individual slides—including hover reveals, interactive bento card expansion, SVG diagram node highlighting, and tabs/drawers—without visual interference from persistent floating control docks.
+2. **Micro In-Slide Interactivity (Mouse/Pointer Driven):** Enables deep content engagement within individual slides (including hover reveals, interactive bento card expansion, SVG diagram node highlighting, and tabs/drawers) without visual interference from persistent floating control docks.
 
 The core value proposition is zero-latency presentation control for the speaker paired with app-grade fidelity for interactive slide demonstrations, operating within a lean, vanilla web platform standard (<150 LOC, 60 FPS guaranteed).
 

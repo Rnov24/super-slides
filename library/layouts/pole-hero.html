@@ -45,7 +45,7 @@
 </section>
 
 <style>
-  [data-layout="pole-hero"] {
+  .slide[data-layout="pole-hero"] {
     padding: 72px 100px 56px 100px;
     background: var(--bg);
     background-image: var(--bg-gradient);
@@ -70,14 +70,14 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-ink);
     margin-bottom: 24px;
   }
 
   .pole-statement {
     font-family: var(--font-display);
     font-size: 120px;
-    font-weight: 400;
+    font-weight: var(--font-display-weight, 400);
     line-height: 1.02;
     letter-spacing: -0.03em;
     color: var(--text);
@@ -130,17 +130,18 @@
     font-size: 28px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: var(--accent);
+    color: var(--accent-ink);
     line-height: 1;
   }
 
   .pole-chip .chip-lbl {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.08em;
     color: var(--text-muted);
   }
 
+  /* Shared deck footer (include once per deck) */
   .deck-footer {
     display: flex;
     justify-content: space-between;
@@ -150,7 +151,7 @@
     letter-spacing: 0.1em;
     color: var(--text-muted);
     text-transform: uppercase;
-    padding-top: 16px;
+    padding-top: 14px;
     border-top: 1px solid var(--surface-border-subtle, var(--surface-border));
   }
 </style>

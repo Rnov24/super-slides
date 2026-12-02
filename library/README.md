@@ -15,9 +15,12 @@ This library replaces monolithic layout boxes with unboxed spatial layouts (`lib
 | Side-by-side trade-offs, 3-pillar pillars | `open-columns.html` | None (1px hairlines, no boxes) | `micro-stagger-group` |
 | Ordered tenets, architecture principles | `numbered-rows.html` | None (01, 02 index numerals) | `micro-stagger-group` |
 | Multi-step state trace, empirical case study | `split-canvas.html` | `node-link-graph.html` / anatomy | `path-draw`, `data-table.css` |
+| Protocol handshake, request/response trace | `split-canvas.html` / `full-diagram.html` | `sequence-flow.html` | `micro-connector-flow` |
+| Before/after delta, migration, code patch | `split-canvas.html` / `full-diagram.html` | `before-after-delta.html` | `diff-block.css`, `.code-block--terminal` |
 | Sequential pipeline, processing lifecycle | `horizontal-track.html` | `pipeline-flow.html` | `micro-connector-flow` |
 | Telemetry curves, quadrant positioning | `full-diagram.html` | `data-charts.html` / `matrix-2x2.html` | `path-draw`, `bar-grow` |
-| Invariant rule with counter-example | `split-canvas.html` | `counter-example.html` | `callout-strip.css` |
+| Invariant rule with counter-example, principle | `split-canvas.html` | `counter-example.html` | `callout-strip.css`, `.quote-callout` |
+| Phased roadmap, milestone horizon | `open-columns.html` (`.cols-asymmetric` / `.cols-agenda`) | None (1px hairlines) | `roadmap-grid.css` |
 
 ---
 
@@ -26,25 +29,31 @@ This library replaces monolithic layout boxes with unboxed spatial layouts (`lib
 ### The 7 Spatial Layouts (`library/layouts/`)
 1. `pole-hero.html`: Open-field opening and closing pole slide; bold thesis with generous breathing room and bottom spatial anchoring.
 2. `pole-stat.html`: Giant number (220px+) paired with a sharp, unambiguous causal thesis and baseline delta chip.
-3. `open-columns.html`: 2 or 3 open columns separated by 1px vertical hairlines without card boxes.
+3. `open-columns.html`: 2 or 3 open columns separated by 1px vertical hairlines without card boxes; includes `.cols-asymmetric` (`1.15fr 1fr 0.85fr`) and `.cols-agenda` (`1.5fr 1fr 1fr` with spanning lead column).
 4. `numbered-rows.html`: Full-width vertical stacked rows with large index numerals (01, 02, 03) and right-aligned telemetry pills.
-5. `split-canvas.html`: Asymmetrical 40/60 or 35/65 division; supports `data-locked-stage` for zero-jump state traces.
+5. `split-canvas.html`: Asymmetrical 42/58 division; supports `.locked-stage` for zero-jump state traces and borderless `.stage-frame` (opt-in `.diagram-frame--bordered`).
 6. `horizontal-track.html`: Linear 3 to 4 stage pipeline sequence joined by horizontal connector arrows.
-7. `full-diagram.html`: Concise header plus 75% screen height dedicated exclusively to an inline SVG stage.
+7. `full-diagram.html`: Concise header plus 75% screen height dedicated exclusively to an inline SVG stage with borderless `.full-diagram-canvas` (opt-in `.diagram-frame--bordered`).
 
-### The 7 High-Precision SVG Diagram Archetypes (`library/diagrams/`)
-1. `node-link-graph.html`: Network and tree topology graph with 4 state classes (`.state-idle`, `.state-candidate`, `.state-active`, `.state-committed`, `.state-rejected`).
-2. `data-charts.html`: Dual-panel quantitative comparison featuring categorical bar delta benchmarks and telemetry latency curves.
+### The 9 High-Precision SVG Diagram Archetypes (`library/diagrams/`)
+All 9 diagrams use borderless `.diagram-frame` by default (opt-in `.diagram-frame--bordered`) and expose `<title>`, `<desc>`, and `aria-labelledby` for accessibility.
+1. `node-link-graph.html`: Network and tree topology graph with 5 state classes (`.state-idle`, `.state-candidate`, `.state-active`, `.state-committed`, `.state-rejected`).
+2. `data-charts.html`: Dual-panel quantitative comparison using `--series-1`/`--series-2`/`--series-3` with zero-baseline bar gridlines, plotted `<polyline>` vertices, and legend swatches.
 3. `mechanism-anatomy.html`: Central engine architecture block with orthogonal elbow connectors (r=8) and peripheral callout pills.
 4. `counter-example.html`: Dual-panel comparative diagram contrasting a Valid Invariant against an Invalid Counter-Case.
-5. `pipeline-flow.html`: Multi-stage sequential stream processing flow with travelling dots animation.
+5. `pipeline-flow.html`: Multi-stage sequential stream processing flow with opaque `var(--bg)` masks, role-distinct node treatments (`INPUT`, `COMPUTE`, `FOCAL`, `STORE`), and travelling dots animation.
 6. `architecture-stack.html`: Four-tier vertical architectural system stack with labeled boundary interfaces.
-7. `matrix-2x2.html`: Four-quadrant strategic positioning landscape on coordinate axes with 1 highlighted target quadrant.
+7. `matrix-2x2.html`: Four-quadrant strategic positioning landscape with separated quadrant cells and exterior axis labels.
+8. `sequence-flow.html`: 4-actor protocol/interaction sequence diagram with lifelines, activation bars, sync/async/return markers, and an `ALT` combined fragment.
+9. `before-after-delta.html`: Synchronized v1 vs Changes Ledger vs v2 structural diff diagram pairing `+`/`-`/`Δ` and solid/dashed encodings.
 
-### The 3 CSS Micro-Patterns (`library/patterns/`)
+### The 6 CSS Micro-Patterns (`library/patterns/`)
 1. `accent-focal-block.css`: Single full-bleed accent-colored block (`var(--accent)` with `var(--accent-on)` text); max 1 per deck.
 2. `data-table.css`: Projector-optimized table with >= 20px font floor, tabular numbers, and total/delta summary rows.
-3. `callout-strip.css`: Strategic conclusion or operational SLA banner strip with a solid accent border.
+3. `callout-strip.css`: Strategic conclusion or operational SLA banner strip with a solid accent border, plus `.quote-callout` (`.quote-text`, `.quote-source`) for editorial pull-quotes.
+4. `code-block.css`: Projector-legible >= 18px monospace code and CLI trace block with `.code-line.is-focal` highlighting, plus `.code-block--terminal` (`.term-dots`) chrome.
+5. `diff-block.css`: Monospace unified diff block (`.diff-block`, `.diff-add`, `.diff-del`, `.diff-ctx`) using semantic committed/rejected tokens with `+`/`-` prefixes.
+6. `roadmap-grid.css`: Hairline-divided 3- or 4-column Now/Next/Later roadmap grid (`.roadmap-grid`, `.roadmap-now`, `.roadmap-next`, `.roadmap-later`).
 
 ---
 
@@ -63,13 +72,13 @@ Themes define semantic tokens only. Decks select exactly ONE theme across all sl
   - Canvas: `#f5f4ed` (parchment), carbon ink, single ink-blue accent (`#1b365d`).
 - `apple-clean.css` (Minimalist Swiss Precision):
   - Required Fonts: none (uses native system font stack: -apple-system, SF Pro).
-  - Canvas: `#fbfbfd` (clean neutral), graphite ink, signature blue accent (`#0A84FF`).
+  - Canvas: `#fbfbfd` (clean neutral), graphite ink, signature blue accent (`#0066cc`).
 
 ---
 
 ## 4. Animation & Motion Model Picker
 
-Motion timing is defined deck-wide in `library/animations/crossfade.css`:
+Motion timing is built into `templates/deck-skeleton.html` (`--fade-out-ms`, `--fade-in-ms`, `--stagger-ms`) and documented in `library/animations/crossfade.css`:
 - `calm` (`data-motion="calm"`): ~450ms total transition. Best for executive reviews, formal board decks, and bright projector displays.
 - `brisk` (`data-motion="brisk"`): ~240ms total transition. Best for rapid walkthroughs, technical demos, and interactive reviews.
 
@@ -80,14 +89,14 @@ Motion timing is defined deck-wide in `library/animations/crossfade.css`:
   3. `node-beacon`: Concentric ripple ring pulsing on active nodes.
   4. `focus-dim`: Dims non-focal elements to 25% opacity.
   5. `stagger`: Smooth fade-up (10px / 40ms) on `.stagger-item`.
-- **4 Micro-Motion Patterns**:
+- **3 Zero-Reflow Micro-Motion Patterns**:
   1. Staggered fade-up group (`.micro-stagger-group`).
   2. Vertical telemetry ticker (`.micro-ticker`).
   3. Animated SVG travelling dots (`.micro-connector-flow`).
-  4. Horizontal marquee ribbon (`.micro-marquee`).
 - **5 State Classes**:
   `.state-idle`, `.state-candidate`, `.state-active`, `.state-committed`, `.state-rejected`.
 - **Rules**:
+  - Static-first visibility: `.stagger-item` and `.micro-stagger-group > *` start opaque by default and only hide (`opacity: 0`) when `body.motion-ready` is set by `DeckEngine`.
   - Maximum ONE micro-motion pattern per slide.
   - Strictly forbidden on pole slides (`layouts/pole-hero.html`, `layouts/pole-stat.html`).
   - Full `@media (prefers-reduced-motion: reduce)` fallback required.
@@ -99,9 +108,9 @@ Motion timing is defined deck-wide in `library/animations/crossfade.css`:
 1. **Zero Box Prison**: Never enclose content inside card boxes. Content sits openly on the canvas, delineated by 1px hairlines.
 2. **One Theme Per Deck**: The chosen theme tokens apply across all slides. Never switch themes between slides.
 3. **One Motion Timing Per Deck**: Animation preset (`calm` or `brisk`) is applied to `#deck-viewport`.
-4. **Token References Only**: Components contain zero hardcoded colors or fonts. All styles reference `var(--*)`.
+4. **Token References Only**: Components contain zero hardcoded colors or fonts. All styles reference `var(--*)` (including `--accent-ink` for small labels and both `--font-mono` / `--font-code`).
 5. **R-11 Distribution Compliance**: Every slide must satisfy vertical content span >= 65%, internal gaps <= 150px, and zero stage ink overflow.
-6. **Zero External Dependencies**: Standalone single-file HTML execution offline with zero external network requests.
+6. **Zero External Dependencies**: Standalone single-file HTML execution offline with zero external network requests. When embedding multiple diagrams of the same archetype, give each `<pattern id="...">` / `<marker id="...">` a unique suffix.
 
 ---
 

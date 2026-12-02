@@ -4,28 +4,52 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Presentation</title>
-  <!-- FONTS: inline library/fonts/*.css yang didaftar tema terpilih di sini -->
   <style>
+    /* <!-- FONTS: inline library/fonts/*.css for the selected theme here (raw @font-face CSS, kept inside <style>) --> */
+
     /* -- Reset -- */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* -- Tokens (Theme default) -- */
+    /* -- Tokens (Theme default: Bold Signal) -- */
     :root {
-      --bg:             #0a0d12;
-      --bg-gradient:    radial-gradient(circle at 70% 20%, #1e2130 0%, #0f1118 55%, #0a0d12 100%);
-      --surface:        #121822;
-      --surface-border: #252d3d;
-      --text:           #f0f6fc;
-      --text-muted:     #8b949e;
-      --accent:         #FF5722;
-      --accent-alt:     #38bdf8;
-      --font-display:   'Archivo Black', sans-serif;
-      --font-primary:   'Space Grotesk', system-ui, sans-serif;
-      --font-code:      "Cascadia Code", "Fira Code", Consolas, monospace;
-      --deck-scale:     1;
-      --fade-out-ms:    180ms;
-      --fade-in-ms:     280ms;
-      --stagger-ms:     40ms;
+      --bg:                     #0a0d12;
+      --bg-gradient:            radial-gradient(circle at 75% 25%, #2a2c35 0%, #13141a 50%, #0a0d12 100%);
+      --surface:                #121822;
+      --surface-border:         #222d3d;
+      --surface-border-subtle:  #303c50;
+      --text:                   #f0f6fc;
+      --text-muted:             #8b949e;
+      --accent:                 #FF5722;
+      --accent-ink:             #ff7043;
+      --accent-on:              #0a0d12;
+      --accent-soft:            rgba(255, 87, 34, 0.14);
+      --accent-alt:             #38bdf8;
+      --accent-alt-soft:        rgba(56, 189, 248, 0.12);
+
+      --state-idle:             #303c50;
+      --state-candidate:        #38bdf8;
+      --state-active:           #FF5722;
+      --state-committed:        #34d399;
+      --state-rejected:         #f43f5e;
+
+      --series-1:               #ff7a4d;
+      --series-2:               #60a5fa;
+      --series-3:               #34d399;
+
+      --font-display:           'Archivo Black', "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      --font-display-weight:    400;
+      --font-primary:           'Space Grotesk', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      --font-mono:              "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
+      --font-code:              var(--font-mono);
+
+      --radius-sm:              6px;
+      --radius-md:              10px;
+      --radius-lg:              16px;
+
+      --deck-scale:             1;
+      --fade-out-ms:            180ms;
+      --fade-in-ms:             280ms;
+      --stagger-ms:             40ms;
     }
 
     /* Motion timing presets */
@@ -42,7 +66,7 @@
 
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: #000; font-family: var(--font-primary);
+      background: #000; font-family: var(--font-primary); color: var(--text);
     }
     #deck-viewport {
       position: fixed; inset: 0; display: flex;
@@ -72,35 +96,166 @@
       opacity: 1; pointer-events: auto;
       visibility: visible; content-visibility: visible; z-index: 2;
     }
+
+    /* Optional surface, texture, media, and CJK utilities */
+    .slide.slide-surface {
+      background: var(--surface);
+      background-image: none;
+    }
+    .slide.slide-grid-bg {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(128, 128, 128, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(128, 128, 128, 0.08) 1px, transparent 1px),
+        var(--bg-gradient);
+      background-size: 80px 80px, 80px 80px, 100% 100%;
+    }
+    .slide.slide-grain { isolation: isolate; }
+    .slide.slide-grain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: 1;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+    .headline-accent em { color: var(--accent); font-style: normal; }
+    .media-contain { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+    :lang(zh) .kicker, :lang(ja) .kicker, :lang(ko) .kicker,
+    .kicker:lang(zh), .kicker:lang(ja), .kicker:lang(ko) {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       :root, [data-motion] {
         --fade-out-ms: 0ms !important;
         --fade-in-ms: 0ms !important;
         --stagger-ms: 0ms !important;
       }
-      .slide, .slide * { transition-duration: 0.001ms !important; }
+      .slide, .slide *, #deck-progress-bar {
+        transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+      }
     }
 
-    .fragment:not(.revealed) { opacity: 0; transform: translateY(8px); transition: opacity 240ms ease, transform 240ms ease; }
-    .fragment.revealed { opacity: 1; transform: none; }
+    .fragment:not(.revealed) {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity var(--fade-in-ms) ease, transform var(--fade-in-ms) ease, visibility 0s linear var(--fade-in-ms);
+    }
+    .fragment.revealed {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity var(--fade-in-ms) ease, transform var(--fade-in-ms) ease, visibility 0s linear 0s;
+    }
+
+    /* Progress hairline (non-interactive, zero clutter) */
+    #deck-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px;
+      pointer-events: none; z-index: 50; background: transparent;
+    }
+    #deck-progress-bar {
+      width: 100%; height: 100%; background: var(--accent);
+      transform-origin: left center; transform: scaleX(0);
+      transition: transform var(--fade-in-ms) ease-out;
+    }
+    body.overview-mode #deck-progress { display: none; }
+
+    /* Touch-only coarse-pointer edge tap zones */
+    .tap-zone {
+      position: fixed; top: 0; bottom: 0; width: 14%; z-index: 20;
+      background: transparent; -webkit-tap-highlight-color: transparent;
+    }
+    .tap-zone-prev { left: 0; }
+    .tap-zone-next { right: 0; }
+    @media (hover: hover) and (pointer: fine) {
+      .tap-zone { display: none; }
+    }
+    body.overview-mode .tap-zone { display: none; }
 
     /* Overview */
-    body.overview-mode .deck-canvas { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 16px; height: auto; padding: 32px; transform: none; width: 100vw; }
-    body.overview-mode .slide { position: static !important; opacity: 1 !important; visibility: visible !important; content-visibility: visible !important; width: 100%; height: auto; aspect-ratio: 16/9; cursor: pointer; border: 2px solid var(--surface-border); border-radius: 8px; overflow: hidden; pointer-events: auto !important; }
+    html.overview-active,
+    body.overview-mode {
+      overflow: auto;
+      height: auto;
+      min-height: 100%;
+      background: var(--bg);
+    }
+    body.overview-mode #deck-viewport {
+      position: static;
+      inset: auto;
+      display: block;
+      overflow: visible;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+    body.overview-mode .deck-canvas {
+      display: grid !important;
+      grid-template-columns: repeat(var(--overview-cols, 4), var(--overview-w, 360px));
+      grid-auto-rows: var(--overview-h, 202.5px);
+      gap: 24px;
+      justify-content: center;
+      width: 100%;
+      height: auto;
+      min-height: 100vh;
+      padding: 32px;
+      transform: none;
+      overflow: visible;
+    }
+    body.overview-mode .slide {
+      position: relative !important;
+      inset: auto !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      content-visibility: visible !important;
+      width: 1920px !important;
+      height: 1080px !important;
+      transform-origin: top left !important;
+      transform: scale(var(--overview-scale, 0.1875)) !important;
+      cursor: pointer;
+      border: 8px solid var(--surface-border);
+      border-radius: 24px;
+      overflow: hidden;
+      pointer-events: auto !important;
+    }
     body.overview-mode .slide.slide-current { border-color: var(--accent); }
+    body.overview-mode .slide:focus-visible { outline: 8px solid var(--accent-alt); outline-offset: 4px; }
+    body.overview-mode .fragment,
+    body.overview-mode .stagger-item,
+    body.overview-mode .micro-stagger-group > * {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+    }
 
     /* HUD */
     #shortcut-hud {
       position: fixed; inset: 0; display: none;
       align-items: center; justify-content: center;
-      background: rgba(0,0,0,0.72); backdrop-filter: blur(8px); z-index: 100;
+      background: rgba(0,0,0,0.72); z-index: 100;
     }
     #shortcut-hud.visible { display: flex; }
     #shortcut-hud .hud-panel {
       background: var(--surface); border: 1px solid var(--surface-border);
-      border-radius: 16px; padding: 40px 48px; min-width: 480px;
+      border-radius: 16px; padding: 36px 44px; min-width: 480px; max-width: 92vw;
     }
-    #shortcut-hud .hud-panel h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 28px; }
+    #shortcut-hud .hud-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 24px;
+    }
+    #shortcut-hud .hud-panel h2 { font-size: 20px; font-weight: 700; color: var(--text); margin: 0; }
+    #shortcut-hud .hud-close {
+      background: transparent; border: 1px solid var(--surface-border); border-radius: var(--radius-sm);
+      color: var(--text-muted); font-size: 20px; line-height: 1; padding: 6px 12px; cursor: pointer;
+    }
+    #shortcut-hud .hud-close:hover,
+    #shortcut-hud .hud-close:focus-visible {
+      color: var(--text); border-color: var(--accent); outline: 2px solid var(--accent-alt); outline-offset: 2px;
+    }
     #shortcut-hud .hud-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--surface-border); gap: 32px; }
     #shortcut-hud .hud-row:last-child { border-bottom: none; }
     #shortcut-hud .hud-keys { font-family: var(--font-code); font-size: 14px; color: var(--accent); white-space: nowrap; }
@@ -112,40 +267,67 @@
     @page { size: 1920px 1080px; margin: 0; }
     @media print {
       html, body { overflow: visible !important; height: auto !important; background: #fff !important; }
-      #deck-viewport { display: block !important; position: static !important; overflow: visible !important; width: 1920px !important; height: auto !important; background: transparent !important; }
-      .deck-canvas { transform: none !important; width: 1920px !important; height: auto !important; position: static !important; overflow: visible !important; }
-      .slide {
-        display: block !important;
+      #deck-viewport,
+      body.overview-mode #deck-viewport {
+        display: block !important; position: static !important; overflow: visible !important;
+        width: 1920px !important; height: auto !important; min-height: 0 !important; background: transparent !important;
+      }
+      .deck-canvas,
+      body.overview-mode .deck-canvas {
+        display: block !important; transform: none !important; width: 1920px !important;
+        height: auto !important; min-height: 0 !important; padding: 0 !important;
+        position: static !important; overflow: visible !important;
+      }
+      .slide,
+      body.overview-mode .slide {
+        display: flex !important; flex-direction: column !important;
         page-break-after: always !important; break-after: page !important;
+        break-inside: avoid !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
         width: 1920px !important; height: 1080px !important;
-        position: relative !important; overflow: hidden !important;
+        position: relative !important; inset: auto !important; overflow: hidden !important;
         transform: none !important;
         visibility: visible !important; content-visibility: visible !important;
-        opacity: 1 !important;
+        opacity: 1 !important; border: none !important; border-radius: 0 !important;
       }
-      .fragment { opacity: 1 !important; transform: none !important; visibility: visible !important; }
-      #shortcut-hud, #deck-announcer { display: none !important; }
+      .slide:last-child,
+      body.overview-mode .slide:last-child {
+        page-break-after: auto !important; break-after: auto !important;
+      }
+      .slide.slide-grain::before { display: none !important; }
+      .fragment,
+      .stagger-item,
+      .micro-stagger-group > * {
+        opacity: 1 !important; transform: none !important; visibility: visible !important;
+      }
+      #shortcut-hud, #deck-announcer, #deck-progress, .tap-zone { display: none !important; }
     }
   </style>
 </head>
 <body>
+  <div id="deck-progress" aria-hidden="true"><div id="deck-progress-bar"></div></div>
   <div id="deck-viewport">
     <div class="deck-canvas" id="deck-canvas">
       <!-- SLIDES: Mount component sections here -->
     </div>
+    <div class="tap-zone tap-zone-prev" aria-hidden="true"></div>
+    <div class="tap-zone tap-zone-next" aria-hidden="true"></div>
   </div>
 
   <!-- Shortcut HUD -->
   <div id="shortcut-hud" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" aria-hidden="true">
-    <div class="hud-panel">
-      <h2>Keyboard Shortcuts</h2>
+    <div class="hud-panel" tabindex="-1">
+      <div class="hud-header">
+        <h2>Keyboard Shortcuts</h2>
+        <button type="button" class="hud-close" aria-label="Close keyboard shortcuts">&times;</button>
+      </div>
       <div class="hud-row"><span class="hud-keys">ArrowRight / Space / PageDown</span><span class="hud-desc">Next fragment or slide</span></div>
       <div class="hud-row"><span class="hud-keys">ArrowLeft / Backspace / PageUp</span><span class="hud-desc">Previous fragment or slide</span></div>
       <div class="hud-row"><span class="hud-keys">Home</span><span class="hud-desc">Jump to first slide</span></div>
       <div class="hud-row"><span class="hud-keys">End</span><span class="hud-desc">Jump to last slide</span></div>
       <div class="hud-row"><span class="hud-keys">F</span><span class="hud-desc">Toggle fullscreen</span></div>
       <div class="hud-row"><span class="hud-keys">O</span><span class="hud-desc">Toggle slide grid overview</span></div>
-      <div class="hud-row"><span class="hud-keys">?</span><span class="hud-desc">Show / hide this panel</span></div>
+      <div class="hud-row"><span class="hud-keys">? / Escape</span><span class="hud-desc">Show / hide this panel</span></div>
     </div>
   </div>
   <div id="deck-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -159,20 +341,37 @@
     // No translate3d or translateX in transition path.
     class DeckEngine {
       constructor() {
-        this.viewport    = document.getElementById('deck-viewport');
-        this.slides      = Array.from(document.querySelectorAll('.slide'));
-        this.announcer   = document.getElementById('deck-announcer');
-        this.shortcutHud = document.getElementById('shortcut-hud');
-        this.isOverview  = false;
-        this.currentIndex   = 0;
-        this.targetIndex    = 0;
+        this.viewport        = document.getElementById('deck-viewport');
+        this.slides          = Array.from(document.querySelectorAll('.slide'));
+        this.announcer       = document.getElementById('deck-announcer');
+        this.shortcutHud     = document.getElementById('shortcut-hud');
+        this.progressBar     = document.getElementById('deck-progress-bar');
+        this.isOverview      = false;
+        this.overviewCols    = 4;
+        this.currentIndex    = 0;
+        this.targetIndex     = 0;
+        this.pendingBroadcast = true;
         this.isTransitioning = false;
-        this.safetyTimer    = null;
-        this.duration       = this._readMotion().fadeIn;
-        this.touch = { startX: 0, startY: 0, startTime: 0 };
+        this.safetyTimer     = null;
+        this.staggerTimers   = [];
+        this._transitionCleanup = null;
+        this._lastFocused    = null;
+        this._prevSettledIndex = null;
+        this.duration        = this._readMotion().fadeIn;
+        this.touch = { startX: 0, startY: 0, startTime: 0, invalid: false };
         try {
-          this.syncChannel = new BroadcastChannel('super-slides-sync');
-          this.syncChannel.onmessage = (e) => { if (typeof e.data.index === 'number') this.goTo(e.data.index, false); };
+          const scope = (window.location.pathname || 'local') + '|' + (document.title || '');
+          this.syncChannel = new BroadcastChannel('super-slides-sync:' + scope);
+          this.syncChannel.onmessage = (e) => {
+            if (!e || !e.data) return;
+            if (e.data.type === 'request-state') {
+              this.syncChannel.postMessage({ type: 'state', index: this.currentIndex });
+              return;
+            }
+            if (Number.isInteger(e.data.index)) {
+              this.goTo(e.data.index, false);
+            }
+          };
         } catch (_) { this.syncChannel = null; }
         this._init();
       }
@@ -191,13 +390,41 @@
           stagger: parseMs('--stagger-ms', 40),
         };
       }
+      _parseHashIndex() {
+        const match = /^#slide-(\d+)$/.exec(window.location.hash);
+        if (!match) return NaN;
+        return parseInt(match[1], 10) - 1;
+      }
       _init() {
+        document.body.classList.add('motion-ready');
         this.updateScale();
         window.addEventListener('resize', () => this.updateScale());
         window.addEventListener('keydown', (e) => this._onKey(e), { capture: true });
+        window.addEventListener('beforeprint', () => {
+          if (this.isTransitioning && this._transitionCleanup) this._transitionCleanup();
+        });
+        window.addEventListener('hashchange', () => {
+          const idx = this._parseHashIndex();
+          if (Number.isInteger(idx) && idx >= 0 && idx < this.slides.length && idx !== this.currentIndex) {
+            this.goTo(idx, false);
+          }
+        });
         if (this.viewport) {
           this.viewport.addEventListener('touchstart', (e) => this._onTouchStart(e), { passive: true });
-          this.viewport.addEventListener('touchend',   (e) => this._onTouchEnd(e),   { passive: false });
+          this.viewport.addEventListener('touchend',   (e) => this._onTouchEnd(e),   { passive: true });
+          const tapPrev = this.viewport.querySelector('.tap-zone-prev');
+          const tapNext = this.viewport.querySelector('.tap-zone-next');
+          if (tapPrev) tapPrev.addEventListener('click', () => { if (!this.isOverview) this.stepBackward(); });
+          if (tapNext) tapNext.addEventListener('click', () => { if (!this.isOverview) this.stepForward(); });
+        }
+        if (this.shortcutHud) {
+          this.shortcutHud.addEventListener('click', (e) => {
+            if (e.target === this.shortcutHud) this._toggleShortcutHud(false);
+          });
+          const closeBtn = this.shortcutHud.querySelector('.hud-close');
+          if (closeBtn) {
+            closeBtn.addEventListener('click', () => this._toggleShortcutHud(false));
+          }
         }
         this.slides.forEach((slide, idx) => {
           slide.addEventListener('click', () => {
@@ -206,9 +433,17 @@
               this.goTo(idx);
             }
           });
+          slide.addEventListener('keydown', (e) => {
+            if (this.isOverview && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              this._toggleOverview();
+              this.goTo(idx);
+            }
+          });
         });
         if (!this.slides.length) return;
-        const hashIdx = parseInt(window.location.hash.replace('#slide-', ''), 10) - 1;
+        const rawHash = window.location.hash;
+        const hashIdx = this._parseHashIndex();
         const startIdx = isNaN(hashIdx) ? 0 : Math.max(0, Math.min(hashIdx, this.slides.length - 1));
         this.slides.forEach(s => { s.classList.remove('slide-current'); });
         this.currentIndex = startIdx; this.targetIndex = startIdx;
@@ -216,22 +451,66 @@
           this.slides[startIdx].classList.add('slide-current');
           this._settle(startIdx, false);
         }
+        if (!rawHash && this.syncChannel) {
+          try { this.syncChannel.postMessage({ type: 'request-state' }); } catch (_) {}
+        }
       }
       updateScale() {
-        const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-        document.documentElement.style.setProperty('--deck-scale', scale);
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const noscale = (this.viewport && this.viewport.hasAttribute('data-noscale'))
+          || document.documentElement.hasAttribute('data-noscale')
+          || document.body.hasAttribute('data-noscale');
+        const scale = noscale ? 1 : Math.min(vw / 1920, vh / 1080);
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--deck-scale', scale);
+
+        const clientW = document.documentElement.clientWidth || vw;
+        const cols = clientW < 900 ? 2 : (clientW < 1280 ? 3 : 4);
+        this.overviewCols = cols;
+        const pad = 64;
+        const gap = 24;
+        const availW = Math.max(320, clientW - pad - gap * (cols - 1));
+        const cellW = availW / cols;
+        const overviewScale = cellW / 1920;
+        rootStyle.setProperty('--overview-cols', cols);
+        rootStyle.setProperty('--overview-w', cellW + 'px');
+        rootStyle.setProperty('--overview-h', (1080 * overviewScale) + 'px');
+        rootStyle.setProperty('--overview-scale', overviewScale);
       }
       stepForward() {
         if (!this.slides.length) return;
-        const frag = this.slides[this.currentIndex].querySelector('.fragment:not(.revealed)');
-        if (frag) { frag.classList.add('revealed'); return; }
+        if (this.isTransitioning) { this._navigate(1); return; }
+        const slide = this.slides[this.currentIndex];
+        const frag = slide.querySelector('.fragment:not(.revealed)');
+        if (frag) {
+          frag.classList.add('revealed');
+          this._announceStep(slide);
+          return;
+        }
         this._navigate(1);
       }
       stepBackward() {
         if (!this.slides.length) return;
-        const frags = Array.from(this.slides[this.currentIndex].querySelectorAll('.fragment.revealed'));
-        if (frags.length) { frags[frags.length - 1].classList.remove('revealed'); return; }
-        this._navigate(-1);
+        if (this.isTransitioning) { this._navigate(-1); return; }
+        const slide = this.slides[this.currentIndex];
+        const frags = Array.from(slide.querySelectorAll('.fragment.revealed'));
+        if (frags.length) {
+          frags[frags.length - 1].classList.remove('revealed');
+          this._announceStep(slide);
+          return;
+        }
+        if (this.currentIndex > 0) {
+          const prevSlide = this.slides[this.currentIndex - 1];
+          prevSlide.querySelectorAll('.fragment').forEach(f => f.classList.add('revealed'));
+          this._navigate(-1);
+        }
+      }
+      _announceStep(slide) {
+        if (!this.announcer) return;
+        const total = slide.querySelectorAll('.fragment').length;
+        const shown = slide.querySelectorAll('.fragment.revealed').length;
+        this.announcer.textContent = `Slide ${this.currentIndex + 1} of ${this.slides.length}, step ${shown} of ${total}`;
       }
       _navigate(dir) {
         if (!this.slides.length) return;
@@ -240,26 +519,39 @@
         this.goTo(next, true);
       }
       goTo(index, broadcast = true) {
-        if (index < 0 || index >= this.slides.length) return;
+        if (!Number.isInteger(index) || index < 0 || index >= this.slides.length) return;
         if (index === this.currentIndex && !this.isTransitioning) return;
-        if (this.isTransitioning) { this.targetIndex = index; return; }
+        if (this.isTransitioning) {
+          this.targetIndex = index;
+          this.pendingBroadcast = broadcast;
+          return;
+        }
         this.targetIndex = index;
+        this.pendingBroadcast = broadcast;
         this._executeTransition(this.currentIndex, index, broadcast);
+      }
+      _clearStaggerTimers() {
+        if (this.staggerTimers.length) {
+          this.staggerTimers.forEach(id => clearTimeout(id));
+          this.staggerTimers = [];
+        }
       }
       _executeTransition(fromIdx, toIdx, broadcast) {
         const fromSlide = this.slides[fromIdx];
         const toSlide   = this.slides[toIdx];
         const motion    = this._readMotion();
-        this.duration   = motion.fadeIn;
-        const cut = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const waitMs    = Math.max(motion.fadeIn, motion.fadeOut);
+        this.duration   = waitMs;
+        const cut = document.hidden
+          || window.matchMedia('(prefers-reduced-motion: reduce)').matches
           || fromSlide.dataset.transition === 'cut'
           || toSlide.dataset.transition   === 'cut';
         this.isTransitioning = true;
-        this.viewport.classList.add('is-transitioning');
+        if (this.viewport) this.viewport.classList.add('is-transitioning');
         if (cut) {
+          this._cleanupTransition(fromSlide, toSlide);
           fromSlide.classList.remove('slide-current');
           toSlide.classList.add('slide-current');
-          this._staggerChildren(toSlide, motion);
           this._finalize(toIdx, broadcast);
           return;
         }
@@ -268,33 +560,44 @@
         fromSlide.style.opacity    = '0';
         fromSlide.style.transform  = 'scale(0.985)';
         // Prepare incoming
-        toSlide.style.opacity   = '0';
-        toSlide.style.transform = 'scale(0.99)';
+        toSlide.style.opacity    = '0';
+        toSlide.style.transform  = 'scale(0.99)';
         toSlide.style.transition = 'none';
         toSlide.classList.add('slide-current');
         toSlide.getBoundingClientRect();
-        // Animate incoming
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            toSlide.style.transition = `opacity ${motion.fadeIn}ms ease-out, transform ${motion.fadeIn}ms ease-out`;
-            toSlide.style.opacity   = '1';
-            toSlide.style.transform = 'scale(1)';
-            this._staggerChildren(toSlide, motion);
-          });
-        });
+
         let resolved = false;
+        const onTransitionEnd = (e) => {
+          if (e.target !== toSlide) return;
+          done();
+        };
         const done = () => {
           if (resolved) return;
           resolved = true;
           clearTimeout(this.safetyTimer);
-          toSlide.removeEventListener('transitionend', done);
+          this.safetyTimer = null;
+          toSlide.removeEventListener('transitionend', onTransitionEnd);
+          this._transitionCleanup = null;
           this._cleanupTransition(fromSlide, toSlide);
           this._finalize(toIdx, broadcast);
         };
-        toSlide.addEventListener('transitionend', done, { once: true });
-        this.safetyTimer = setTimeout(done, this.duration + 40); // safety timer
+        this._transitionCleanup = done;
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (resolved) return;
+            toSlide.style.transition = `opacity ${motion.fadeIn}ms ease-out, transform ${motion.fadeIn}ms ease-out`;
+            toSlide.style.opacity    = '1';
+            toSlide.style.transform  = 'scale(1)';
+            this._staggerChildren(toSlide, motion);
+            toSlide.addEventListener('transitionend', onTransitionEnd);
+            this.safetyTimer = setTimeout(done, waitMs + 40);
+          });
+        });
       }
       _staggerChildren(slide, motion = this._readMotion()) {
+        this._clearStaggerTimers();
+        if (motion.fadeIn <= 0 && motion.stagger <= 0) return;
         const items = Array.from(slide.querySelectorAll('.stagger-item')).filter(el =>
           !el.closest('.deck-footer') &&
           !el.classList.contains('deck-footer') &&
@@ -308,43 +611,129 @@
           el.style.opacity    = '0';
           el.style.transform  = 'translateY(10px)';
           el.getBoundingClientRect();
-          setTimeout(() => {
+          const tid = setTimeout(() => {
             el.style.transition = `opacity ${motion.fadeIn}ms ease-out, transform ${motion.fadeIn}ms ease-out`;
             el.style.opacity    = '1';
             el.style.transform  = 'translateY(0)';
           }, i * motion.stagger);
+          this.staggerTimers.push(tid);
         });
       }
       _cleanupTransition(fromSlide, toSlide) {
+        this._clearStaggerTimers();
         fromSlide.classList.remove('slide-current');
         fromSlide.style.opacity = ''; fromSlide.style.transform = ''; fromSlide.style.transition = '';
         toSlide.style.opacity   = ''; toSlide.style.transform   = ''; toSlide.style.transition   = '';
         toSlide.querySelectorAll('.stagger-item').forEach(el => {
           el.style.opacity = ''; el.style.transform = ''; el.style.transition = '';
         });
-        this.viewport.classList.remove('is-transitioning');
+        if (this.viewport) this.viewport.classList.remove('is-transitioning');
       }
       _finalize(finalIdx, broadcast) {
         this.currentIndex    = finalIdx;
         this.isTransitioning = false;
-        this.viewport.classList.remove('is-transitioning');
+        if (this.viewport) this.viewport.classList.remove('is-transitioning');
         this._settle(finalIdx, broadcast);
         if (this.targetIndex !== this.currentIndex) {
           const next = this.targetIndex;
+          const nextBroadcast = this.pendingBroadcast;
           this.targetIndex = this.currentIndex;
-          this.goTo(next, broadcast);
+          this.goTo(next, nextBroadcast);
         }
       }
       _settle(index, broadcast) {
-        window.location.hash = `#slide-${index + 1}`;
+        const hash = `#slide-${index + 1}`;
+        try {
+          if (window.location.hash !== hash) history.replaceState(null, '', hash);
+        } catch (_) {
+          window.location.hash = hash;
+        }
+        this.slides.forEach((s, i) => {
+          if (i === index) {
+            s.setAttribute('aria-current', 'true');
+          } else {
+            s.removeAttribute('aria-current');
+            s.querySelectorAll('video, audio').forEach(m => {
+              try { m.pause(); m.currentTime = 0; } catch (_) {}
+            });
+          }
+        });
+        if (this.progressBar && this.slides.length) {
+          this.progressBar.style.transform = `scaleX(${(index + 1) / this.slides.length})`;
+        }
         if (this.announcer) this.announcer.textContent = `Slide ${index + 1} of ${this.slides.length}`;
-        if (this.slides[index]) this.slides[index].focus({ preventScroll: true });
-        if (broadcast && this.syncChannel) this.syncChannel.postMessage({ index });
+        if (this.slides[index] && (!this.shortcutHud || !this.shortcutHud.classList.contains('visible'))) {
+          this.slides[index].focus({ preventScroll: true });
+        }
+        const prevIdx = this._prevSettledIndex;
+        this._prevSettledIndex = index;
+        const evtTarget = this.viewport || document;
+        evtTarget.dispatchEvent(new CustomEvent('slidechange', {
+          bubbles: true,
+          detail: {
+            index,
+            previousIndex: prevIdx === null ? -1 : prevIdx,
+            total: this.slides.length,
+            slide: this.slides[index] || null,
+            previousSlide: prevIdx !== null ? (this.slides[prevIdx] || null) : null,
+          },
+        }));
+        if (broadcast && this.syncChannel) this.syncChannel.postMessage({ type: 'state', index });
       }
       _onKey(e) {
-        if (e.target.closest('input, textarea, [contenteditable]')) return;
+        const hudOpen = this.shortcutHud && this.shortcutHud.classList.contains('visible');
+        if (hudOpen) {
+          if (e.key === 'Escape' || e.key === '?') {
+            e.preventDefault();
+            this._toggleShortcutHud(false);
+            return;
+          }
+          if (e.key === 'Tab') {
+            const focusables = Array.from(this.shortcutHud.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])'));
+            if (focusables.length) {
+              const first = focusables[0];
+              const last  = focusables[focusables.length - 1];
+              if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+              else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+          }
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+        if (e.key === 'Escape' && this.isOverview) {
+          e.preventDefault();
+          this._toggleOverview();
+          return;
+        }
+        if (this.isOverview) {
+          if (e.key === 'o' || e.key === 'O') { e.preventDefault(); this._toggleOverview(); return; }
+          if (e.key === '?') { e.preventDefault(); this._toggleShortcutHud(); return; }
+          if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) && this.slides.length) {
+            e.preventDefault();
+            const cur = this.slides.indexOf(document.activeElement);
+            const base = cur >= 0 ? cur : this.currentIndex;
+            const cols = this.overviewCols || 4;
+            let next = base;
+            if (e.key === 'ArrowRight') next = Math.min(this.slides.length - 1, base + 1);
+            else if (e.key === 'ArrowLeft') next = Math.max(0, base - 1);
+            else if (e.key === 'ArrowDown') next = Math.min(this.slides.length - 1, base + cols);
+            else if (e.key === 'ArrowUp') next = Math.max(0, base - cols);
+            else if (e.key === 'Home') next = 0;
+            else if (e.key === 'End') next = this.slides.length - 1;
+            const target = this.slides[next];
+            if (target) {
+              target.focus({ preventScroll: false });
+              if (typeof target.scrollIntoView === 'function') {
+                target.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+              }
+            }
+          }
+          return;
+        }
         switch (e.key) {
-          case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); this.stepForward(); break;
+          case 'ArrowRight': case 'PageDown': e.preventDefault(); this.stepForward(); break;
+          case ' ': e.preventDefault(); e.shiftKey ? this.stepBackward() : this.stepForward(); break;
           case 'ArrowLeft': case 'Backspace': case 'PageUp': e.preventDefault(); this.stepBackward(); break;
           case 'Home': e.preventDefault(); this.goTo(0); break;
           case 'End': e.preventDefault(); this.goTo(this.slides.length - 1); break;
@@ -354,18 +743,28 @@
         }
       }
       _onTouchStart(e) {
-        if (e.target.closest('[data-prevent-slide-swipe]')) return;
+        if (this.isOverview || (this.shortcutHud && this.shortcutHud.classList.contains('visible'))) return;
+        if (window.visualViewport && window.visualViewport.scale > 1.01) { this.touch.invalid = true; return; }
+        if (e.touches.length !== 1 || (e.target && e.target.closest && e.target.closest('[data-prevent-slide-swipe]'))) {
+          this.touch.invalid = true;
+          return;
+        }
         const t = e.changedTouches[0];
-        this.touch = { startX: t.clientX, startY: t.clientY, startTime: Date.now() };
+        this.touch = { startX: t.clientX, startY: t.clientY, startTime: Date.now(), invalid: false };
       }
       _onTouchEnd(e) {
-        if (e.target.closest('[data-prevent-slide-swipe]')) return;
+        if (this.touch.invalid || this.isOverview || (this.shortcutHud && this.shortcutHud.classList.contains('visible'))) return;
+        if (window.visualViewport && window.visualViewport.scale > 1.01) return;
+        if (e.changedTouches.length !== 1 || (e.target && e.target.closest && e.target.closest('[data-prevent-slide-swipe]'))) return;
         const t = e.changedTouches[0];
         const dx = t.clientX - this.touch.startX;
         const dy = t.clientY - this.touch.startY;
         const dt = Date.now() - this.touch.startTime;
-        if (dt <= 300 && Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
-          dx < 0 ? this._navigate(1) : this._navigate(-1);
+        const vx = Math.abs(dx) / Math.max(dt, 1);
+        const distOk = dt <= 300 && Math.abs(dx) > 40;
+        const flickOk = vx >= 0.4 && Math.abs(dx) >= 24;
+        if (Math.abs(dx) > 1.5 * Math.abs(dy) && (distOk || flickOk)) {
+          dx < 0 ? this.stepForward() : this.stepBackward();
         }
       }
       _toggleFullscreen() {
@@ -373,13 +772,45 @@
         else { document.exitFullscreen().catch(() => {}); }
       }
       _toggleOverview() {
+        if (this.isTransitioning && this._transitionCleanup) this._transitionCleanup();
         this.isOverview = !this.isOverview;
+        document.documentElement.classList.toggle('overview-active', this.isOverview);
         document.body.classList.toggle('overview-mode', this.isOverview);
+        this.slides.forEach((s) => {
+          if (this.isOverview) {
+            s.setAttribute('tabindex', '0');
+            s.setAttribute('role', 'button');
+          } else {
+            s.setAttribute('tabindex', '-1');
+            s.removeAttribute('role');
+          }
+        });
+        this.updateScale();
+        if (this.slides[this.currentIndex]) {
+          this.slides[this.currentIndex].focus({ preventScroll: false });
+        }
+        if (this.announcer) {
+          this.announcer.textContent = this.isOverview ? 'Slide overview open' : `Slide ${this.currentIndex + 1} of ${this.slides.length}`;
+        }
       }
-      _toggleShortcutHud() {
+      _toggleShortcutHud(forceState) {
         if (!this.shortcutHud) return;
-        const visible = this.shortcutHud.classList.toggle('visible');
-        this.shortcutHud.setAttribute('aria-hidden', String(!visible));
+        const willShow = typeof forceState === 'boolean'
+          ? forceState
+          : !this.shortcutHud.classList.contains('visible');
+        this.shortcutHud.classList.toggle('visible', willShow);
+        this.shortcutHud.setAttribute('aria-hidden', String(!willShow));
+        if (willShow) {
+          this._lastFocused = document.activeElement;
+          const focusTarget = this.shortcutHud.querySelector('.hud-close') || this.shortcutHud.querySelector('.hud-panel');
+          if (focusTarget) focusTarget.focus();
+        } else {
+          const restore = (this._lastFocused && document.contains(this._lastFocused))
+            ? this._lastFocused
+            : this.slides[this.currentIndex];
+          if (restore) restore.focus({ preventScroll: true });
+          this._lastFocused = null;
+        }
       }
     }
     document.addEventListener('DOMContentLoaded', () => { window.deck = new DeckEngine(); });

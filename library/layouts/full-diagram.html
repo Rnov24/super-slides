@@ -9,6 +9,7 @@
     - Never cram multiple paragraphs into the header; keep text concise to leave 75% height for the SVG.
     - Never wrap the SVG in a card container with heavy border shadows.
     - Never use tiny unreadable SVG labels; all diagram text must be >= 14px (monospace/primary).
+    - If mounting multiple full-diagram SVGs in one deck, give each <pattern id="..."> a unique suffix.
 -->
 
 <section class="slide" data-layout="full-diagram" tabindex="-1">
@@ -19,7 +20,8 @@
     </div>
 
     <div class="full-diagram-canvas">
-      <svg class="full-svg" viewBox="0 0 1720 680" preserveAspectRatio="xMidYMid meet">
+      <svg class="full-svg" viewBox="0 0 1720 680" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="full-svg-title">
+        <title id="full-svg-title">Tail latency chart comparing diverging legacy thread-pool vs flat 4.2ms zero-copy engine up to 100k connections</title>
         <defs>
           <pattern id="full-grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-opacity="0.25"/>
@@ -33,30 +35,30 @@
         <line x1="120" y1="80" x2="120" y2="580" stroke="var(--surface-border)" stroke-width="2"/>
 
         <!-- Y Axis Ticks and Labels -->
-        <text x="100" y="585" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">0 ms</text>
+        <text x="100" y="584" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">0 ms</text>
         <text x="100" y="460" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">10 ms</text>
         <text x="100" y="340" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">20 ms</text>
         <text x="100" y="220" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">30 ms</text>
         <text x="100" y="100" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">40 ms</text>
 
         <!-- X Axis Ticks and Labels -->
-        <text x="120" y="615" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">0</text>
-        <text x="495" y="615" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">25k</text>
-        <text x="870" y="615" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">50k</text>
-        <text x="1245" y="615" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">75k</text>
-        <text x="1620" y="615" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">100k conns</text>
+        <text x="120" y="616" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">0</text>
+        <text x="496" y="616" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">25k</text>
+        <text x="872" y="616" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">50k</text>
+        <text x="1244" y="616" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">75k</text>
+        <text x="1620" y="616" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">100k conns</text>
 
         <!-- Reference Curve: Legacy RPC (Diverging) -->
         <path d="M 120 560 Q 600 540 1000 420 T 1620 120" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
-        <text x="1590" y="105" text-anchor="end" font-family="var(--font-mono)" font-size="13" fill="var(--text-muted)">LEGACY THREAD-POOL (P99 DIVERGES)</text>
+        <text x="1592" y="104" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">LEGACY THREAD-POOL (P99 DIVERGES)</text>
 
         <!-- Active Winning Curve: Zero-Copy Engine (Deterministic) -->
-        <path d="M 120 560 Q 600 550 1000 535 T 1620 510" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="100" class="path-draw"/>
+        <path d="M 120 560 Q 600 550 1000 536 T 1620 512" fill="none" stroke="var(--accent)" stroke-width="4" pathLength="100" class="path-draw"/>
 
         <!-- Callout Halo Pill at P99 Point -->
         <g transform="translate(1420, 480)">
-          <rect x="-80" y="-18" width="160" height="36" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <text text-anchor="middle" dy="5" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--accent)">P99.9: 4.2ms STABLE</text>
+          <rect x="-100" y="-20" width="200" height="40" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text text-anchor="middle" dy="4" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent-ink)">P99.9: 4.2ms STABLE</text>
         </g>
       </svg>
     </div>
@@ -69,7 +71,7 @@
 </section>
 
 <style>
-  [data-layout="full-diagram"] {
+  .slide[data-layout="full-diagram"] {
     padding: 64px 100px 52px 100px;
     background: var(--bg);
     background-image: var(--bg-gradient);
@@ -94,13 +96,14 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-ink);
     margin-bottom: 12px;
   }
 
   .full-title {
     font-family: var(--font-display);
     font-size: 44px;
+    font-weight: var(--font-display-weight, 400);
     line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--text);
@@ -108,12 +111,18 @@
   }
 
   .full-diagram-canvas {
+    flex: 1;
+    min-height: 0;
     width: 100%;
-    height: 720px;
     margin: 16px 0;
+    border: none;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .full-diagram-canvas.diagram-frame--bordered {
     border: 1px solid var(--surface-border);
     border-radius: var(--radius-md, 8px);
-    overflow: hidden;
     background: var(--surface);
   }
 
@@ -123,6 +132,7 @@
     height: 100%;
   }
 
+  /* Shared deck footer (include once per deck) */
   .deck-footer {
     display: flex;
     justify-content: space-between;
@@ -132,7 +142,7 @@
     letter-spacing: 0.1em;
     color: var(--text-muted);
     text-transform: uppercase;
-    padding-top: 12px;
+    padding-top: 14px;
     border-top: 1px solid var(--surface-border-subtle, var(--surface-border));
   }
 </style>

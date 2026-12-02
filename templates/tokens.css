@@ -1,71 +1,173 @@
 /*
  * super-slides: Token Bundles
- * Three theme presets. Copy one block into <style> in slides.html.
- * Do NOT @import this file: generated decks must stay a single HTML file.
- * Tokens: --bg, --surface, --surface-border, --text, --text-muted, --accent, --accent-alt
+ * Four canonical theme presets matching library/themes/*.css.
+ * Copy one block into <style> in slides.html (do NOT @import this file:
+ * generated decks must remain a single self-contained HTML file).
+ * All themes define the full semantic, state, chart series, typography, and
+ * radius contract, with >= 4.5:1 WCAG AA contrast across text/surface pairings.
  */
 
 /* ─────────────────────────────────────────────
-   THEME 1: Dark Mode (Bold Signal)
-   Mood: high-velocity, bold, modern, confident
-   Typography: Archivo Black display, Space Grotesk body
-   Focal accent: Orange (#FF5722)
-───────────────────────────────────────────── */
-:root[data-theme="dark"],
-.theme-dark {
-  --bg:             #0a0d12;
-  --bg-gradient:    radial-gradient(circle at 75% 25%, #2a2c35 0%, #13141a 50%, #0a0d12 100%);
-  --surface:        #121822;
-  --surface-border: #222d3d;
-  --text:           #f0f6fc;
-  --text-muted:     #8b949e;
-  --accent:         #FF5722;
-  --accent-alt:     #38bdf8;
+   THEME 1: Bold Signal (Default Dark Engineering)
+   Required Fonts: archivo-black.css, space-grotesk.css
+   ───────────────────────────────────────────── */
+:root,
+:root[data-theme="bold-signal"],
+.theme-bold-signal {
+  --bg:                     #0a0d12;
+  --bg-gradient:            radial-gradient(circle at 75% 25%, #2a2c35 0%, #13141a 50%, #0a0d12 100%);
+  --surface:                #121822;
+  --surface-border:         #222d3d;
+  --surface-border-subtle:  #303c50;
+  --text:                   #f0f6fc;
+  --text-muted:             #8b949e;
+  --accent:                 #FF5722;
+  --accent-ink:             #ff7043;
+  --accent-on:              #0a0d12;
+  --accent-soft:            rgba(255, 87, 34, 0.14);
+  --accent-alt:             #38bdf8;
+  --accent-alt-soft:        rgba(56, 189, 248, 0.12);
 
-  --font-display:   'Archivo Black', sans-serif;
-  --font-primary:   'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-code:      "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
+  --state-idle:             #303c50;
+  --state-candidate:        #38bdf8;
+  --state-active:           #FF5722;
+  --state-committed:        #34d399;
+  --state-rejected:         #f43f5e;
+
+  --series-1:               #ff7a4d;
+  --series-2:               #60a5fa;
+  --series-3:               #34d399;
+
+  --font-display:           'Archivo Black', "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-display-weight:    400;
+  --font-primary:           'Space Grotesk', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-mono:              "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
+  --font-code:              var(--font-mono);
+
+  --radius-sm:              6px;
+  --radius-md:              10px;
+  --radius-lg:              16px;
 }
 
 /* ─────────────────────────────────────────────
-   THEME 2: Light Editorial (Elevated Notebook / Editorial)
-   Mood: authoritative, literary, thoughtful, tactile
-   Typography: Sora 700 display, DM Sans body
-   Focal accent: Terracotta crimson (#b33927)
-───────────────────────────────────────────── */
-:root[data-theme="light"],
-.theme-light {
-  --bg:             #f8f6f1;
-  --bg-gradient:    radial-gradient(ellipse at 50% 0%, #faf8f3 0%, #f1eee4 100%);
-  --surface:        #ffffff;
-  --surface-border: #e6e2d9;
-  --text:           #1a1a1a;
-  --text-muted:     #5a554e;
-  --accent:         #b33927;
-  --accent-alt:     #2b5c54;
+   THEME 2: Editorial Cream (Elevated Light Editorial)
+   Required Fonts: sora.css, dm-sans.css
+   ───────────────────────────────────────────── */
+:root[data-theme="editorial-cream"],
+.theme-editorial-cream {
+  --bg:                     #f8f6f1;
+  --bg-gradient:            radial-gradient(ellipse at 50% 0%, #faf8f3 0%, #f1eee4 100%);
+  --surface:                #ffffff;
+  --surface-border:         #e6e2d9;
+  --surface-border-subtle:  #d8d3c7;
+  --text:                   #1a1a1a;
+  --text-muted:             #5a554e;
+  --accent:                 #b33927;
+  --accent-ink:             #8e2819;
+  --accent-on:              #ffffff;
+  --accent-soft:            rgba(179, 57, 39, 0.12);
+  --accent-alt:             #2b5c54;
+  --accent-alt-soft:        rgba(43, 92, 84, 0.12);
 
-  --font-display:   'Sora', system-ui, -apple-system, sans-serif;
-  --font-primary:   'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-code:      "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --state-idle:             #d8d3c7;
+  --state-candidate:        #2b5c54;
+  --state-active:           #b33927;
+  --state-committed:        #1e7e34;
+  --state-rejected:         #b71c1c;
+
+  --series-1:               #9a3412;
+  --series-2:               #1e40af;
+  --series-3:               #15803d;
+
+  --font-display:           'Sora', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-display-weight:    700;
+  --font-primary:           'DM Sans', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-mono:              "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --font-code:              var(--font-mono);
+
+  --radius-sm:              4px;
+  --radius-md:              8px;
+  --radius-lg:              12px;
 }
 
 /* ─────────────────────────────────────────────
-   THEME 3: High-Contrast Engineering Terminal
-   Mood: precision tooling, infrastructure, zero-noise
-   Typography: Monospace stack exclusively
-   Contrast: all pairings verified >= 4.5:1 WCAG AA
-───────────────────────────────────────────── */
-:root[data-theme="hc-terminal"],
-.theme-hc-terminal {
-  --bg:             #000000;
-  --surface:        #0d1117;
-  --surface-border: #30363d;
-  --text:           #f0f6fc;
-  --text-muted:     #c9d1d9;
-  --accent:         #58a6ff;
-  --accent-alt:     #3fb950;
+   THEME 3: Ink Paper (Classical Parchment & Deep Ink)
+   Required Fonts: none (system serif + sans stacks)
+   ───────────────────────────────────────────── */
+:root[data-theme="ink-paper"],
+.theme-ink-paper {
+  --bg:                     #f5f4ed;
+  --bg-gradient:            radial-gradient(ellipse at 50% 10%, #faf9f5 0%, #f0ede1 100%);
+  --surface:                #ffffff;
+  --surface-border:         #dedad0;
+  --surface-border-subtle:  #cac4b5;
+  --text:                   #121820;
+  --text-muted:             #4a5568;
+  --accent:                 #1b365d;
+  --accent-ink:             #10223b;
+  --accent-on:              #ffffff;
+  --accent-soft:            rgba(27, 54, 93, 0.10);
+  --accent-alt:             #1b365d;
+  --accent-alt-soft:        rgba(27, 54, 93, 0.10);
 
-  --font-display:   "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
-  --font-primary:   "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
-  --font-code:      "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
+  --state-idle:             #cac4b5;
+  --state-candidate:        #2b6cb0;
+  --state-active:           #1b365d;
+  --state-committed:        #285e61;
+  --state-rejected:         #742a2a;
+
+  --series-1:               #18181b;
+  --series-2:               #1d4ed8;
+  --series-3:               #0f766e;
+
+  --font-display:           Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", serif;
+  --font-display-weight:    400;
+  --font-primary:           system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-mono:              "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --font-code:              var(--font-mono);
+
+  --radius-sm:              2px;
+  --radius-md:              6px;
+  --radius-lg:              10px;
+}
+
+/* ─────────────────────────────────────────────
+   THEME 4: Apple Clean (Minimalist Technical Precision)
+   Required Fonts: none (native system stacks)
+   ───────────────────────────────────────────── */
+:root[data-theme="apple-clean"],
+.theme-apple-clean {
+  --bg:                     #fbfbfd;
+  --bg-gradient:            linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+  --surface:                #ffffff;
+  --surface-border:         #e5e5ea;
+  --surface-border-subtle:  #d2d2d7;
+  --text:                   #1d1d1f;
+  --text-muted:             #6e6e73;
+  --accent:                 #0066cc;
+  --accent-ink:             #004c99;
+  --accent-on:              #ffffff;
+  --accent-soft:            rgba(0, 102, 204, 0.10);
+  --accent-alt:             #0071e3;
+  --accent-alt-soft:        rgba(0, 113, 227, 0.10);
+
+  --state-idle:             #d2d2d7;
+  --state-candidate:        #5856d6;
+  --state-active:           #0066cc;
+  --state-committed:        #1b7f37;
+  --state-rejected:         #d70015;
+
+  --series-1:               #0066cc;
+  --series-2:               #5856d6;
+  --series-3:               #1b7f37;
+
+  --font-display:           -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-display-weight:    700;
+  --font-primary:           -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-mono:              "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-code:              var(--font-mono);
+
+  --radius-sm:              6px;
+  --radius-md:              12px;
+  --radius-lg:              20px;
 }

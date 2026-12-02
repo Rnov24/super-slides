@@ -12,7 +12,7 @@ The generator selects its execution mode directly from the user's initial prompt
 
 1. **Autonomous One-Shot Mode (Default)**:
    - Trigger: The user provides a topic, draft notes, or a direct deck creation prompt (e.g., "Build a deck about...", "Convert these notes into slides...").
-   - Behavior: The generator autonomously executes Phase 0 through Phase 4 in a single turn without pausing for intermediate confirmation gates. It distills notes, routes the arc, selects components, writes `slides.html`, runs verification, and delivers the finished file.
+   - Behavior: The generator autonomously executes Phase 0 through Phase 4 in a single turn without pausing for intermediate confirmation gates. It distills notes, routes the arc, selects components, writes `slides.html`, runs verification (`npm test -- slides.html`), and delivers the finished file.
 2. **Interactive Co-Design Mode**:
    - Trigger: The user explicitly requests an outline, brainstorming, or review step first (e.g., "Give me an outline first", "Let's brainstorm the structure", "Show me the beat sheet before coding").
    - Behavior: The generator presents the Beat Sheet at Gate 1, pauses for human approval, presents tokens and layouts at Gate 2, and proceeds to assembly only after explicit confirmation.
@@ -60,11 +60,11 @@ Rather than forcing all topics into an executive sales pitch, the generator clas
   4. *Iterative State Trace (Steps 1..N)*: Step-by-step state progression with candidate evaluations and cycle rejection.
   5. *Final Optimal State*: Global converged state, total cost, and quantified optimization delta.
   6. *Complexity & Takeaway*: Big-O asymptotic analysis, data structures used, and production recommendations.
-- **Preferred Component Mappings**:
+- **Preferred Component Mappings** (wrap `diagrams/*.html` inside a `layouts/split-canvas.html` or `layouts/full-diagram.html` `<section class="slide">`):
   - Concept Hook -> `layouts/pole-hero.html`
-  - Formal Rule / Invariant -> `diagrams/counter-example.html` or `layouts/split-canvas.html`
+  - Formal Rule / Invariant -> `layouts/full-diagram.html` + `diagrams/counter-example.html` or `layouts/split-canvas.html`
   - Initial State & Input -> `layouts/split-canvas.html`
-  - Iterative State Trace -> `layouts/split-canvas.html` (with `data-locked-stage`) + `diagrams/node-link-graph.html` + `patterns/data-table.css`
+  - Iterative State Trace -> `layouts/split-canvas.html` (with `.locked-stage`) + `diagrams/node-link-graph.html` + `patterns/data-table.css`
   - Final Optimal State -> `layouts/pole-stat.html` or `layouts/open-columns.html`
   - Complexity & Takeaway -> `layouts/numbered-rows.html` or `patterns/callout-strip.css`
 
@@ -77,13 +77,13 @@ Rather than forcing all topics into an executive sales pitch, the generator clas
   4. *Component Topology*: Structural topology of services, queues, and storage engines.
   5. *Data / State Flow*: End-to-end request lifecycle and message propagation.
   6. *Verification & Benchmarks*: Empirical load tests, throughput curves, and SLA compliance.
-- **Preferred Component Mappings**:
+- **Preferred Component Mappings** (wrap `diagrams/*.html` inside a `layouts/*.html` `<section class="slide">`):
   - Bottleneck -> `layouts/pole-hero.html` or `layouts/pole-stat.html`
   - Failure Modes -> `layouts/open-columns.html`
-  - Architectural Shift -> `diagrams/matrix-2x2.html` or `layouts/split-canvas.html`
-  - Component Topology -> `diagrams/architecture-stack.html` or `diagrams/mechanism-anatomy.html`
-  - Data / State Flow -> `layouts/horizontal-track.html` or `diagrams/pipeline-flow.html`
-  - Verification & Benchmarks -> `diagrams/data-charts.html` or `layouts/full-diagram.html`
+  - Architectural Shift -> `layouts/full-diagram.html` + `diagrams/matrix-2x2.html` / `diagrams/before-after-delta.html` or `layouts/split-canvas.html`
+  - Component Topology -> `layouts/full-diagram.html` + `diagrams/architecture-stack.html` or `diagrams/mechanism-anatomy.html`
+  - Data / State Flow -> `layouts/horizontal-track.html` or `layouts/full-diagram.html` + `diagrams/pipeline-flow.html` / `diagrams/sequence-flow.html`
+  - Verification & Benchmarks -> `layouts/full-diagram.html` + `diagrams/data-charts.html` (`patterns/diff-block.css` for config/code deltas)
 
 ### Arc 3: Concept Explainer
 - **When to Use**: Core computer science concepts, scientific phenomena, cryptographic primitives, and design patterns.
@@ -94,12 +94,12 @@ Rather than forcing all topics into an executive sales pitch, the generator clas
   4. *Parameter Comparison*: Behavior across differing regimes, parameters, or edge cases.
   5. *Practical Application*: Concrete implementation or production trade-off.
   6. *Key Takeaway*: Core mental model and rule of thumb.
-- **Preferred Component Mappings**:
+- **Preferred Component Mappings** (wrap `diagrams/*.html` inside a `layouts/*.html` `<section class="slide">`):
   - Phenomenon Hook -> `layouts/pole-hero.html`
-  - First-Principles Definition -> `diagrams/counter-example.html`
-  - Physical / Logical Mechanism -> `diagrams/mechanism-anatomy.html`
-  - Parameter Comparison -> `layouts/open-columns.html` or `diagrams/matrix-2x2.html`
-  - Practical Application -> `diagrams/pipeline-flow.html` or `layouts/horizontal-track.html`
+  - First-Principles Definition -> `layouts/full-diagram.html` + `diagrams/counter-example.html`
+  - Physical / Logical Mechanism -> `layouts/full-diagram.html` + `diagrams/mechanism-anatomy.html`
+  - Parameter Comparison -> `layouts/open-columns.html` or `layouts/full-diagram.html` + `diagrams/matrix-2x2.html`
+  - Practical Application -> `layouts/full-diagram.html` + `diagrams/pipeline-flow.html` / `diagrams/sequence-flow.html` or `layouts/horizontal-track.html`
   - Key Takeaway -> `layouts/numbered-rows.html` or `layouts/pole-stat.html`
 
 ### Arc 4: Executive Pitch
@@ -111,20 +111,24 @@ Rather than forcing all topics into an executive sales pitch, the generator clas
   4. *Solution*: The transformative product, platform, or operational model.
   5. *Proof*: Customer validation, unit economics, and benchmark ROI.
   6. *Call to Action*: Immediate deployment roadmap, pilot scope, or capital ask.
-- **Preferred Component Mappings**:
+- **Preferred Component Mappings** (wrap `diagrams/*.html` inside a `layouts/*.html` `<section class="slide">`):
   - Hook -> `layouts/pole-hero.html`
   - Problem -> `layouts/pole-stat.html` or `layouts/split-canvas.html`
   - Friction -> `layouts/open-columns.html`
   - Solution -> `layouts/horizontal-track.html` or `patterns/accent-focal-block.css`
-  - Proof -> `diagrams/data-charts.html` or `layouts/open-columns.html`
+  - Proof -> `layouts/full-diagram.html` + `diagrams/data-charts.html` or `layouts/open-columns.html`
   - Call to Action -> `layouts/numbered-rows.html` + `patterns/callout-strip.css`
 
 ---
 
-## 5. Slide Count Budget & The 1-Takeaway Rule
+## 5. Slide Count Budget, Density Modes & The 1-Takeaway Rule
 
 - **Budget**: Strictly 6 to 12 slides. Every slide must earn its place.
 - **The 1-Takeaway Rule**: Each slide conveys exactly one unambiguous, declarative conclusion.
+- **Density Mode Routing**:
+  - **Speaker-Led (Default)**: Live talks and executive pitches. One focal claim per slide, generous whitespace, and narrative prose `<= 40` words per slide.
+  - **Reading-First (Async RFCs / Reviews)**: Detailed technical specs and handouts. Express denser facts using structured `layouts/numbered-rows.html`, `layouts/open-columns.html`, `patterns/data-table.css`, `patterns/diff-block.css`, or `patterns/roadmap-grid.css` while keeping narrative prose paragraphs `<= 40` words and body text `>= 18px`.
+- **CJK / Non-Spaced Text Equivalency**: For Chinese, Japanese, or Korean decks, treat `~120` CJK characters as equivalent to `40` space-separated words under `R-15`.
 
 ---
 
@@ -135,7 +139,7 @@ When generating or presenting the outline, use this structured schema:
 | Slide # | Arc Stage | Action Title | Core Takeaway | Assigned Layout / Diagram | Rhythm Role |
 |:---|:---|:---|:---|:---|:---|
 | 1 | Concept Hook | Regional Fiber Optimization | Prim MST cuts cabling costs by 47% across 7 Cirebon distribution hubs | `layouts/pole-hero.html` | Pole |
-| 2 | Formal Invariant | The Cut Property Guarantee | Greedily selecting the minimum crossing edge prevents cyclic partitions | `diagrams/counter-example.html` | Analytical |
+| 2 | Formal Invariant | The Cut Property Guarantee | Greedily selecting the minimum crossing edge prevents cyclic partitions | `layouts/full-diagram.html` + `diagrams/counter-example.html` | Analytical |
 | 3 | Initial State | Candidate Topology & Metrics | 7 hubs and 9 candidate fiber links prior to minimum spanning tree selection | `layouts/split-canvas.html` | Analytical |
 | 4 | Step 01 Trace | Seed Cut Expansion from Hub A | Minimum link A-B (4 km) selected; cross-cut candidates updated | `layouts/split-canvas.html` + `diagrams/node-link-graph.html` | Analytical (Locked) |
 | 5 | Step 02 Trace | Cut Frontier Expansion | Link B-D (6 km) added; redundant cycle candidate C-D rejected | `layouts/split-canvas.html` + `diagrams/node-link-graph.html` | Analytical (Locked) |

@@ -1,0 +1,206 @@
+<!--
+  Diagram Archetype: Before/After Architecture Delta (Synchronized Snapshots + Change Ledger)
+  Budget Adherence: 2 synchronized local-coord topology panels, 1 center change ledger, redundant + / - / delta / dashed encodings.
+  Discipline: 4px grid snap, viewBox 1200x675, zero elevation shadows, >= 14px SVG labels, orthogonal r=8 connectors.
+  Note: If embedding multiple instances in one deck, give pattern/marker IDs a unique suffix.
+-->
+
+<section class="diagram-spec" data-diagram="before-after-delta">
+  <div class="diagram-frame">
+    <svg class="diagram-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="bad-title bad-desc">
+      <title id="bad-title">Before and After Architecture Delta</title>
+      <desc id="bad-desc">Synchronized Before (v1) and After (v2) topologies separated by a change ledger showing removed Poller, added Cache, changed Worker mode, and rewired DB read path.</desc>
+      <defs>
+        <pattern id="bad-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-opacity="0.25"/>
+        </pattern>
+        <marker id="bad-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="var(--text-muted)" />
+        </marker>
+        <marker id="bad-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="var(--accent)" />
+        </marker>
+        <marker id="bad-arrow-add" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="var(--state-committed)" />
+        </marker>
+      </defs>
+
+      <rect width="1200" height="675" fill="url(#bad-grid)" rx="8" />
+
+      <!-- PANEL 1: BEFORE (v1) -->
+      <g transform="translate(40, 48)">
+        <text x="0" y="24" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.1em" fill="var(--text-muted)">BEFORE · V1 DIRECT POLLING</text>
+        <rect x="0" y="40" width="376" height="540" rx="8" fill="none" stroke="var(--surface-border)" stroke-width="1" />
+
+        <!-- Connectors before nodes -->
+        <!-- API -> Poller (removed) -->
+        <line x1="188" y1="156" x2="188" y2="216" stroke="var(--state-rejected)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#bad-arrow)" />
+        <!-- Poller -> Worker (removed) -->
+        <line x1="188" y1="300" x2="188" y2="360" stroke="var(--state-rejected)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#bad-arrow)" />
+        <!-- Worker -> DB (unchanged) -->
+        <line x1="188" y1="444" x2="188" y2="480" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#bad-arrow)" />
+
+        <!-- API (Retained, same local coords) -->
+        <g transform="translate(88, 72)">
+          <rect width="200" height="84" rx="6" fill="var(--bg)" />
+          <rect width="200" height="84" rx="6" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+          <text x="100" y="36" text-anchor="middle" font-family="var(--font-primary)" font-size="18" fill="var(--text)">API Gateway</text>
+          <text x="100" y="62" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">sync:8080</text>
+        </g>
+
+        <!-- Poller (REMOVED) -->
+        <g transform="translate(88, 216)">
+          <rect width="200" height="84" rx="6" fill="var(--bg)" />
+          <rect width="200" height="84" rx="6" fill="var(--surface)" stroke="var(--state-rejected)" stroke-width="1.5" stroke-dasharray="4 4" />
+          <rect x="12" y="10" width="28" height="22" rx="2" fill="var(--surface)" stroke="var(--state-rejected)" stroke-width="1" />
+          <text x="26" y="26" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-rejected)">-</text>
+          <text x="116" y="38" text-anchor="middle" font-family="var(--font-primary)" font-size="18" fill="var(--text-muted)" text-decoration="line-through">Cron Poller</text>
+          <text x="100" y="64" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--state-rejected)">REMOVED</text>
+        </g>
+
+        <!-- Worker (CHANGED) -->
+        <g transform="translate(88, 360)">
+          <rect width="200" height="84" rx="6" fill="var(--bg)" />
+          <rect width="200" height="84" rx="6" fill="var(--surface)" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="1.5" />
+          <text x="100" y="36" text-anchor="middle" font-family="var(--font-primary)" font-size="18" fill="var(--text)">Worker</text>
+          <text x="100" y="62" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">poll:500ms</text>
+        </g>
+
+        <!-- DB (Retained) -->
+        <g transform="translate(88, 484)">
+          <rect width="200" height="72" rx="6" fill="var(--bg)" />
+          <rect width="200" height="72" rx="6" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+          <text x="100" y="32" text-anchor="middle" font-family="var(--font-primary)" font-size="18" fill="var(--text)">Primary DB</text>
+          <text x="100" y="56" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">pg:5432</text>
+        </g>
+      </g>
+
+      <!-- CENTER PANEL: CHANGES LEDGER -->
+      <g transform="translate(440, 48)">
+        <text x="160" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.1em" fill="var(--accent-ink)">CHANGES LEDGER</text>
+        <line x1="0" y1="40" x2="320" y2="40" stroke="var(--surface-border)" stroke-width="1" />
+
+        <!-- Entry 1: REMOVED -->
+        <g transform="translate(0, 88)">
+          <rect width="320" height="96" rx="6" fill="var(--bg)" stroke="var(--surface-border)" stroke-width="1" />
+          <text x="16" y="28" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-rejected)">- REMOVED: Cron Poller</text>
+          <text x="16" y="54" font-family="var(--font-primary)" font-size="15" fill="var(--text-muted)">
+            <tspan x="16" dy="0">Eliminated 500ms polling loop</tspan>
+            <tspan x="16" dy="22">and idle database reads.</tspan>
+          </text>
+        </g>
+
+        <!-- Entry 2: ADDED -->
+        <g transform="translate(0, 208)">
+          <rect width="320" height="96" rx="6" fill="var(--bg)" stroke="var(--state-committed)" stroke-width="1.5" />
+          <text x="16" y="28" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed)">+ ADDED: Event Cache</text>
+          <text x="16" y="54" font-family="var(--font-primary)" font-size="15" fill="var(--text)">
+            <tspan x="16" dy="0">In-memory queue absorbs bursts</tspan>
+            <tspan x="16" dy="22">before worker dispatch.</tspan>
+          </text>
+        </g>
+
+        <!-- Entry 3: CHANGED -->
+        <g transform="translate(0, 328)">
+          <rect width="320" height="96" rx="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5" />
+          <text x="16" y="28" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent-ink)">Δ CHANGED: Worker</text>
+          <text x="16" y="54" font-family="var(--font-primary)" font-size="15" fill="var(--text)">
+            <tspan x="16" dy="0">Switched poll:500ms to push</tspan>
+            <tspan x="16" dy="22">stream mode (p99: 4ms).</tspan>
+          </text>
+        </g>
+
+        <!-- Entry 4: REWIRED -->
+        <g transform="translate(0, 448)">
+          <rect width="320" height="96" rx="6" fill="var(--bg)" stroke="var(--surface-border)" stroke-width="1" />
+          <text x="16" y="28" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text)">REWIRED: API -> Cache</text>
+          <text x="16" y="54" font-family="var(--font-primary)" font-size="15" fill="var(--text-muted)">
+            <tspan x="16" dy="0">Gateway writes directly to</tspan>
+            <tspan x="16" dy="22">Event Cache ring buffer.</tspan>
+          </text>
+        </g>
+      </g>
+
+      <!-- PANEL 2: AFTER (v2) -->
+      <g transform="translate(784, 48)">
+        <text x="0" y="24" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.1em" fill="var(--accent-ink)">AFTER · V2 PUSH STREAM</text>
+        <rect x="0" y="40" width="376" height="540" rx="8" fill="none" stroke="var(--surface-border)" stroke-width="1" />
+
+        <!-- Connectors before nodes -->
+        <!-- API -> Event Cache (ADDED / REWIRED) -->
+        <line x1="188" y1="156" x2="188" y2="212" stroke="var(--state-committed)" stroke-width="2.5" marker-end="url(#bad-arrow-add)" />
+        <!-- Event Cache -> Worker (ADDED) -->
+        <line x1="188" y1="300" x2="188" y2="356" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#bad-arrow-accent)" />
+        <!-- Worker -> DB (unchanged) -->
+        <line x1="188" y1="444" x2="188" y2="480" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#bad-arrow)" />
+
+        <!-- API (Retained, identical coords) -->
+        <g transform="translate(88, 72)">
+          <rect width="200" height="84" rx="6" fill="var(--bg)" />
+          <rect width="200" height="84" rx="6" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+          <text x="100" y="36" text-anchor="middle" font-family="var(--font-primary)" font-size="18" fill="var(--text)">API Gateway</text>
+          <text x="100" y="62" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">sync:8080</text>
+        </g>
+
+        <!-- Event Cache (ADDED) -->
+        <g transform="translate(88, 216)">
+          <rect width="200" height="84" rx="6" fill="var(--bg)" />
+          <rect width="200" height="84" rx="6" fill="var(--surface)" stroke="var(--state-committed)" stroke-width="2" />
+          <rect x="12" y="10" width="28" height="22" rx="2" fill="var(--surface)" stroke="var(--state-committed)" stroke-width="1" />
+          <text x="26" y="26" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed)">+</text>
+          <text x="116" y="38" text-anchor="middle" font-family="var(--font-primary)" font-size="18" fill="var(--text)">Event Cache</text>
+          <text x="100" y="64" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--state-committed)">ring:push</text>
+        </g>
+
+        <!-- Worker (CHANGED + FOCAL) -->
+        <g transform="translate(88, 360)">
+          <rect width="200" height="84" rx="6" fill="var(--bg)" />
+          <rect width="200" height="84" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+          <rect x="12" y="10" width="28" height="22" rx="2" fill="var(--accent)" />
+          <text x="26" y="26" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent-on)">Δ</text>
+          <text x="116" y="38" text-anchor="middle" font-family="var(--font-primary)" font-size="18" fill="var(--text)">Worker</text>
+          <text x="100" y="64" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--accent-ink)">stream:4ms</text>
+        </g>
+
+        <!-- DB (Retained, identical coords) -->
+        <g transform="translate(88, 484)">
+          <rect width="200" height="72" rx="6" fill="var(--bg)" />
+          <rect width="200" height="72" rx="6" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+          <text x="100" y="32" text-anchor="middle" font-family="var(--font-primary)" font-size="18" fill="var(--text)">Primary DB</text>
+          <text x="100" y="56" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">pg:5432</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .diagram-spec {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .diagram-frame {
+    width: 100%;
+    max-height: 720px;
+    border: none;
+    overflow: hidden;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .diagram-frame.diagram-frame--bordered {
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md, 8px);
+    background: var(--surface);
+  }
+  .diagram-svg {
+    display: block;
+    max-width: 100%;
+    max-height: 720px;
+    width: auto;
+    height: 100%;
+  }
+</style>

@@ -1,103 +1,117 @@
 <!--
   Diagram Archetype: Pipeline Flow (End-to-End Sequential Processing Stream)
-  Budget Adherence: 4 process stages, 3 connector spans with travelling flow dots, 1 focal active stage.
-  Discipline: 4px grid snap, viewBox 1200x675, zero elevation shadows, opaque halo pill markers.
+  Budget Adherence: 4 role-distinct process stages, 3 orthogonal connector spans with arrowheads, 1 focal stage.
+  Discipline: 4px grid snap, viewBox 1200x675, zero elevation shadows, opaque backing masks behind nodes.
+  Note: If embedding multiple instances in one deck, give pattern/marker IDs a unique suffix.
 -->
 
 <section class="diagram-spec" data-diagram="pipeline-flow">
   <div class="diagram-frame">
-    <svg class="diagram-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet">
+    <svg class="diagram-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="pf-title pf-desc">
+      <title id="pf-title">Four-Stage Stream Processing Pipeline</title>
+      <desc id="pf-desc">Sequential flow from dashed Input Wire Ingress through Zero-Copy Parse, focal Cut Evaluation, and durable WAL Commit storage.</desc>
       <defs>
         <pattern id="pf-grid" width="40" height="40" patternUnits="userSpaceOnUse">
           <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-opacity="0.25"/>
         </pattern>
+        <marker id="pf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--surface-border-subtle, var(--surface-border))" />
+        </marker>
+        <marker id="pf-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
       </defs>
 
       <rect width="1200" height="675" fill="url(#pf-grid)" rx="8" />
 
-      <!-- Connecting Flow Lines (Background Track + Animated Travelling Flow) -->
-      <line x1="260" y1="337" x2="360" y2="337" stroke="var(--surface-border)" stroke-width="3" />
-      <line x1="260" y1="337" x2="360" y2="337" stroke="var(--accent-alt)" stroke-width="3" class="micro-connector-flow" />
+      <!-- Connecting Flow Lines (Painted before nodes; arrowheads clear target edges) -->
+      <line x1="252" y1="336" x2="344" y2="336" stroke="var(--surface-border)" stroke-width="3" marker-end="url(#pf-arrow)" />
+      <line x1="252" y1="336" x2="340" y2="336" stroke="var(--accent-alt)" stroke-width="3" class="micro-connector-flow" />
 
-      <line x1="560" y1="337" x2="660" y2="337" stroke="var(--surface-border)" stroke-width="3" />
-      <line x1="560" y1="337" x2="660" y2="337" stroke="var(--accent)" stroke-width="3" class="micro-connector-flow" />
+      <line x1="552" y1="336" x2="644" y2="336" stroke="var(--accent)" stroke-width="3" marker-end="url(#pf-arrow-accent)" />
+      <line x1="552" y1="336" x2="640" y2="336" stroke="var(--accent)" stroke-width="3" class="micro-connector-flow" />
 
-      <line x1="860" y1="337" x2="960" y2="337" stroke="var(--surface-border)" stroke-width="3" />
-      <line x1="860" y1="337" x2="960" y2="337" stroke="var(--accent-alt)" stroke-width="3" class="micro-connector-flow" />
+      <line x1="852" y1="336" x2="944" y2="336" stroke="var(--surface-border)" stroke-width="3" marker-end="url(#pf-arrow)" />
+      <line x1="852" y1="336" x2="940" y2="336" stroke="var(--accent-alt)" stroke-width="3" class="micro-connector-flow" />
 
-      <!-- STAGE 1: INGESTION (X: 60 to 260) -->
-      <g transform="translate(60, 207)">
-        <rect width="200" height="260" rx="8" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
-        <rect x="16" y="16" width="70" height="24" rx="4" fill="var(--bg)" />
-        <text x="51" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--text-muted)">STAGE 01</text>
+      <!-- STAGE 1: INPUT / INGRESS (Dashed input treatment + rx=2 type chip) -->
+      <g transform="translate(52, 208)">
+        <rect width="200" height="256" rx="8" fill="var(--bg)" />
+        <rect width="200" height="256" rx="8" fill="var(--surface)" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="1.5" stroke-dasharray="5 4" />
+        <rect x="16" y="16" width="76" height="24" rx="2" fill="none" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="54" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">INPUT</text>
 
-        <text x="16" y="76" font-family="var(--font-primary)" font-size="20" font-weight="700" fill="var(--text)">Wire Ingress</text>
+        <text x="16" y="76" font-family="var(--font-primary)" font-size="20" fill="var(--text)">Wire Ingress</text>
         <text x="16" y="104" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Direct NIC DMA</text>
 
         <line x1="16" y1="124" x2="184" y2="124" stroke="var(--surface-border)" stroke-width="1" />
 
-        <text x="16" y="152" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">THROUGHPUT</text>
-        <text x="16" y="174" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--text)">240 GB/s</text>
+        <text x="16" y="152" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">THROUGHPUT</text>
+        <text x="16" y="176" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--text)">240 GB/s</text>
 
-        <rect x="16" y="210" width="168" height="28" rx="4" fill="var(--bg)" stroke="var(--surface-border)" stroke-width="1" />
-        <text x="100" y="228" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">HARDWARE BOUND</text>
+        <rect x="16" y="204" width="168" height="32" rx="4" fill="var(--bg)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="100" y="224" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">NIC BOUND</text>
       </g>
 
-      <!-- STAGE 2: PARSING (X: 360 to 560) -->
-      <g transform="translate(360, 207)">
-        <rect width="200" height="260" rx="8" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
-        <rect x="16" y="16" width="70" height="24" rx="4" fill="var(--bg)" />
-        <text x="51" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--text-muted)">STAGE 02</text>
+      <!-- STAGE 2: COMPUTE / PARSING (Solid compute treatment + rx=2 type chip) -->
+      <g transform="translate(352, 208)">
+        <rect width="200" height="256" rx="8" fill="var(--bg)" />
+        <rect width="200" height="256" rx="8" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <rect x="16" y="16" width="96" height="24" rx="2" fill="none" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="64" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">COMPUTE</text>
 
-        <text x="16" y="76" font-family="var(--font-primary)" font-size="20" font-weight="700" fill="var(--text)">Zero-Copy Parse</text>
+        <text x="16" y="76" font-family="var(--font-primary)" font-size="20" fill="var(--text)">Zero-Copy Parse</text>
         <text x="16" y="104" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Off-heap arena slabs</text>
 
         <line x1="16" y1="124" x2="184" y2="124" stroke="var(--surface-border)" stroke-width="1" />
 
-        <text x="16" y="152" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">HEAP CHURN</text>
-        <text x="16" y="174" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--state-committed, #34d399)">0 MB / SEC</text>
+        <text x="16" y="152" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">HEAP CHURN</text>
+        <text x="16" y="176" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--state-committed)">0 MB / SEC</text>
 
-        <rect x="16" y="210" width="168" height="28" rx="4" fill="var(--bg)" stroke="var(--surface-border)" stroke-width="1" />
-        <text x="100" y="228" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">CPU BOUND</text>
+        <rect x="16" y="204" width="168" height="32" rx="4" fill="var(--bg)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="100" y="224" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">CPU BOUND</text>
       </g>
 
-      <!-- STAGE 3: FOCAL ACCENT STAGE (X: 660 to 860) -->
-      <g transform="translate(660, 187)">
-        <rect width="200" height="300" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5" />
-        <rect x="16" y="16" width="80" height="24" rx="4" fill="var(--accent-soft, rgba(255, 87, 34, 0.14))" />
-        <text x="56" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">FOCAL 03</text>
+      <!-- STAGE 3: FOCAL ACCENT STAGE (Opaque backing mask + accent tint + rx=2 FOCAL chip) -->
+      <g transform="translate(652, 188)">
+        <rect width="200" height="296" rx="8" fill="var(--bg)" />
+        <rect width="200" height="296" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" />
+        <rect x="16" y="16" width="80" height="24" rx="2" fill="var(--accent)" />
+        <text x="56" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent-on)">FOCAL</text>
 
-        <text x="16" y="76" font-family="var(--font-primary)" font-size="20" font-weight="700" fill="var(--text)">Cut Evaluation</text>
-        <text x="16" y="104" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">16-core parallel greedy</text>
+        <text x="16" y="76" font-family="var(--font-primary)" font-size="20" fill="var(--text)">Cut Evaluation</text>
+        <text x="16" y="104" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">16-core parallel</text>
 
         <line x1="16" y1="124" x2="184" y2="124" stroke="var(--accent)" stroke-width="1.5" />
 
-        <text x="16" y="152" font-family="var(--font-mono)" font-size="12" fill="var(--accent)">CYCLE CHECK</text>
-        <text x="16" y="174" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--accent)">SUB-1.5MS</text>
+        <text x="16" y="152" font-family="var(--font-mono)" font-size="14" fill="var(--accent-ink)">CYCLE CHECK</text>
+        <text x="16" y="176" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--accent-ink)">SUB-1.5MS</text>
 
-        <text x="16" y="206" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">CONVERGENCE</text>
+        <text x="16" y="204" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">CONVERGENCE</text>
         <text x="16" y="228" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--text)">OPTIMAL TREE</text>
 
-        <rect x="16" y="250" width="168" height="28" rx="4" fill="var(--accent-soft, rgba(255, 87, 34, 0.14))" stroke="var(--accent)" stroke-width="1" />
-        <text x="100" y="268" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">CORE BOTTLENECK</text>
+        <rect x="16" y="248" width="168" height="32" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5" />
+        <text x="100" y="268" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent-ink)">BOTTLENECK</text>
       </g>
 
-      <!-- STAGE 4: COMMIT (X: 960 to 1160) -->
-      <g transform="translate(960, 207)">
-        <rect width="200" height="260" rx="8" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
-        <rect x="16" y="16" width="70" height="24" rx="4" fill="var(--bg)" />
-        <text x="51" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--text-muted)">STAGE 04</text>
+      <!-- STAGE 4: STORE / COMMIT (Persistent store accent bar + rx=2 STORE chip) -->
+      <g transform="translate(952, 208)">
+        <rect width="200" height="256" rx="8" fill="var(--bg)" />
+        <rect width="200" height="256" rx="8" fill="var(--surface)" stroke="var(--state-committed)" stroke-width="1.5" />
+        <line x1="16" y1="4" x2="184" y2="4" stroke="var(--state-committed)" stroke-width="4" />
+        <rect x="16" y="16" width="80" height="24" rx="2" fill="none" stroke="var(--state-committed)" stroke-width="1" />
+        <text x="56" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed)">STORE</text>
 
-        <text x="16" y="76" font-family="var(--font-primary)" font-size="20" font-weight="700" fill="var(--text)">WAL Commit</text>
+        <text x="16" y="76" font-family="var(--font-primary)" font-size="20" fill="var(--text)">WAL Commit</text>
         <text x="16" y="104" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">io_uring NVMe sync</text>
 
         <line x1="16" y1="124" x2="184" y2="124" stroke="var(--surface-border)" stroke-width="1" />
 
-        <text x="16" y="152" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">PERSISTENCE</text>
-        <text x="16" y="174" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--state-committed, #34d399)">DURABLE</text>
+        <text x="16" y="152" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">PERSISTENCE</text>
+        <text x="16" y="176" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--state-committed)">DURABLE</text>
 
-        <rect x="16" y="210" width="168" height="28" rx="4" fill="var(--bg)" stroke="var(--surface-border)" stroke-width="1" />
-        <text x="100" y="228" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">IO BOUND</text>
+        <rect x="16" y="204" width="168" height="32" rx="4" fill="var(--bg)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="100" y="224" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">IO BOUND</text>
       </g>
     </svg>
   </div>
@@ -112,13 +126,18 @@
   .diagram-frame {
     width: 100%;
     max-height: 720px;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md, 8px);
+    border: none;
     overflow: hidden;
-    background: var(--surface);
+    background: transparent;
+    padding: 0;
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+  .diagram-frame.diagram-frame--bordered {
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md, 8px);
+    background: var(--surface);
   }
   .diagram-svg {
     display: block;

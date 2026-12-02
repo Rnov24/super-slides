@@ -1,0 +1,83 @@
+/*
+ * Pattern: Semantic Diff Block
+ * Purpose: Before/After code, config, or policy diff block using state tokens.
+ * Specifications:
+ * - >= 18px monospace floor (var(--font-code)) for projector legibility.
+ * - Redundant +/- prefix symbols paired with var(--state-committed) / var(--state-rejected).
+ * - Hairline 1px border on var(--surface), zero box shadows.
+ */
+
+.diff-block {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md, 8px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.diff-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--surface-border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.diff-block-body {
+  padding: 16px 0;
+  font-family: var(--font-code);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.diff-line {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 4px 20px;
+  border-left: 3px solid transparent;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.diff-prefix {
+  flex-shrink: 0;
+  font-weight: 700;
+  user-select: none;
+}
+
+.diff-ctx {
+  color: var(--text-muted);
+}
+
+.diff-add {
+  border-left-color: var(--state-committed);
+  background: var(--accent-alt-soft);
+}
+
+.diff-add .diff-prefix {
+  color: var(--state-committed);
+}
+
+.diff-del {
+  border-left-color: var(--state-rejected);
+  background: var(--accent-soft);
+}
+
+.diff-del .diff-prefix {
+  color: var(--state-rejected);
+  text-decoration: line-through;
+}
+
+.diff-del .diff-code {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}

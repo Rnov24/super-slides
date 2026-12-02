@@ -1,0 +1,81 @@
+/*
+ * Pattern: Open Roadmap Grid
+ * Purpose: Pure CSS-grid roadmap / horizon columns (NOW / NEXT / LATER / VISION) without card boxes.
+ * Specifications:
+ * - Separated strictly by 1px hairline dividers and top accent rules.
+ * - >= 18px body text floor for all milestone items.
+ * - Zero box shadows.
+ */
+
+.roadmap-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.roadmap-grid:has(> .roadmap-col:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.roadmap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 28px;
+  border-top: 2px solid var(--surface-border);
+  border-left: 1px solid var(--surface-border);
+}
+
+.roadmap-col:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.roadmap-col:last-child {
+  padding-right: 0;
+}
+
+.roadmap-col.roadmap-now {
+  border-top-color: var(--accent);
+}
+
+.roadmap-col.roadmap-next {
+  border-top-color: var(--accent-alt);
+}
+
+.roadmap-col.roadmap-later {
+  border-top-color: var(--surface-border-subtle, var(--surface-border));
+}
+
+.roadmap-phase {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.roadmap-now .roadmap-phase {
+  color: var(--accent-ink);
+}
+
+.roadmap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.roadmap-item {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--text);
+  padding-left: 14px;
+  border-left: 2px solid var(--surface-border);
+}
+
+.roadmap-now .roadmap-item {
+  border-left-color: var(--accent);
+}

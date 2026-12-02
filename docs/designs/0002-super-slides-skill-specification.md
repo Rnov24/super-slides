@@ -1,8 +1,15 @@
 # Super Slides: Unified AgentSkill for Zero-Dependency HTML Presentations
 
 * **Author:** @rnov24
-* **Status:** Approved
+* **Status:** Implemented (Amended by `SKILL.md`, `references/`, `library/`, and `templates/deck-skeleton.html`)
 * **Date:** 2026-11-14
+
+> [!NOTE]
+> **Implementation Alignment Note (2026-11-15 / Current):** Several draft details in this specification evolved during implementation:
+> - **Speaker Notes Removed**: In-page `#speaker-hud` (`N` key), `data-notes`, and `R-08` were removed per author decision (`2026-11-15`).
+> - **Modular `library/` Architecture**: Draft playbooks `references/03-components-and-layouts.md`, `04-svg-diagram-primitives.md`, and `05-anti-slop-deck-audit.md` were replaced by `library/` (`layouts/`, `diagrams/`, `patterns/`, `themes/`, `fonts/`, `animations/`), `references/03-svg-diagram-rules.md` (4px grid snap), and `references/04-anti-slop-audit.md` (`R-01`..`R-17`).
+> - **Unboxed Layouts & Embedded Fonts**: `Layout-Bento` was replaced by unboxed spatial layouts (`pole-hero`, `pole-stat`, `open-columns`, `numbered-rows`, `split-canvas`, `horizontal-track`, `full-diagram`); base64 woff2 fonts (`library/fonts/`) complement system font stacks.
+> - **Runtime & Verification**: `DeckEngine` implements the crossfade model (`0003` amendment) rather than instant cuts, and `tests/verify-deck.mjs` validates `SKILL.md`, `templates/`, `library/`, and `examples/` (or a passed HTML file).
 
 --------------------------------------------------------------------------------
 
@@ -153,7 +160,7 @@ The `super-slides` repository is divided into two operational domains:
   2. *R-02 Icon Sanity*: Ban generic decorative emojis and meaningless rocket/brain/lightbulb SVGs.
   3. *R-03 Text Economy*: Zero paragraphs exceeding 3 lines; ban bullet-point walls.
   4. *R-04 Zero Network*: 0 external `<link>` or `<script>` tags; zero CDN dependencies.
-  5. *R-05 Em-Dash Ban*: Ban AI-filler em-dashes (`—`) in slide headlines and body copy.
+  5. *R-05 Em-Dash Ban*: Ban AI-filler em-dashes in slide headlines and body copy.
   6. *R-06 Aspect Containment*: Verify 16:9 matrix scaling works without vertical scrollbars.
   7. *R-07 Contrast Guarantee*: Ensure text contrast passes 4.5:1.
   8. *R-08 Speaker Notes Complete*: Every slide must contain presenter scripts in `data-notes`.

@@ -1,0 +1,95 @@
+/*
+ * Pattern: Projector Code & Terminal Block
+ * Purpose: High-legibility code snippet, configuration diff, or CLI trace panel.
+ * Specifications:
+ * - >= 18px monospace floor (var(--font-code)) for conference projector legibility.
+ * - Hairline 1px border on var(--surface), zero box shadows.
+ * - Optional highlighted line (.code-line.is-focal) using var(--accent-soft) + var(--accent).
+ */
+
+.code-block {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md, 8px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--surface-border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.code-block-header .code-lang {
+  color: var(--accent-ink);
+}
+
+.code-block-pre {
+  margin: 0;
+  padding: 20px 24px;
+  font-family: var(--font-code);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.code-line {
+  display: block;
+  padding: 2px 12px;
+  margin: 0 -12px;
+  border-left: 3px solid transparent;
+}
+
+.code-line.is-focal {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+}
+
+.code-line .code-muted {
+  color: var(--text-muted);
+}
+
+.code-line .code-accent {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* Optional 1-accent-dot terminal window chrome */
+.code-block--terminal .code-block-header {
+  justify-content: flex-start;
+  gap: 14px;
+  background: var(--bg);
+}
+
+.code-block--terminal .term-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.code-block--terminal .term-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface-border-subtle, var(--text-muted));
+}
+
+.code-block--terminal .term-dot.is-accent {
+  background: var(--accent);
+}
+
+.code-block--terminal .code-lang {
+  margin-left: auto;
+}

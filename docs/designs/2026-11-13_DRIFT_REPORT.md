@@ -1,4 +1,6 @@
-# EGM Drift Report (2026-11-13)
+# EGM Drift Report (2026-11-13) - Historical Baseline (Superseded)
+
+> **Historical Note:** This baseline audited the superseded TypeScript library design (`0001-core-deck-engine.md`). The repository now implements the zero-dependency AgentSkill architecture (`SKILL.md`, `library/`, `templates/deck-skeleton.html`, `tests/verify-deck.mjs`).
 
 ## 0001-core-deck-engine.md
 

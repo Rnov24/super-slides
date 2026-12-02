@@ -46,6 +46,7 @@
 
 .data-table .row-total,
 .data-table tr.row-total td {
+  font-family: var(--font-mono);
   font-weight: 700;
   border-top: 2px solid var(--surface-border);
   border-bottom: none;
@@ -55,16 +56,19 @@
 
 .data-table .cell-num {
   text-align: right;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .data-table .cell-delta-pos {
-  color: var(--state-committed, #34d399);
+  font-family: var(--font-mono);
+  color: var(--state-committed);
   font-weight: 700;
 }
 
 .data-table .cell-delta-neg {
-  color: var(--accent);
+  font-family: var(--font-mono);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 

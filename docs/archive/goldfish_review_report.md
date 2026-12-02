@@ -1,4 +1,6 @@
-# Goldfish Annotated Review Report
+# Goldfish Annotated Review Report (Archived)
+
+> **Archived Notice:** Moved from repository root to `docs/archive/`. Round 1 review of `docs/designs/0002-super-slides-skill-specification.md` prior to the `library/` modular refactor and speaker-notes removal.
 
 **Status:** resolved  
 **Target:** `docs/designs/0002-super-slides-skill-specification.md` (`Lines 1-309`)

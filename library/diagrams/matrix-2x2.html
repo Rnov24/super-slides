@@ -1,80 +1,96 @@
 <!--
   Diagram Archetype: Matrix 2x2 (Four-Quadrant Strategic Positioning Matrix)
-  Budget Adherence: 4 quadrants, 2 labeled axes with arrow markers, 1 highlighted target quadrant.
+  Budget Adherence: 4 separated quadrant cells, 2 labeled axes with arrow markers, 1 highlighted target quadrant.
   Discipline: 4px grid snap, viewBox 1200x675, zero elevation shadows, all colors via semantic var(--*).
+  Note: If embedding multiple instances in one deck, give pattern/marker IDs a unique suffix.
 -->
 
 <section class="diagram-spec" data-diagram="matrix-2x2">
   <div class="diagram-frame">
-    <svg class="diagram-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet">
+    <svg class="diagram-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="m2-title m2-desc">
+      <title id="m2-title">Strategic 2x2 Architecture Positioning Matrix</title>
+      <desc id="m2-desc">Four-quadrant positioning matrix plotting throughput against memory architecture, highlighting Super-Slides Engine in the top-right target quadrant.</desc>
       <defs>
         <pattern id="m2-grid" width="40" height="40" patternUnits="userSpaceOnUse">
           <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-opacity="0.25"/>
         </pattern>
+        <marker id="m2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--surface-border-subtle, var(--surface-border))" />
+        </marker>
       </defs>
 
       <rect width="1200" height="675" fill="url(#m2-grid)" rx="8" />
 
-      <!-- MATRIX BACKGROUND PLANES -->
-      <!-- Top Right Quadrant (Target Position - Subtle Accent Tint) -->
-      <rect x="600" y="75" width="480" height="240" fill="var(--accent-soft, rgba(255, 87, 34, 0.08))" rx="4" />
-      <rect x="600" y="75" width="480" height="240" fill="none" stroke="var(--accent)" stroke-width="1.5" rx="4" />
+      <!-- AXES CROSSING CLEANLY BETWEEN SEPARATED CELLS -->
+      <line x1="600" y1="68" x2="600" y2="604" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="2" marker-start="url(#m2-arrow)" marker-end="url(#m2-arrow)" />
+      <line x1="220" y1="336" x2="980" y2="336" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="2" marker-start="url(#m2-arrow)" marker-end="url(#m2-arrow)" />
 
-      <!-- AXES LINES -->
-      <!-- Vertical Y Axis -->
-      <line x1="600" y1="50" x2="600" y2="575" stroke="var(--surface-border)" stroke-width="2" />
-      <!-- Horizontal X Axis -->
-      <line x1="100" y1="315" x2="1100" y2="315" stroke="var(--surface-border)" stroke-width="2" />
-
-      <!-- AXIS LABELS -->
-      <!-- Y-Axis High -->
-      <text x="600" y="35" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" letter-spacing="0.1em" fill="var(--text)" text-transform="uppercase">
-        HIGH THROUGHPUT &amp; SUB-MS LATENCY
+      <!-- JOBS-MINIMAL AXIS TIP LABELS (OUTSIDE ARROW TIPS, NO QUADRANT CROWDING) -->
+      <text x="600" y="44" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.1em" fill="var(--text)">
+        HIGH THROUGHPUT
+      </text>
+      <text x="600" y="636" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.1em" fill="var(--text-muted)">
+        LOW THROUGHPUT
+      </text>
+      <text x="200" y="340" text-anchor="end" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.08em" fill="var(--text-muted)">
+        THREAD-POOL
+      </text>
+      <text x="1000" y="340" text-anchor="start" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.08em" fill="var(--text)">
+        ZERO-COPY ARENA
       </text>
 
-      <!-- Y-Axis Low -->
-      <text x="600" y="605" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" letter-spacing="0.1em" fill="var(--text-muted)" text-transform="uppercase">
-        LIMITED SCALE &amp; PACKET CHURN
-      </text>
-
-      <!-- X-Axis Low (Left) -->
-      <text x="100" y="340" text-anchor="start" font-family="var(--font-mono)" font-size="12" font-weight="700" letter-spacing="0.1em" fill="var(--text-muted)" text-transform="uppercase">
-        CONVENTIONAL THREADING
-      </text>
-
-      <!-- X-Axis High (Right) -->
-      <text x="1100" y="340" text-anchor="end" font-family="var(--font-mono)" font-size="12" font-weight="700" letter-spacing="0.1em" fill="var(--text)" text-transform="uppercase">
-        ZERO-COPY MEMORY ARENA
-      </text>
-
-      <!-- QUADRANT 1 (TOP LEFT): SPECIALIZED NICHE -->
-      <g transform="translate(140, 95)">
-        <text x="0" y="24" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text-muted)">QUADRANT II</text>
-        <text x="0" y="52" font-family="var(--font-primary)" font-size="20" font-weight="700" fill="var(--text)">In-Memory Cache Nodes</text>
-        <text x="0" y="78" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">High throughput but vulnerable to memory GC halts under burst writes</text>
+      <!-- QUADRANT II (TOP LEFT) -->
+      <g transform="translate(240, 92)">
+        <rect width="340" height="224" rx="8" fill="var(--bg)" />
+        <rect width="340" height="224" rx="8" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="24" y="36" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">02 · CACHE NODES</text>
+        <text x="24" y="72" font-family="var(--font-primary)" font-size="20" fill="var(--text)">In-Memory Grids</text>
+        <text x="24" y="108" font-family="var(--font-primary)" font-size="15" fill="var(--text-muted)">
+          <tspan x="24" dy="0">Fast steady-state reads, but</tspan>
+          <tspan x="24" dy="24">vulnerable to GC pauses under</tspan>
+          <tspan x="24" dy="24">sustained burst writes.</tspan>
+        </text>
       </g>
 
-      <!-- QUADRANT 2 (TOP RIGHT): TARGET POSITION (FOCAL) -->
-      <g transform="translate(640, 95)">
-        <rect x="0" y="0" width="130" height="26" rx="4" fill="var(--accent)" />
-        <text x="65" y="17" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent-on)">TARGET POSITION</text>
+      <!-- QUADRANT I (TOP RIGHT: TARGET POSITION) -->
+      <g transform="translate(620, 92)">
+        <rect width="340" height="224" rx="8" fill="var(--bg)" />
+        <rect width="340" height="224" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+        <rect x="24" y="20" width="168" height="28" rx="4" fill="var(--accent)" />
+        <text x="108" y="40" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent-on)">TARGET POSITION</text>
 
-        <text x="0" y="52" font-family="var(--font-primary)" font-size="24" font-weight="700" fill="var(--text)">Super-Slides Engine</text>
-        <text x="0" y="80" font-family="var(--font-primary)" font-size="15" fill="var(--text)">Deterministic 60 FPS offline compositing with zero GC churn and zero external build tooling</text>
+        <text x="24" y="84" font-family="var(--font-display)" font-size="22" font-weight="var(--font-display-weight, 400)" fill="var(--text)">Super-Slides Engine</text>
+        <text x="24" y="120" font-family="var(--font-primary)" font-size="15" fill="var(--text)">
+          <tspan x="24" dy="0">Deterministic 60 FPS compositing</tspan>
+          <tspan x="24" dy="24">with zero heap churn and zero</tspan>
+          <tspan x="24" dy="24">external runtime tooling.</tspan>
+        </text>
       </g>
 
-      <!-- QUADRANT 3 (BOTTOM LEFT): LEGACY HERITAGE -->
-      <g transform="translate(140, 355)">
-        <text x="0" y="24" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text-muted)">QUADRANT III</text>
-        <text x="0" y="52" font-family="var(--font-primary)" font-size="20" font-weight="700" fill="var(--text)">Legacy Event Dispatchers</text>
-        <text x="0" y="78" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Single-threaded loops, socket lock contention, and high context switches</text>
+      <!-- QUADRANT III (BOTTOM LEFT) -->
+      <g transform="translate(240, 356)">
+        <rect width="340" height="224" rx="8" fill="var(--bg)" />
+        <rect width="340" height="224" rx="8" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="24" y="36" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">03 · LEGACY</text>
+        <text x="24" y="72" font-family="var(--font-primary)" font-size="20" fill="var(--text)">Event Dispatchers</text>
+        <text x="24" y="108" font-family="var(--font-primary)" font-size="15" fill="var(--text-muted)">
+          <tspan x="24" dy="0">Single-threaded loops, lock</tspan>
+          <tspan x="24" dy="24">contention, and frequent</tspan>
+          <tspan x="24" dy="24">kernel context switches.</tspan>
+        </text>
       </g>
 
-      <!-- QUADRANT 4 (BOTTOM RIGHT): OVER-ENGINEERED -->
-      <g transform="translate(640, 355)">
-        <text x="0" y="24" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text-muted)">QUADRANT IV</text>
-        <text x="0" y="52" font-family="var(--font-primary)" font-size="20" font-weight="700" fill="var(--text)">Ad-Hoc Kernel Modules</text>
-        <text x="0" y="78" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">High maintenance complexity and hardware vendor lock-in without linear scaling</text>
+      <!-- QUADRANT IV (BOTTOM RIGHT) -->
+      <g transform="translate(620, 356)">
+        <rect width="340" height="224" rx="8" fill="var(--bg)" />
+        <rect width="340" height="224" rx="8" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="24" y="36" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">04 · SPECIALIZED</text>
+        <text x="24" y="72" font-family="var(--font-primary)" font-size="20" fill="var(--text)">Ad-Hoc Kernel Modules</text>
+        <text x="24" y="108" font-family="var(--font-primary)" font-size="15" fill="var(--text-muted)">
+          <tspan x="24" dy="0">High maintenance overhead and</tspan>
+          <tspan x="24" dy="24">hardware lock-in without</tspan>
+          <tspan x="24" dy="24">linear horizontal scaling.</tspan>
+        </text>
       </g>
     </svg>
   </div>
@@ -89,13 +105,18 @@
   .diagram-frame {
     width: 100%;
     max-height: 720px;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-md, 8px);
+    border: none;
     overflow: hidden;
-    background: var(--surface);
+    background: transparent;
+    padding: 0;
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+  .diagram-frame.diagram-frame--bordered {
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md, 8px);
+    background: var(--surface);
   }
   .diagram-svg {
     display: block;

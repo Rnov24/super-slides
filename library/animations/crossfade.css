@@ -41,25 +41,24 @@
   --settle-scale-end: 1.00;
 }
 
-/* Slide Transition Engine Integration */
-.slide {
-  transition: opacity var(--fade-in-ms) var(--ease-slide),
-              transform var(--fade-in-ms) var(--ease-slide);
-}
-
-.slide:not(.slide-current) {
+/* Slide visibility when not in overview mode (transitions driven by DeckEngine) */
+body:not(.overview-mode) .slide:not(.slide-current) {
   opacity: 0;
-  transform: scale(var(--settle-scale-start));
   pointer-events: none;
 }
 
-.slide.slide-current {
+body:not(.overview-mode) .slide.slide-current {
   opacity: 1;
-  transform: scale(var(--settle-scale-end));
   pointer-events: auto;
 }
 
-/* Full Accessibility Fallback */
+body.overview-mode .slide {
+  transform: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+}
+
+/* Full Accessibility & Print Fallbacks */
 @media (prefers-reduced-motion: reduce) {
   :root,
   .motion-calm,
@@ -75,5 +74,13 @@
   .slide {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+@media print {
+  .slide {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

@@ -5,7 +5,7 @@
  * 1. Maximum ONE micro-motion pattern per slide.
  * 2. Never use micro-motion on pole slides (pole-hero, pole-stat, major title slides).
  * 3. All patterns must provide a strict @media (prefers-reduced-motion: reduce) fallback.
- * 4. Zero translate3d and zero translateX. Use vertical translateY or opacity only.
+ * 4. Zero translate3d, zero translateX, and zero layout-reflow animations.
  */
 
 /* ==========================================================================
@@ -27,6 +27,7 @@
 
 /* 2. bar-grow: quantitative bar expansion */
 .bar-grow {
+  transform-box: fill-box;
   transform-origin: bottom center;
   animation: bar-grow-anim 500ms cubic-bezier(0.22, 0.68, 0.18, 1) forwards;
 }
@@ -40,19 +41,20 @@
   }
 }
 
-/* 3. node-beacon: ripple ring radiating from active/focal node */
+/* 3. node-beacon: ripple ring radiating from active/focal node (transform-based, no r override) */
 .node-beacon {
+  transform-box: fill-box;
   transform-origin: center;
   animation: node-beacon-pulse 1.8s ease-out infinite;
 }
 
 @keyframes node-beacon-pulse {
   0% {
-    r: 16px;
+    transform: scale(0.85);
     opacity: 0.85;
   }
   100% {
-    r: 36px;
+    transform: scale(1.65);
     opacity: 0;
   }
 }
@@ -63,20 +65,20 @@
   transition: opacity 240ms ease;
 }
 
-/* 5. stagger: fade-up 10px / 40ms */
-.stagger-item {
+/* 5. stagger: fade-up 10px / 40ms (static-first: visible without JS) */
+body.motion-ready .stagger-item {
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 280ms ease-out, transform 280ms ease-out;
 }
 
-.slide.slide-current .stagger-item {
+body.motion-ready .slide.slide-current .stagger-item {
   opacity: 1;
   transform: translateY(0);
 }
 
 /* ==========================================================================
-   Section 2: Four Micro-Motion Patterns
+   Section 2: Three Zero-Reflow Micro-Motion Patterns
    ========================================================================== */
 
 /* Pattern A: Staggered Fade-Up Group */
@@ -86,36 +88,24 @@
   --micro-stagger-base: 40ms;
 }
 
-.micro-stagger-group > * {
+body.motion-ready .micro-stagger-group > * {
   opacity: 0;
   transform: translateY(var(--micro-rise-dist));
   transition: opacity var(--micro-rise-duration) ease-out,
               transform var(--micro-rise-duration) cubic-bezier(0.22, 0.68, 0.18, 1);
 }
 
-.slide.slide-current .micro-stagger-group > *:nth-child(1) {
+body.motion-ready .slide.slide-current .micro-stagger-group > * {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: calc(1 * var(--micro-stagger-base));
+  transition-delay: calc(6 * var(--micro-stagger-base));
 }
 
-.slide.slide-current .micro-stagger-group > *:nth-child(2) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: calc(2 * var(--micro-stagger-base));
-}
-
-.slide.slide-current .micro-stagger-group > *:nth-child(3) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: calc(3 * var(--micro-stagger-base));
-}
-
-.slide.slide-current .micro-stagger-group > *:nth-child(4) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: calc(4 * var(--micro-stagger-base));
-}
+body.motion-ready .slide.slide-current .micro-stagger-group > *:nth-child(1) { transition-delay: calc(1 * var(--micro-stagger-base)); }
+body.motion-ready .slide.slide-current .micro-stagger-group > *:nth-child(2) { transition-delay: calc(2 * var(--micro-stagger-base)); }
+body.motion-ready .slide.slide-current .micro-stagger-group > *:nth-child(3) { transition-delay: calc(3 * var(--micro-stagger-base)); }
+body.motion-ready .slide.slide-current .micro-stagger-group > *:nth-child(4) { transition-delay: calc(4 * var(--micro-stagger-base)); }
+body.motion-ready .slide.slide-current .micro-stagger-group > *:nth-child(5) { transition-delay: calc(5 * var(--micro-stagger-base)); }
 
 /* Pattern B: Vertical Telemetry Ticker */
 .micro-ticker {
@@ -135,7 +125,7 @@
   display: flex;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 18px;
   color: var(--text-muted);
 }
 
@@ -162,6 +152,7 @@
 }
 
 .micro-pulse-beacon {
+  transform-box: fill-box;
   transform-origin: center;
   animation: beacon-pulse 2s ease-in-out infinite;
 }
@@ -177,28 +168,6 @@
   }
 }
 
-/* Pattern D: Horizontal Marquee Ribbon */
-.micro-marquee {
-  overflow: hidden;
-  white-space: nowrap;
-  width: 100%;
-}
-
-.micro-marquee-inner {
-  display: inline-flex;
-  gap: 48px;
-  animation: marquee-scroll 24s linear infinite;
-}
-
-@keyframes marquee-scroll {
-  from {
-    margin-left: 0%;
-  }
-  to {
-    margin-left: -50%;
-  }
-}
-
 /* ==========================================================================
    Section 3: Five Algorithmic State Classes
    ========================================================================== */
@@ -206,14 +175,14 @@
 /* 1. Idle State: background or inactive element */
 .state-idle {
   opacity: 0.35;
-  stroke: var(--state-idle, var(--surface-border));
+  stroke: var(--state-idle);
   color: var(--text-muted);
   transition: opacity 180ms ease, stroke 180ms ease;
 }
 
 /* 2. Candidate State: under evaluation with breathing pulse */
 .state-candidate {
-  stroke: var(--state-candidate, var(--accent-alt));
+  stroke: var(--state-candidate);
   stroke-dasharray: 4 4;
   animation: candidate-breathe 2.4s ease-in-out infinite;
 }
@@ -229,8 +198,8 @@
 
 /* 3. Active State: focal processing node or traversing link */
 .state-active {
-  stroke: var(--state-active, var(--accent));
-  color: var(--state-active, var(--accent));
+  stroke: var(--state-active);
+  color: var(--state-active);
   transition: stroke 200ms ease, color 200ms ease;
 }
 
@@ -239,11 +208,15 @@
 }
 
 .state-active .node-ripple {
+  transform-box: fill-box;
   transform-origin: center;
   animation: node-beacon-pulse 1.8s ease-out infinite;
 }
 
+.callout-pill,
 .state-active .callout-pill {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: pill-pop-in 240ms cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
 }
 
@@ -260,16 +233,16 @@
 
 /* 4. Committed State: accepted decision, solid connection */
 .state-committed {
-  stroke: var(--state-committed, #34d399);
-  color: var(--state-committed, #34d399);
+  stroke: var(--state-committed);
+  color: var(--state-committed);
   stroke-dasharray: none;
   opacity: 1;
 }
 
 /* 5. Rejected State: rejected cycle edge or dismissed option */
 .state-rejected {
-  stroke: var(--state-rejected, #f43f5e);
-  color: var(--state-rejected, #f43f5e);
+  stroke: var(--state-rejected);
+  color: var(--state-rejected);
   stroke-dasharray: 3 3;
   opacity: 0.45;
 }
@@ -281,25 +254,51 @@
 }
 
 /* ==========================================================================
-   Section 4: Reduced Motion Fallbacks
+   Section 4: Overview, Print & Reduced Motion Fallbacks
    ========================================================================== */
+body.overview-mode .stagger-item,
+body.overview-mode .micro-stagger-group > * {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media print {
+  .stagger-item,
+  .micro-stagger-group > *,
+  .callout-pill,
+  .state-active .callout-pill {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .path-draw,
   .bar-grow,
   .node-beacon,
+  .stagger-item,
   .micro-stagger-group > *,
   .micro-ticker-track,
   .micro-connector-flow,
   .micro-pulse-beacon,
-  .micro-marquee-inner,
   .state-candidate,
   .state-active,
   .state-active .node-ripple,
+  .callout-pill,
   .state-active .callout-pill {
     animation: none !important;
     transform: none !important;
     transition: none !important;
     stroke-dashoffset: 0 !important;
     opacity: 1 !important;
+  }
+  .focus-dim,
+  .state-idle,
+  .state-rejected {
+    animation: none !important;
+    transition: none !important;
   }
 }
