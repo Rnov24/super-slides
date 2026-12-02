@@ -1,0 +1,219 @@
+<!--
+  Diagram: Tier Pyramid (Hierarchical Capability and Trust Boundary Stack)
+  Slide Job: Visualise stratified architecture, trust boundaries, or maturity models where foundational primitives at the wide base support higher-order abstracted capabilities at the apex.
+  Slots: {{ apex_tier }}, {{ intermediate_tiers }}, {{ foundation_base }}, {{ side_annotations }}
+  Avoid-List: Zero box-shadow / drop-shadow, zero elevation shadows, zero 3D extrusion, zero em-dashes. Must adhere to 4px grid and opaque halo pills.
+-->
+
+<section class="diagram-spec" data-diagram="tier-pyramid">
+  <div class="diagram-frame">
+    <svg class="diagram-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="tp-title tp-desc">
+      <title id="tp-title">Tier Pyramid: Hierarchical Trust Boundaries</title>
+      <desc id="tp-desc">Four-tier trust pyramid from Silicon Foundation (Tier 04) and Focal Replicated Raft State Core (Tier 03) up through Policy Guardrails (Tier 02) to Autonomous Agents (Tier 01), with side capability and blast-radius callouts.</desc>
+      <defs>
+        <pattern id="tp-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-opacity="0.25"/>
+        </pattern>
+      </defs>
+
+      <!-- Background Grid -->
+      <rect width="1200" height="675" fill="url(#tp-grid)" rx="8" />
+
+      <!-- HEADER SPECIFICATION -->
+      <g transform="translate(60, 40)">
+        <text x="0" y="0" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.1em" fill="var(--accent)">
+          STRATIFIED SECURITY AND CAPABILITY PYRAMID
+        </text>
+        <text x="0" y="28" font-family="var(--font-primary)" font-size="22" font-weight="700" fill="var(--text)">
+          Hierarchical Trust Boundaries from Silicon to Autonomous Agents
+        </text>
+        <text x="0" y="52" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+          <tspan x="0" dy="0">Foundational hardware isolation guarantees immutable execution</tspan>
+          <tspan x="0" dy="20">state for higher-order reasoning tiers</tspan>
+        </text>
+      </g>
+
+      <!-- LEGEND / METRICS (Top Right) -->
+      <g transform="translate(868, 32)">
+        <rect x="0" y="0" width="292" height="68" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <rect x="16" y="16" width="12" height="12" rx="2" fill="var(--accent)" />
+        <text x="36" y="26" font-family="var(--font-mono)" font-size="14" fill="var(--text)">Focal Core Consensus</text>
+        <rect x="16" y="40" width="12" height="12" rx="2" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <text x="36" y="50" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">Hardware and Policy Layers</text>
+      </g>
+
+      <!-- ======================================================== -->
+      <!-- SIDE ORTHOGONAL HAILINES (Rendered behind text callouts) -->
+      <!-- ======================================================== -->
+      <!-- Left Orthogonal Lines -->
+      <polyline points="496,180 360,180" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="3 3"/>
+      <polyline points="448,280 360,280" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="3 3"/>
+      <polyline points="408,384 360,384" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+      <polyline points="372,488 360,488" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- Right Orthogonal Lines -->
+      <polyline points="704,180 840,180" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="3 3"/>
+      <polyline points="752,280 840,280" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="3 3"/>
+      <polyline points="792,384 840,384" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+      <polyline points="828,488 840,488" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- ======================================================== -->
+      <!-- PYRAMID GEOMETRIC TIERS                                  -->
+      <!-- ======================================================== -->
+      <!-- Tier 1: Apex Tier (Apex 01) -->
+      <polygon points="516,136 684,136 728,224 472,224"
+               fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+
+      <!-- Tier 2: Governance and Policy (Upper Tier 02) -->
+      <polygon points="468,232 732,232 772,328 428,328"
+               fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+
+      <!-- Tier 3: Distributed State Consensus (Focal Core 03) -->
+      <polygon points="424,336 776,336 812,432 388,432"
+               fill="var(--accent-soft, rgba(255, 87, 34, 0.12))" stroke="var(--accent)" stroke-width="2" />
+
+      <!-- Tier 4: Foundation Base Hardware (Base 04) -->
+      <polygon points="384,440 816,440 840,536 360,536"
+               fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+
+      <!-- ======================================================== -->
+      <!-- TIER CENTER LABELS IN OPAQUE HALO PILLS                 -->
+      <!-- ======================================================== -->
+      <!-- Tier 1 Badge -->
+      <g transform="translate(600, 180)">
+        <rect x="-94" y="-26" width="188" height="52" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <text x="0" y="-4" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)">TIER 01: APEX</text>
+        <text x="0" y="16" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="700" fill="var(--text)">Autonomous Agents</text>
+      </g>
+
+      <!-- Tier 2 Badge -->
+      <g transform="translate(600, 280)">
+        <rect x="-140" y="-26" width="280" height="52" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <text x="0" y="-4" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)">TIER 02: GOVERNANCE</text>
+        <text x="0" y="16" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="700" fill="var(--text)">Policy and Contract Guardrails</text>
+      </g>
+
+      <!-- Tier 3 Badge (Focal) -->
+      <g transform="translate(600, 384)">
+        <rect x="-134" y="-28" width="268" height="56" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+        <text x="0" y="-4" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.06em" fill="var(--accent)">FOCAL TIER 03: CONSENSUS</text>
+        <text x="0" y="18" text-anchor="middle" font-family="var(--font-primary)" font-size="15" font-weight="700" fill="var(--text)">Replicated Raft State Core</text>
+      </g>
+
+      <!-- Tier 4 Badge -->
+      <g transform="translate(600, 488)">
+        <rect x="-144" y="-28" width="288" height="56" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <text x="0" y="-4" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)">TIER 04: SILICON FOUNDATION</text>
+        <text x="0" y="18" text-anchor="middle" font-family="var(--font-primary)" font-size="15" font-weight="700" fill="var(--text)">Hardware TPM and Direct NVMe</text>
+      </g>
+
+      <!-- ======================================================== -->
+      <!-- LEFT SIDE ANNOTATIONS (Capabilities and Mechanisms)     -->
+      <!-- ======================================================== -->
+      <!-- Left Callout 1 -->
+      <g transform="translate(16, 152)">
+        <rect x="0" y="0" width="344" height="56" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="12" y="22" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">DYNAMIC PLAN SYNTHESIS</text>
+        <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text)">Goal orchestration and code generation</text>
+      </g>
+
+      <!-- Left Callout 2 -->
+      <g transform="translate(16, 252)">
+        <rect x="0" y="0" width="344" height="56" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="12" y="22" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">PROVABLE CONTRACT ATTESTATION</text>
+        <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text)">Cryptographic bytecode schema checks</text>
+      </g>
+
+      <!-- Left Callout 3 (Focal) -->
+      <g transform="translate(16, 356)">
+        <rect x="0" y="0" width="344" height="56" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+        <text x="12" y="22" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">DETERMINISTIC LOG LINEARITY</text>
+        <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text)">Sub-2ms commit quorum with zero loss</text>
+      </g>
+
+      <!-- Left Callout 4 -->
+      <g transform="translate(16, 460)">
+        <rect x="0" y="0" width="344" height="56" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="12" y="22" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">ISOLATED ENCLAVE EXECUTION</text>
+        <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text)">AMD SEV memory encryption and rings</text>
+      </g>
+
+      <!-- ======================================================== -->
+      <!-- RIGHT SIDE ANNOTATIONS (Trust and Blast Radius)         -->
+      <!-- ======================================================== -->
+      <!-- Right Callout 1 -->
+      <g transform="translate(840, 152)">
+        <rect x="0" y="0" width="344" height="56" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="12" y="22" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">CONTAINED BLAST RADIUS</text>
+        <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text)">Ephemeral execution per user turn</text>
+      </g>
+
+      <!-- Right Callout 2 -->
+      <g transform="translate(840, 252)">
+        <rect x="0" y="0" width="344" height="56" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="12" y="22" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">STRICT ZERO-TRUST INTERFACES</text>
+        <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text)">Mutual mTLS authentication on all hops</text>
+      </g>
+
+      <!-- Right Callout 3 (Focal) -->
+      <g transform="translate(840, 356)">
+        <rect x="0" y="0" width="344" height="56" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+        <text x="12" y="22" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">SPLIT-BRAIN PREVENTION</text>
+        <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text)">Divergent logs are impossible</text>
+      </g>
+
+      <!-- Right Callout 4 -->
+      <g transform="translate(840, 460)">
+        <rect x="0" y="0" width="344" height="56" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <text x="12" y="22" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">SILICON IMMUTABILITY ANCHOR</text>
+        <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text)">TPM 2.0 hardware identity validation</text>
+      </g>
+
+      <!-- ======================================================== -->
+      <!-- BOTTOM STRATEGIC TAKEAWAYS STRIP                         -->
+      <!-- ======================================================== -->
+      <g transform="translate(16, 568)">
+        <rect x="0" y="0" width="1168" height="64" rx="4" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />
+        <line x1="388" y1="0" x2="388" y2="64" stroke="var(--surface-border)" stroke-width="1" />
+        <line x1="776" y1="0" x2="776" y2="64" stroke="var(--surface-border)" stroke-width="1" />
+
+        <text x="20" y="24" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">FOUNDATION GUARANTEE</text>
+        <text x="20" y="48" font-family="var(--font-primary)" font-size="14" fill="var(--text)">Hardware keys cannot be extracted</text>
+
+        <text x="408" y="24" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">CONSENSUS GUARANTEE</text>
+        <text x="408" y="48" font-family="var(--font-primary)" font-size="14" fill="var(--text)">State replication survives partition</text>
+
+        <text x="796" y="24" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">APEX GUARANTEE</text>
+        <text x="796" y="48" font-family="var(--font-primary)" font-size="14" fill="var(--text)">Agent actions execute within constraints</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .diagram-spec {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .diagram-frame {
+    width: 100%;
+    max-height: 720px;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .diagram-svg {
+    display: block;
+    max-width: 100%;
+    max-height: 720px;
+    width: auto;
+    height: 100%;
+  }
+</style>

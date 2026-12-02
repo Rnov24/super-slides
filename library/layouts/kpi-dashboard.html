@@ -1,0 +1,397 @@
+<!--
+  Layout: KPI Dashboard (Executive Multi-Metric Operational Health Scorecard)
+  Slide Job: Present 4 to 8 vital operational health metrics (e.g. ARR, P99 Latency, Gross Margin, Error Budget Burn) simultaneously at a glance with semantic status indicator spines and directional delta chips.
+  Slots: {{ kicker }}, {{ title }}, {{ kpi_grid }}, {{ summary_takeaway }}
+  Avoid-List: Never enclose metric blocks in heavy card boxes or shadows; delineate with 1px hairlines and 3px semantic left indicator lines. Zero box-shadow, zero em-dashes.
+-->
+
+<section class="slide" data-layout="kpi-dashboard" tabindex="-1">
+  <div class="kpi-dashboard-stage">
+    <!-- Header Area -->
+    <div class="kpi-header">
+      <span class="kpi-kicker">EXECUTIVE TELEMETRY AND OPERATIONAL SCORECARD</span>
+      <h2 class="kpi-title">Global Infrastructure Health and Platform Operations Review</h2>
+    </div>
+
+    <!-- 4x2 Metric Grid -->
+    <div class="kpi-grid">
+      <!-- Metric 01 -->
+      <div class="kpi-cell spine-committed">
+        <div class="kpi-top">
+          <span class="kpi-label">P99 INGRESS LATENCY</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-val">118 <span class="kpi-unit">ms</span></div>
+        </div>
+        <div class="kpi-bot">
+          <div class="kpi-delta-row">
+            <span class="kpi-delta delta-good">▲ -42ms vs baseline</span>
+          </div>
+          <p class="kpi-context">Edge route pruning active across 14 PoPs</p>
+        </div>
+      </div>
+
+      <!-- Metric 02 -->
+      <div class="kpi-cell spine-committed">
+        <div class="kpi-top">
+          <span class="kpi-label">SYSTEM AVAILABILITY</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-val">99.994<span class="kpi-unit">%</span></div>
+        </div>
+        <div class="kpi-bot">
+          <div class="kpi-delta-row">
+            <span class="kpi-delta delta-good">▲ +0.02% QoQ</span>
+          </div>
+          <p class="kpi-context">Zero critical Sev-1 outage incidents in quarter</p>
+        </div>
+      </div>
+
+      <!-- Metric 03 -->
+      <div class="kpi-cell spine-accent">
+        <div class="kpi-top">
+          <span class="kpi-label">INGESTION THROUGHPUT</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-val">1.42M <span class="kpi-unit">evt/s</span></div>
+        </div>
+        <div class="kpi-bot">
+          <div class="kpi-delta-row">
+            <span class="kpi-delta delta-accent">▲ +24% scale</span>
+          </div>
+          <p class="kpi-context">Off-heap write ring buffer saturation at 58%</p>
+        </div>
+      </div>
+
+      <!-- Metric 04 -->
+      <div class="kpi-cell spine-rejected">
+        <div class="kpi-top">
+          <span class="kpi-label">ERROR BUDGET CONSUMED</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-val">84.2<span class="kpi-unit">%</span></div>
+        </div>
+        <div class="kpi-bot">
+          <div class="kpi-delta-row">
+            <span class="kpi-delta delta-warn">▼ +18% burn rate</span>
+          </div>
+          <p class="kpi-context">TLS certificate rotation retry surge in EU cluster</p>
+        </div>
+      </div>
+
+      <!-- Metric 05 -->
+      <div class="kpi-cell spine-committed">
+        <div class="kpi-top">
+          <span class="kpi-label">RUN-RATE REVENUE ARR</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-val">$42.8M</div>
+        </div>
+        <div class="kpi-bot">
+          <div class="kpi-delta-row">
+            <span class="kpi-delta delta-good">▲ +31.5% YoY</span>
+          </div>
+          <p class="kpi-context">Enterprise cohort net revenue retention at 138%</p>
+        </div>
+      </div>
+
+      <!-- Metric 06 -->
+      <div class="kpi-cell spine-committed">
+        <div class="kpi-top">
+          <span class="kpi-label">UNIT INFERENCE COST</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-val">$0.142 <span class="kpi-unit">/10k</span></div>
+        </div>
+        <div class="kpi-bot">
+          <div class="kpi-delta-row">
+            <span class="kpi-delta delta-good">▲ -38% efficiency</span>
+          </div>
+          <p class="kpi-context">Vectorized batch quantization pipeline online</p>
+        </div>
+      </div>
+
+      <!-- Metric 07 -->
+      <div class="kpi-cell spine-accent">
+        <div class="kpi-top">
+          <span class="kpi-label">GOVERNANCE AUDIT ATTESTATION</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-val">100<span class="kpi-unit">%</span></div>
+        </div>
+        <div class="kpi-bot">
+          <div class="kpi-delta-row">
+            <span class="kpi-delta delta-neutral">● 48 of 48 controls</span>
+          </div>
+          <p class="kpi-context">Continuous automated SOC2 Type II compliance</p>
+        </div>
+      </div>
+
+      <!-- Metric 08 -->
+      <div class="kpi-cell spine-rejected">
+        <div class="kpi-top">
+          <span class="kpi-label">KERNEL SCHEDULER JITTER</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-val">4.8 <span class="kpi-unit">ms</span></div>
+        </div>
+        <div class="kpi-bot">
+          <div class="kpi-delta-row">
+            <span class="kpi-delta delta-warn">▼ +1.4ms threshold</span>
+          </div>
+          <p class="kpi-context">NUMA cross-socket bus contention under investigation</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Takeaway Strip -->
+    <div class="kpi-summary-strip">
+      <div class="kpi-summary-col">
+        <span class="kpi-summary-tag">PERFORMANCE CONVERGENCE</span>
+        <p class="kpi-summary-text">Six of eight key operational invariants cleared quarterly commitments ahead of schedule.</p>
+      </div>
+      <div class="kpi-summary-col col-accent-bound">
+        <span class="kpi-summary-tag tag-accent">ESCALATION MITIGATION</span>
+        <p class="kpi-summary-text">Error budget burn surge isolated to EU cluster retry storms; remediation patch deployed.</p>
+      </div>
+      <div class="kpi-summary-col">
+        <span class="kpi-summary-tag">NEXT HORIZON TARGET</span>
+        <p class="kpi-summary-text">Sub-100ms global p99 ingress SLA rollout scheduled across all 28 edge points of presence.</p>
+      </div>
+    </div>
+
+    <!-- Deck Footer -->
+    <div class="deck-footer">
+      <span>ENTERPRISE SYSTEMS TELEMETRY</span>
+      <span>OPERATIONAL HEALTH SCORECARD Q2</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-layout="kpi-dashboard"] {
+    padding: 64px 100px 48px 100px;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+    box-sizing: border-box;
+  }
+
+  .kpi-dashboard-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .kpi-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+  }
+
+  .kpi-kicker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .kpi-title {
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 1450px;
+    margin: 0;
+  }
+
+  /* Metric Grid: 4x2 open layout */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 18px;
+    margin: 16px 0 16px 0;
+    flex: 1;
+  }
+
+  .kpi-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-sm, 4px);
+    padding: 16px 20px;
+    box-sizing: border-box;
+    border-left: 3px solid var(--surface-border);
+  }
+
+  .kpi-cell.spine-committed {
+    border-left-color: var(--state-committed, #2e7d32);
+  }
+
+  .kpi-cell.spine-accent {
+    border-left-color: var(--accent);
+  }
+
+  .kpi-cell.spine-rejected {
+    border-left-color: var(--state-rejected, #c62828);
+  }
+
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .kpi-mid {
+    display: flex;
+    align-items: baseline;
+    margin: 4px 0;
+  }
+
+  .kpi-val {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .kpi-unit {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: normal;
+  }
+
+  .kpi-bot {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kpi-delta-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .kpi-delta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm, 4px);
+    display: inline-flex;
+    align-items: center;
+    letter-spacing: 0.02em;
+  }
+
+  .delta-good {
+    background: rgba(46, 125, 50, 0.12);
+    color: var(--state-committed, #2e7d32);
+  }
+
+  .delta-warn {
+    background: rgba(198, 40, 40, 0.12);
+    color: var(--state-rejected, #c62828);
+  }
+
+  .delta-accent {
+    background: var(--accent-soft, rgba(61, 107, 82, 0.12));
+    color: var(--accent);
+  }
+
+  .delta-neutral {
+    background: var(--surface-subtle, rgba(0, 0, 0, 0.05));
+    color: var(--text-muted);
+  }
+
+  .kpi-context {
+    font-family: var(--font-primary);
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--text-muted);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Summary Takeaway Strip */
+  .kpi-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--surface-border);
+    border-bottom: 1px solid var(--surface-border);
+    margin-top: 6px;
+    box-sizing: border-box;
+  }
+
+  .kpi-summary-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .col-accent-bound {
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  .kpi-summary-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .tag-accent {
+    color: var(--accent);
+  }
+
+  .kpi-summary-text {
+    font-family: var(--font-primary);
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text);
+    margin: 0;
+  }
+
+  /* Deck Footer */
+  .deck-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding-top: 12px;
+    border-top: 1px solid var(--surface-border-subtle, var(--surface-border));
+    margin-top: 6px;
+  }
+</style>

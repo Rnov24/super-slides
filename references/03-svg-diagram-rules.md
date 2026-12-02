@@ -85,7 +85,92 @@ Use crisp stroke-only inline vectors (`stroke="currentColor" stroke-width="1.75"
 
 ---
 
-## 6. Diagram Complexity Budget Ceilings
+## 6. Circular Feedback Arcs (Causal Loop Diagrams)
+
+For systems dynamics and feedback loop diagrams:
+1. **Arc Geometry & Curvature**:
+   - Feedback linkages connecting loop variables must use smooth curved SVG paths (`d="M ... Q ..."` or `d="M ... C ..."` or elliptical arcs) with `pathLength="100"`.
+   - Arcs must not collide with node text; maintain at least 12px clearance from variable boundary boxes.
+2. **Central Direction Badges**:
+   - Each closed feedback loop must feature a central circular badge denoting loop classification:
+     - Reinforcing / Compounding loop: `R1`, `R2` with an accent stroke (`stroke="var(--accent)"`).
+     - Balancing / Stabilizing loop: `B1`, `B2` with a committed stroke (`stroke="var(--state-committed)"`).
+   - The badge must include a curved directional rotation arrow indicating flow polarity (clockwise or counter-clockwise).
+   - Central badge must be backed by an opaque circle (`fill="var(--surface)"`).
+3. **Opaque Halo Polarity Pills**:
+   - Every causal link must carry a polarity badge indicating correlation:
+     - Plus (`+`): Positive correlation (variable movement in same direction).
+     - Minus (`-`): Negative correlation (variable movement in opposite direction).
+     - Delay (`||`): Perpendicular parallel hash lines indicating temporal lag.
+   - All polarity indicators must be enclosed in an opaque pill (`<rect rx="8" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1" />`) painted after the arc in DOM order to guarantee zero line slicing.
+
+---
+
+## 7. Variance Step Connectors (Waterfall Bridge Diagrams)
+
+For cumulative financial walks, latency attribution bridges, and stepwise reconciliation:
+1. **Pillar Anchors & Floating Step Geometry**:
+   - Baseline starting value and final ending value must render as solid grounded vertical pillars anchored to the horizontal axis.
+   - Intermediate variance contributions render as floating bars suspended between the prior cumulative level and the new level.
+   - Positive additions use committed color token (`var(--state-committed)`).
+   - Negative reductions use rejected or accent color token (`var(--state-rejected)` or `var(--accent)`).
+2. **1px Dashed Reconciliation Hairlines**:
+   - Every step transition must be connected by a 1px dashed horizontal hairline (`stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="4 4"`).
+   - The connector extends from the resting edge (top edge for additions, bottom edge for reductions) of step `N` to the leading edge of step `N+1`.
+   - Connectors visually guide the eye across the cumulative delta and guarantee analytical reconciliation.
+3. **Opaque Halo Variance Pills**:
+   - Value labels (e.g. `+42 ms`, `-68 ms`) and percentage pills must sit on opaque halo pills (`fill="var(--surface)"`) centered above or below each floating bar.
+
+---
+
+## 8. Sankey Flow Ribbons (Volume Allocation & Conservation)
+
+For multi-stage proportional distribution and throughput conservation:
+1. **Flow Ribbons & Conservation of Throughput**:
+   - Connector ribbon height (or stroke width) must be strictly proportional to volume or throughput.
+   - At every branching stage, the sum of outgoing branch heights must strictly equal the incoming branch height (conservation law).
+   - Use smooth cubic bezier curve paths (`d="M x1 y1 C cx1 y1, cx2 y2, x2 y2 ..."`) with semi-transparent fills (`fill-opacity="0.15"` to `0.30"`) or stroke-based ribbons to prevent visual occlusion where flows diverge.
+2. **Stage Nodes & Hairlines**:
+   - Vertical stage nodes render as crisp 1px solid bordered rectangles (`fill="var(--surface)"`, `stroke="var(--surface-border)"`).
+   - Node heights correspond directly to total stage volume.
+3. **Opaque Halo Throughput Pills**:
+   - Volume numbers (e.g. `1,000,000 req/s`, `650,000 req/s`) and percentage allocation badges must sit inside opaque halo pills (`fill="var(--surface)"`, `stroke="var(--surface-border)"`) centered along the flow ribbons or immediately beside stage nodes.
+   - Ribbons must never slice through numeric labels.
+
+---
+
+## 9. Conversion Funnel Stages (Drop-Off & Retention Filtering)
+
+For stage-gated conversion filters, attrition funnels, and retention analysis:
+1. **Trapezoidal Funnel Stage Geometry**:
+   - Each conversion stage renders as an inverted symmetrical trapezoid or stacked horizontal stage bar whose cross-section narrows in proportion to survival rate.
+   - Consecutive stages are joined or separated by 1px hairlines without elevation shadows.
+2. **Step Drop-Off Connectors & Attrition Escapes**:
+   - Drop-off leakage arrows exit horizontally or downward from inter-stage thresholds, rendered with 1px hairlines and muted or rejected color tokens (`var(--state-rejected)` or `var(--text-muted)`).
+   - Step delta pills (e.g. `-28% attrition`, `72% retention`) must be placed in opaque halo pills at each step transition.
+3. **Stage Metrics Alignment**:
+   - Stage labels, absolute volume, and step retention percentages must adhere strictly to the 4px coordinate grid.
+   - Never use 3D conical or shaded perspective funnels; maintain strict 2D planar editorial discipline.
+
+---
+
+## 10. Tier Pyramid Geometry (Hierarchical Capability & Trust Stacks)
+
+For stratified architectures, trust boundary models, and maturity stacks:
+1. **Planar Trapezoid Stacking**:
+   - Pyramid tiers must be drawn as flat 2D isosceles trapezoids stacked vertically, terminating in a triangular or narrow trapezoidal apex tier.
+   - All vertices must snap strictly to the 4px coordinate grid.
+   - Never use 3D perspective extrusions, oblique shadows, or rounded pseudo-spheres.
+2. **Orthogonal Interface Hairlines & Side Annotations**:
+   - Boundary interfaces between adjacent tiers are delineated by 1px hairlines.
+   - Architectural callouts, capability lists, and blast-radius notes must connect to tier edges via horizontal and vertical orthogonal hairlines (`r=8` filleted corners where turning).
+3. **Focal Tier Highlighting & Opaque Halo Badges**:
+   - At most one tier may carry an accent focal style (`fill="var(--surface)"`, `stroke="var(--accent)" stroke-width="2"`).
+   - Centered tier badges (e.g. `Tier 01: Apex`, `Tier 04: Foundation`) must sit in opaque halo pills (`fill="var(--surface)"`) centered within each tier.
+
+---
+
+## 11. Diagram Complexity Budget Ceilings
 
 To preserve instant scannability, every standalone diagram must observe strict complexity limits:
 - Maximum 9 nodes or subsystem blocks.
@@ -96,7 +181,7 @@ To preserve instant scannability, every standalone diagram must observe strict c
 
 ---
 
-## 7. Zero Elevation Shadows and Flat Tonal Planes
+## 12. Zero Elevation Shadows and Flat Tonal Planes
 
 - Drop shadows, glow halos, and blurry elevation filters and blur filters are strictly BANNED across all SVG elements.
 - Depth and hierarchy are achieved exclusively through:

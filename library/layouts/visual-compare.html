@@ -1,0 +1,349 @@
+<!--
+  Layout: Visual Compare (Side-by-Side Artifact and Visual Redesign Comparison)
+  Slide Job: Pair two visual artifacts (before vs after, v1 vs v2, baseline vs target) with locked aspect ratio frames, status indicator chips, and synchronized takeaways.
+  Slots: {{ kicker }}, {{ title }}, {{ left_artifact }}, {{ right_artifact }}, {{ takeaways }}
+  Avoid-List: Never use mismatched aspect ratios or heavy shadow cards; separate with 1px hairlines. Zero box-shadow, zero em-dashes.
+-->
+
+<section class="slide" data-layout="visual-compare" tabindex="-1">
+  <div class="compare-stage">
+    <!-- Header -->
+    <div class="compare-header">
+      <span class="compare-kicker">ARCHITECTURE CONVERGENCE BENCHMARK</span>
+      <h2 class="compare-title">Monolithic Heap Storage Transition to Direct Off-Heap Slabs</h2>
+    </div>
+
+    <!-- Dual-Column Visual Comparison Stage -->
+    <div class="compare-grid">
+      <!-- Left Artifact: Baseline / Legacy -->
+      <div class="compare-column col-baseline">
+        <div class="column-meta">
+          <span class="meta-tag tag-muted">BASELINE V1</span>
+          <span class="meta-headline">Java Heap Object Graphs</span>
+        </div>
+
+        <div class="img-frame frame-locked">
+          <svg viewBox="0 0 680 340" class="artifact-svg" preserveAspectRatio="xMidYMid meet">
+            <rect width="680" height="340" fill="var(--surface-subtle, transparent)" stroke="var(--surface-border)" stroke-width="1"/>
+            <!-- Grid lines -->
+            <line x1="0" y1="85" x2="680" y2="85" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="0" y1="170" x2="680" y2="170" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="0" y1="255" x2="680" y2="255" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Fragmented Heap Representation -->
+            <rect x="40" y="32" width="136" height="76" fill="var(--surface-border)" rx="4"/>
+            <text x="108" y="76" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="14">Eden Chunk A</text>
+
+            <rect x="192" y="32" width="160" height="76" fill="var(--surface-border)" rx="4"/>
+            <text x="272" y="76" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="14">Survivor Slab 0</text>
+
+            <rect x="368" y="32" width="272" height="76" fill="var(--state-rejected, #ef4444)" fill-opacity="0.2" stroke="var(--state-rejected, #ef4444)" stroke-width="1" rx="4"/>
+            <text x="504" y="76" text-anchor="middle" fill="var(--text)" font-family="var(--font-mono)" font-size="14">GC Stop-The-World Pause</text>
+
+            <!-- Pointer Indirections -->
+            <path d="M 108 108 L 108 136 L 224 136 L 224 160" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M 272 108 L 272 140 L 420 140 L 420 160" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+            <rect x="116" y="160" width="216" height="80" fill="var(--surface-border)" rx="4"/>
+            <text x="224" y="205" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="14">Pointer Indirection B</text>
+
+            <rect x="356" y="160" width="232" height="80" fill="var(--surface-border)" rx="4"/>
+            <text x="472" y="205" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="14">Fragmented Tenured Pool</text>
+
+            <text x="40" y="296" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="14" letter-spacing="0.08em">HEAVY GC PRESSURE: 140ms PAUSE TIMES</text>
+          </svg>
+        </div>
+
+        <div class="artifact-caption">
+          <span class="cap-metric">Peak Heap: 64 GB</span>
+          <span class="cap-metric">GC Pause: 140 ms</span>
+          <span class="cap-metric">Throughput: 18k ops/sec</span>
+        </div>
+      </div>
+
+      <!-- Right Artifact: Target / Redesign (Winning State) -->
+      <div class="compare-column col-target">
+        <div class="column-meta">
+          <span class="meta-tag tag-accent">TARGET STATE V2</span>
+          <span class="meta-headline headline-accent">Direct Off-Heap Columnar Slabs</span>
+        </div>
+
+        <div class="img-frame frame-locked frame-accent">
+          <svg viewBox="0 0 680 340" class="artifact-svg" preserveAspectRatio="xMidYMid meet">
+            <rect width="680" height="340" fill="var(--accent-soft, rgba(255, 87, 34, 0.04))" stroke="var(--accent)" stroke-width="1"/>
+            <!-- Grid lines -->
+            <line x1="0" y1="85" x2="680" y2="85" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="0" y1="170" x2="680" y2="170" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="0" y1="255" x2="680" y2="255" stroke="var(--surface-border-subtle, var(--surface-border))" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Contiguous Slabs Representation -->
+            <rect x="8" y="32" width="216" height="76" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="1.5" rx="4"/>
+            <text x="116" y="76" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-weight="700" font-size="14">Off-Heap Slab A (64MB)</text>
+
+            <rect x="236" y="32" width="216" height="76" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="1.5" rx="4"/>
+            <text x="344" y="76" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-weight="700" font-size="14">Off-Heap Slab B (64MB)</text>
+
+            <rect x="464" y="32" width="208" height="76" fill="var(--state-committed, #10b981)" fill-opacity="0.2" stroke="var(--state-committed, #10b981)" stroke-width="1.5" rx="4"/>
+            <text x="568" y="76" text-anchor="middle" fill="var(--text)" font-family="var(--font-mono)" font-weight="700" font-size="14">Zero-GC Direct Slices</text>
+
+            <!-- Vector Streams -->
+            <line x1="116" y1="108" x2="116" y2="160" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="344" y1="108" x2="344" y2="160" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="568" y1="108" x2="568" y2="160" stroke="var(--state-committed, #10b981)" stroke-width="2"/>
+
+            <rect x="8" y="160" width="664" height="80" fill="var(--surface-subtle, transparent)" stroke="var(--accent)" stroke-width="1" rx="4"/>
+            <text x="340" y="205" text-anchor="middle" fill="var(--text)" font-family="var(--font-mono)" font-size="14">SIMD Vectorized AVX-512 Scan Engine (Sequential Memory Access)</text>
+
+            <text x="40" y="296" fill="var(--accent)" font-family="var(--font-mono)" font-weight="700" font-size="14" letter-spacing="0.08em">ZERO GC ALLOCATIONS: 0.0ms PAUSE TIMES</text>
+          </svg>
+        </div>
+
+        <div class="artifact-caption">
+          <span class="cap-metric metric-accent">Direct Heap: 4 GB</span>
+          <span class="cap-metric metric-accent">GC Pause: 0.0 ms</span>
+          <span class="cap-metric metric-accent">Throughput: 420k ops/sec</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Synchronized Takeaway Strip (3 Dimensions) -->
+    <div class="compare-takeaways">
+      <div class="takeaway-card">
+        <div class="takeaway-dim">LATENCY CONVERGENCE</div>
+        <p class="takeaway-text">P99 response time plunged from 84ms to 3.2ms by eliminating pointer chasing and deserialization overhead.</p>
+        <span class="takeaway-delta delta-pos">26x LATENCY REDUCTION</span>
+      </div>
+
+      <div class="takeaway-card card-accent-bound">
+        <div class="takeaway-dim dim-accent">MEMORY PREDICTABILITY</div>
+        <p class="takeaway-text">Resident heap overhead reduced from 64GB variable allocations to a fixed 4GB slab pool with deterministic deallocation.</p>
+        <span class="takeaway-delta delta-accent">93% FOOTPRINT RECOVERY</span>
+      </div>
+
+      <div class="takeaway-card">
+        <div class="takeaway-dim">SYSTEM RESILIENCE</div>
+        <p class="takeaway-text">Node restart and crash recovery time dropped from 45 seconds of heap warm-up to 800ms via instantaneous mmap restoration.</p>
+        <span class="takeaway-delta delta-pos">56x FASTER RESTART</span>
+      </div>
+    </div>
+
+    <!-- Deck Footer -->
+    <div class="deck-footer">
+      <span>SYSTEMS OPTIMIZATION BENCHMARK</span>
+      <span>05 / 08</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-layout="visual-compare"] {
+    padding: 64px 100px 48px 100px;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+  }
+
+  .compare-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+  }
+
+  .compare-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .compare-kicker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .compare-title {
+    font-family: var(--font-display);
+    font-size: 42px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 1500px;
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: stretch;
+    margin-bottom: 12px;
+  }
+
+  .compare-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 4px;
+  }
+
+  .column-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .meta-tag {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm, 3px);
+  }
+
+  .tag-muted {
+    border: 1px solid var(--surface-border);
+    color: var(--text-muted);
+    background: transparent;
+  }
+
+  .tag-accent {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft, rgba(255, 87, 34, 0.1));
+  }
+
+  .meta-headline {
+    font-family: var(--font-primary);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+  }
+
+  .headline-accent {
+    color: var(--text);
+  }
+
+  .img-frame {
+    width: 100%;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .frame-locked {
+    aspect-ratio: 2 / 1;
+    max-height: 410px;
+  }
+
+  .frame-accent {
+    border-color: var(--accent);
+  }
+
+  .artifact-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .artifact-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 4px 4px 4px;
+    border-top: 1px solid var(--surface-border);
+    margin-top: 2px;
+  }
+
+  .cap-metric {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .metric-accent {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Takeaways Strip */
+  .compare-takeaways {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 20px 20px;
+    border-top: 1px solid var(--surface-border);
+    border-bottom: 1px solid var(--surface-border);
+    margin-bottom: 12px;
+  }
+
+  .takeaway-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .card-accent-bound {
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  .takeaway-dim {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .dim-accent {
+    color: var(--accent);
+  }
+
+  .takeaway-text {
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .takeaway-delta {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .delta-pos {
+    color: var(--text-muted);
+  }
+
+  .delta-accent {
+    color: var(--accent);
+  }
+
+  /* Deck Footer */
+  .deck-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding-top: 12px;
+    border-top: 1px solid var(--surface-border-subtle, var(--surface-border));
+  }
+</style>

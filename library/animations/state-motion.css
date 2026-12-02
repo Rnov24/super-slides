@@ -77,6 +77,40 @@ body.motion-ready .slide.slide-current .stagger-item {
   transform: translateY(0);
 }
 
+/* 6. loop-cycle: subtle rotation for cyclic feedback paths */
+@media (prefers-reduced-motion: no-preference) {
+  .loop-cycle {
+    transform-origin: center;
+    animation: loop-cycle-anim 20s linear infinite;
+  }
+
+  @keyframes loop-cycle-anim {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* 7. stream-drift: stroke dashoffset animation for flowing ribbons */
+@media (prefers-reduced-motion: no-preference) {
+  .stream-drift {
+    stroke-dasharray: 8 8;
+    animation: stream-drift-anim 2s linear infinite;
+  }
+
+  @keyframes stream-drift-anim {
+    from {
+      stroke-dashoffset: 32;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
 /* ==========================================================================
    Section 2: Three Zero-Reflow Micro-Motion Patterns
    ========================================================================== */
@@ -280,6 +314,8 @@ body.overview-mode .micro-stagger-group > * {
   .bar-grow,
   .node-beacon,
   .stagger-item,
+  .loop-cycle,
+  .stream-drift,
   .micro-stagger-group > *,
   .micro-ticker-track,
   .micro-connector-flow,

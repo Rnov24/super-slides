@@ -23,12 +23,22 @@ This library replaces monolithic layout boxes with unboxed spatial layouts (`lib
 | Phased roadmap, milestone horizon | `open-columns.html` (`.cols-asymmetric` / `.cols-agenda`) | None (1px hairlines) | `roadmap-grid.css`, `timeline-rail.css` |
 | Asymmetric focal capability + 4 supporting modules | `bento-grid.html` | Optional compact SVG | `metric-cards.css`, `micro-stagger-group` |
 | Chapter pivot, thesis quote, invariant pause | `statement-quote.html` | None (pure display + quote) | `.headline-accent em`, `.quote-callout` |
+| Multi-track delivery, milestone roadmap | `timeline-roadmap.html` | None (multi-track grid & pins) | `micro-stagger-group` |
+| Calibrated artifact comparison, before/after | `visual-compare.html` | None (calibrated 2:1 locked frames) | `focus-dim` |
+| Systems dynamics, feedback flywheel | `full-diagram.html` / `split-canvas.html` | `causal-loop-diagram.html` | `loop-cycle` |
+| Stepwise cumulative variance walk | `full-diagram.html` / `split-canvas.html` | `waterfall-bridge.html` | `bar-grow` |
+| Code migration, syntax evolution diff | `split-canvas.html` / `open-columns.html` | None (monospace diff block) | `code-diff.css` |
+| Multi-criteria trade-offs, scorecard matrix | `comparison-scorecard.html` | None (criteria rows + glyphs) | `micro-stagger-group` |
+| Multi-metric health scorecard, KPI review | `kpi-dashboard.html` | None (4x2 grid with spine bars) | `micro-stagger-group` |
+| Proportional flow volume, throughput conservation | `full-diagram.html` / `split-canvas.html` | `sankey-flow.html` | `stream-drift` |
+| Sequential stage filter, conversion drop-off | `full-diagram.html` / `split-canvas.html` | `conversion-funnel.html` | `bar-grow` |
+| Stratified capability stack, trust boundaries | `full-diagram.html` / `split-canvas.html` | `tier-pyramid.html` | `focus-dim` |
 
 ---
 
 ## 2. Complete Layout and Diagram Catalog
 
-### The 9 Spatial Layouts (`library/layouts/`)
+### The 13 Spatial Layouts (`library/layouts/`)
 1. `pole-hero.html`: Open-field opening and closing pole slide; bold thesis with generous breathing room and bottom spatial anchoring.
 2. `pole-stat.html`: Giant number (220px+) paired with a sharp, unambiguous causal thesis and baseline delta chip.
 3. `open-columns.html`: 2 or 3 open columns separated by 1px vertical hairlines without card boxes; includes `.cols-asymmetric` (`1.15fr 1fr 0.85fr`) and `.cols-agenda` (`1.5fr 1fr 1fr` with spanning lead column).
@@ -38,9 +48,13 @@ This library replaces monolithic layout boxes with unboxed spatial layouts (`lib
 7. `full-diagram.html`: Concise header plus 75% screen height dedicated exclusively to an inline SVG stage with borderless `.full-diagram-canvas` (opt-in `.diagram-frame--bordered`).
 8. `bento-grid.html`: Asymmetric 3-column / 2-row bento composition (`1.35fr 1fr 1fr`) with spanning focal anchor tile, 1px hairline tiles, and `.micro-stagger-group` support.
 9. `statement-quote.html`: Editorial pull-quote / chapter divider layout supporting `.headline-accent em`, `.quote-callout`, and optional canvas utilities (`.slide-grid-bg`, `.slide-grain`, `.slide-surface`).
+10. `timeline-roadmap.html`: Multi-track milestone delivery roadmap mapping parallel strategic workstreams across time horizons with milestone pins and phase bars.
+11. `visual-compare.html`: Calibrated side-by-side artifact comparison pairing baseline vs target states with locked aspect ratio frames, status badges, and synchronized takeaways.
+12. `comparison-scorecard.html`: Multi-criteria strategic evaluation matrix comparing 3 to 4 competing options across 4 to 6 weighted criteria with discrete glyph ratings and focal recommendation column.
+13. `kpi-dashboard.html`: Executive operational telemetry scorecard displaying 4 to 8 vital health metrics with semantic status spines, directional delta chips, and bottom takeaway strip.
 
-### The 9 High-Precision SVG Diagram Archetypes (`library/diagrams/`)
-All 9 diagrams use borderless `.diagram-frame` by default (opt-in `.diagram-frame--bordered`) and expose `<title>`, `<desc>`, and `aria-labelledby` for accessibility.
+### The 14 High-Precision SVG Diagram Archetypes (`library/diagrams/`)
+All 14 diagrams use borderless `.diagram-frame` by default (opt-in `.diagram-frame--bordered`) and expose `<title>`, `<desc>`, and `aria-labelledby` for accessibility.
 1. `node-link-graph.html`: Network and tree topology graph with 5 state classes (`.state-idle`, `.state-candidate`, `.state-active`, `.state-committed`, `.state-rejected`).
 2. `data-charts.html`: Dual-panel quantitative comparison using `--series-1`/`--series-2`/`--series-3` with zero-baseline bar gridlines, plotted `<polyline>` vertices, and legend swatches.
 3. `mechanism-anatomy.html`: Central engine architecture block with orthogonal elbow connectors (r=8) and peripheral callout pills.
@@ -50,8 +64,13 @@ All 9 diagrams use borderless `.diagram-frame` by default (opt-in `.diagram-fram
 7. `matrix-2x2.html`: Four-quadrant strategic positioning landscape with separated quadrant cells and exterior axis labels.
 8. `sequence-flow.html`: 4-actor protocol/interaction sequence diagram with lifelines, activation bars, sync/async/return markers, and an `ALT` combined fragment.
 9. `before-after-delta.html`: Synchronized v1 vs Changes Ledger vs v2 structural diff diagram pairing `+`/`-`/`Δ` and solid/dashed encodings.
+10. `causal-loop-diagram.html`: Systems dynamics feedback loop diagram showing reinforcing loops (R) and balancing loops (B) with link polarities (+ / -) and delay markers.
+11. `waterfall-bridge.html`: Stepwise cumulative variance walk reconciling baseline anchor to ending total through floating increments and decrements with 1px dashed connector hairlines.
+12. `sankey-flow.html`: Proportional volume allocation and throughput conservation diagram with weighted bezier flow ribbons between multi-stage nodes.
+13. `conversion-funnel.html`: Stage-gated drop-off and retention filter showing progressive attrition, volume survival rates, and step conversion deltas.
+14. `tier-pyramid.html`: Stratified capability stack and trust boundary diagram with stacked trapezoidal tiers on a 4px grid and orthogonal callouts.
 
-### The 8 CSS Micro-Patterns (`library/patterns/`)
+### The 9 CSS Micro-Patterns (`library/patterns/`)
 1. `accent-focal-block.css`: Single full-bleed accent-colored block (`var(--accent)` with `var(--accent-on)` text); max 1 per deck.
 2. `data-table.css`: Projector-optimized table with >= 20px font floor, tabular numbers, and total/delta summary rows.
 3. `callout-strip.css`: Strategic conclusion or operational SLA banner strip with a solid accent border, plus `.quote-callout` (`.quote-text`, `.quote-source`) for editorial pull-quotes.
@@ -60,6 +79,7 @@ All 9 diagrams use borderless `.diagram-frame` by default (opt-in `.diagram-fram
 6. `roadmap-grid.css`: Hairline-divided 3- or 4-column Now/Next/Later roadmap grid (`.roadmap-grid`, `.roadmap-now`, `.roadmap-next`, `.roadmap-later`).
 7. `metric-cards.css`: Projector-legible KPI scorecard strip (`.metric-strip`, `.metric-strip--hairline`, `.metric-tile`, `.metric-value`, `.metric-label`, `.metric-delta` with tabular numbers and `.is-positive`/`.is-negative` states).
 8. `timeline-rail.css`: Vertical or horizontal (`.timeline-rail--horizontal`) milestone spine (`.timeline-rail`, `.timeline-item`, `.timeline-marker`, `.timeline-date`, `.timeline-title`, `.timeline-desc`).
+9. `code-diff.css`: Monospace syntax migration and API evolution diff pattern with 1px hairline borders, unboxed layout, and high-contrast additions and deletions.
 
 ---
 
@@ -91,6 +111,9 @@ Themes define semantic tokens only. Decks select exactly ONE theme across all sl
 - `midnight-plum.css` (Deep Charcoal-Plum & Burnished Gold):
   - Required Fonts: `sora.css`, `dm-sans.css`
   - Canvas: `#14101a` (deep charcoal-plum), alabaster ink (`#f6f3f8`), gold-amber accent (`#eab308`), coral secondary (`#f08080`).
+- `sage-calm.css` (Calm Botanical & Low-Glare Executive Precision):
+  - Required Fonts: none (uses native system font stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif).
+  - Canvas: `#f4f6f2` (calm pale sage paper), deep slate ink (`#1b2824`), botanical sage accent (`#3d6b52`), dark sage accent-ink (`#2b4e3b`), forest pine secondary (`#2b5c54`).
 
 ---
 
@@ -101,12 +124,14 @@ Motion timing is built into `templates/deck-skeleton.html` (`--fade-out-ms`, `--
 - `brisk` (`data-motion="brisk"`): ~240ms total transition. Best for rapid walkthroughs, technical demos, and interactive reviews.
 
 ### State Motion Primitives (`library/animations/state-motion.css`)
-- **5 Micro-Primitives**:
+- **7 Micro-Primitives**:
   1. `path-draw`: Stroke drawing animation with `pathLength="100"`.
   2. `bar-grow`: Quantitative vertical bar growth from bottom.
   3. `node-beacon`: Concentric ripple ring pulsing on active nodes.
   4. `focus-dim`: Dims non-focal elements to 25% opacity.
   5. `stagger`: Smooth fade-up (10px / 40ms) on `.stagger-item`.
+  6. `loop-cycle`: Subtle rotation for cyclic feedback paths.
+  7. `stream-drift`: Stroke dashoffset animation for flowing ribbons and connector paths.
 - **3 Zero-Reflow Micro-Motion Patterns**:
   1. Staggered fade-up group (`.micro-stagger-group`).
   2. Vertical telemetry ticker (`.micro-ticker`).

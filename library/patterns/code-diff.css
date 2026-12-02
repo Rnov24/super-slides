@@ -1,0 +1,117 @@
+/*
+ * Pattern: Code Diff
+ * Purpose / Job: Code migration / API evolution syntax diff
+ * Placement: Technical presentations, architectural migrations, and API refactor slides.
+ * Discipline: Crisp 1px hairline border, unboxed code presentation, zero elevation shadows.
+ *
+ * Avoid-List (What this pattern must NEVER do):
+ * - Never wrap in rounded heavy container cards with drop shadows.
+ * - Never use box-shadows or glow halos.
+ * - Never use em-dashes anywhere in text or comments.
+ * - Never drop font size below 16px (maintain projector readability font floor >= 16px).
+ * - Never use saturated un-tinted red/green fills that destroy text contrast.
+ */
+
+.code-diff {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm, 4px);
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.diff-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: var(--surface-subtle, rgba(0, 0, 0, 0.03));
+  border-bottom: 1px solid var(--surface-border);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.diff-header-title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.diff-header-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm, 4px);
+  background: var(--surface-border);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.diff-body {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  overflow-x: auto;
+}
+
+.diff-line {
+  display: flex;
+  align-items: baseline;
+  padding: 4px 20px;
+  white-space: pre;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.6;
+  box-sizing: border-box;
+  border-left: 3px solid transparent;
+}
+
+.diff-num {
+  display: inline-block;
+  width: 44px;
+  user-select: none;
+  color: var(--text-muted);
+  opacity: 0.55;
+  font-size: 14px;
+  text-align: right;
+  margin-right: 18px;
+  flex-shrink: 0;
+}
+
+.diff-code {
+  flex: 1;
+}
+
+.diff-add {
+  background: rgba(46, 125, 50, 0.10);
+  color: var(--state-committed, #2e7d32);
+  border-left: 3px solid var(--state-committed, #2e7d32);
+}
+
+.diff-add .diff-num {
+  color: var(--state-committed, #2e7d32);
+  opacity: 0.8;
+}
+
+.diff-del {
+  background: rgba(198, 40, 40, 0.10);
+  color: var(--state-rejected, #c62828);
+  border-left: 3px solid var(--state-rejected, #c62828);
+}
+
+.diff-del .diff-num {
+  color: var(--state-rejected, #c62828);
+  opacity: 0.8;
+}
+
+.diff-ctx {
+  color: var(--text);
+}

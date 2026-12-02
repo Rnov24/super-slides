@@ -1,0 +1,228 @@
+<!--
+  Diagram: Conversion Funnel (Stage-Gated Drop-Off and Retention Filter)
+  Slide Job: Visualise progressive sequential stage drop-off, survival rate, and attrition leakage across a multi-phase system filter.
+  Slots: {{ funnel_stages }}, {{ retention_metrics }}, {{ dropoff_deltas }}
+  Avoid-List: Zero box-shadow / drop-shadow, zero elevation shadows, zero em-dashes. Must adhere to 4px grid and opaque halo pills.
+-->
+
+<section class="diagram-spec" data-diagram="conversion-funnel">
+  <div class="diagram-frame">
+    <svg class="diagram-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="cf-title cf-desc">
+      <title id="cf-title">Conversion Funnel: Ingestion to WAL Retention</title>
+      <desc id="cf-desc">Four-stage conversion funnel showing 100k ops/s raw socket ingress filtering through validated payloads (84k), idempotent states (62k), and durable WAL commits (48k ops/s, 48.0% net retention) with step attrition callouts.</desc>
+      <defs>
+        <pattern id="cf-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-opacity="0.25"/>
+        </pattern>
+      </defs>
+
+      <!-- Background Grid -->
+      <rect width="1200" height="675" fill="url(#cf-grid)" rx="8" />
+
+      <!-- HEADER SPECIFICATION -->
+      <g transform="translate(60, 40)">
+        <text x="0" y="0" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.1em" fill="var(--accent)">
+          STAGE-GATED DROP-OFF AND RETENTION FILTER
+        </text>
+        <text x="0" y="28" font-family="var(--font-primary)" font-size="22" font-weight="700" fill="var(--text)">
+          Distributed Ingestion to Consensus WAL Retention
+        </text>
+        <text x="0" y="52" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+          <tspan x="0" dy="0">Throughput decay and attrition causes across</tspan>
+          <tspan x="0" dy="20">progressive validation and serialization gates</tspan>
+        </text>
+      </g>
+
+      <!-- SUMMARY BADGE (Top Right) -->
+      <g transform="translate(804, 36)">
+        <rect x="0" y="0" width="336" height="60" rx="6" fill="var(--surface)" stroke="var(--state-committed, #34d399)" stroke-width="1.5" />
+        <circle cx="20" cy="22" r="5" fill="var(--state-committed, #34d399)" />
+        <text x="36" y="26" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">
+          48.0% NET RETENTION YIELD
+        </text>
+        <text x="36" y="46" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+          48,000 Durable WAL Commits / Sec
+        </text>
+      </g>
+
+      <!-- ======================================================== -->
+      <!-- TRANSITION FACETS (Angled connecting funnel bands)       -->
+      <!-- ======================================================== -->
+
+      <!-- Transition 1: Stage 1 (h=304) to Stage 2 (h=240) -->
+      <polygon points="260,216 348,248 348,488 260,520"
+               fill="var(--surface)" fill-opacity="0.4"
+               stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="3 3" />
+
+      <!-- Transition 2: Stage 2 (h=240) to Stage 3 (h=176) -->
+      <polygon points="556,248 644,280 644,456 556,488"
+               fill="var(--surface)" fill-opacity="0.4"
+               stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="3 3" />
+
+      <!-- Transition 3: Stage 3 (h=176) to Stage 4 (h=144) -->
+      <polygon points="852,280 932,296 932,440 852,456"
+               fill="var(--surface)" fill-opacity="0.4"
+               stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="3 3" />
+
+      <!-- ======================================================== -->
+      <!-- ATTRITION LEAKAGE CALLOUT CHIPS (Above transitions)     -->
+      <!-- ======================================================== -->
+
+      <!-- Drop-off 1 (Between Stage 1 & 2 at x=304) -->
+      <g>
+        <line x1="304" y1="232" x2="304" y2="176" stroke="var(--state-rejected, #f43f5e)" stroke-width="1.5" stroke-dasharray="3 3" />
+        <circle cx="304" cy="232" r="4" fill="var(--state-rejected, #f43f5e)" />
+        <g transform="translate(172, 120)">
+          <rect width="264" height="56" rx="6" fill="var(--surface)" stroke="var(--state-rejected, #f43f5e)" stroke-width="1.5" />
+          <text x="12" y="24" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-rejected, #f43f5e)">
+            -16.0% ATTRITION (-16k ops)
+          </text>
+          <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+            Schema mismatch and bad CRC
+          </text>
+        </g>
+      </g>
+
+      <!-- Drop-off 2 (Between Stage 2 & 3 at x=600) -->
+      <g>
+        <line x1="600" y1="264" x2="600" y2="176" stroke="var(--state-rejected, #f43f5e)" stroke-width="1.5" stroke-dasharray="3 3" />
+        <circle cx="600" cy="264" r="4" fill="var(--state-rejected, #f43f5e)" />
+        <g transform="translate(468, 120)">
+          <rect width="264" height="56" rx="6" fill="var(--surface)" stroke="var(--state-rejected, #f43f5e)" stroke-width="1.5" />
+          <text x="12" y="24" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-rejected, #f43f5e)">
+            -26.2% ATTRITION (-22k ops)
+          </text>
+          <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+            Nonce replay and idempotency
+          </text>
+        </g>
+      </g>
+
+      <!-- Drop-off 3 (Between Stage 3 & 4 at x=892) -->
+      <g>
+        <line x1="892" y1="288" x2="892" y2="176" stroke="var(--state-rejected, #f43f5e)" stroke-width="1.5" stroke-dasharray="3 3" />
+        <circle cx="892" cy="288" r="4" fill="var(--state-rejected, #f43f5e)" />
+        <g transform="translate(760, 120)">
+          <rect width="264" height="56" rx="6" fill="var(--surface)" stroke="var(--state-rejected, #f43f5e)" stroke-width="1.5" />
+          <text x="12" y="24" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-rejected, #f43f5e)">
+            -22.6% ATTRITION (-14k ops)
+          </text>
+          <text x="12" y="44" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+            Distributed lock timeouts
+          </text>
+        </g>
+      </g>
+
+      <!-- ======================================================== -->
+      <!-- FUNNEL STAGE BLOCKS (Solid rectilinear stages)           -->
+      <!-- ======================================================== -->
+
+      <!-- STAGE 01: RAW INGRESS (x: 44 to 260, h=304, y: 216 to 520) -->
+      <g>
+        <rect x="44" y="216" width="216" height="304" rx="6" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <!-- Stage 1 Top Labels -->
+        <text x="152" y="252" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">STAGE 01</text>
+        <text x="152" y="276" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Raw Socket Ingress</text>
+
+        <!-- Opaque Halo Throughput Pill -->
+        <rect x="92" y="348" width="120" height="36" rx="18" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <text x="152" y="372" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text)">
+          100k ops/s
+        </text>
+
+        <!-- Stage 1 Bottom Specs -->
+        <text x="152" y="464" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--text)">100,000 ops/s</text>
+        <text x="152" y="488" text-anchor="middle" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">100.0% Baseline Volume</text>
+      </g>
+
+      <!-- STAGE 02: VALIDATED (x: 348 to 556, h=240, y: 248 to 488) -->
+      <g>
+        <rect x="348" y="248" width="208" height="240" rx="6" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <!-- Stage 2 Top Labels -->
+        <text x="452" y="280" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">STAGE 02</text>
+        <text x="452" y="304" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Validated Payloads</text>
+
+        <!-- Opaque Halo Throughput Pill -->
+        <rect x="392" y="348" width="120" height="36" rx="18" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <text x="452" y="372" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text)">
+          84k ops/s
+        </text>
+
+        <!-- Stage 2 Bottom Specs -->
+        <text x="452" y="440" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--text)">84,000 ops/s</text>
+        <text x="452" y="464" text-anchor="middle" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">84.0% Stage Survival</text>
+      </g>
+
+      <!-- STAGE 03: IDEMPOTENT (x: 644 to 852, h=176, y: 280 to 456) -->
+      <g>
+        <rect x="644" y="280" width="208" height="176" rx="6" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <!-- Stage 3 Top Labels -->
+        <text x="748" y="308" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">STAGE 03</text>
+        <text x="748" y="328" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Idempotent States</text>
+
+        <!-- Opaque Halo Throughput Pill -->
+        <rect x="688" y="348" width="120" height="36" rx="18" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <text x="748" y="372" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text)">
+          62k ops/s
+        </text>
+
+        <!-- Stage 3 Bottom Specs -->
+        <text x="748" y="416" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text)">62,000 ops/s</text>
+        <text x="748" y="440" text-anchor="middle" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">62.0% Stage Survival</text>
+      </g>
+
+      <!-- STAGE 04: COMMITTED (x: 932 to 1156, h=144, y: 296 to 440, FOCAL) -->
+      <g>
+        <rect x="932" y="296" width="224" height="144" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5" />
+        <!-- Stage 4 Top Labels -->
+        <text x="1044" y="324" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">STAGE 04 (FOCAL)</text>
+
+        <!-- Opaque Halo Throughput Pill -->
+        <rect x="984" y="344" width="120" height="36" rx="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+        <text x="1044" y="368" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">
+          48k ops/s
+        </text>
+
+        <!-- Stage 4 Bottom Specs -->
+        <text x="1044" y="404" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="700" fill="var(--text)">Durable WAL Commit</text>
+        <text x="1044" y="428" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--state-committed, #34d399)">48.0% Net Durable Yield</text>
+      </g>
+
+      <!-- Bottom Summary Metric Row at y=580 (48,000 ops/s committed) -->
+      <g transform="translate(600, 580)">
+        <line x1="-556" y1="0" x2="556" y2="0" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="4 4" />
+        <rect x="-160" y="-16" width="320" height="32" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+        <text x="0" y="5" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">
+          NET DURABLE COMMIT: 48,000 OPS/S
+        </text>
+      </g>
+
+    </svg>
+  </div>
+</section>
+
+<style>
+  .diagram-spec {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .diagram-frame {
+    width: 100%;
+    max-height: 720px;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .diagram-svg {
+    display: block;
+    max-width: 100%;
+    max-height: 720px;
+    width: auto;
+    height: 100%;
+  }
+</style>

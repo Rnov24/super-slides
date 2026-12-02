@@ -1,0 +1,562 @@
+<!--
+  Layout: Timeline Roadmap (Executive Multi-Track Delivery Roadmap)
+  Slide Job: Map parallel strategic workstreams across delivery horizons (e.g. Q1-Q4 or Now / Next / Later) with milestone pins and phase boundaries.
+  Slots: {{ kicker }}, {{ title }}, {{ horizons }}, {{ tracks }}
+  Avoid-List: Never enclose tracks in card containers; separate via 1px horizontal and vertical hairlines. Zero box-shadow, zero em-dashes.
+-->
+
+<section class="slide" data-layout="timeline-roadmap" tabindex="-1">
+  <div class="roadmap-stage">
+    <!-- Header Area -->
+    <div class="roadmap-header">
+      <span class="roadmap-kicker">STRATEGIC EXECUTION BLUEPRINT</span>
+      <h2 class="roadmap-title">Multi-Horizon Systems Transformation and Delivery Roadmap</h2>
+    </div>
+
+    <!-- Main Roadmap Content Grid -->
+    <div class="roadmap-content">
+      <!-- Time Horizon Column Headers -->
+      <div class="horizons-header-row">
+        <div class="track-header-cell">
+          <span class="horizon-label">STRATEGIC TRACKS</span>
+        </div>
+        <div class="horizon-cell">
+          <div class="horizon-badge">HORIZON 1</div>
+          <span class="horizon-period">Q1 2025</span>
+          <span class="horizon-theme">Core Foundations</span>
+        </div>
+        <div class="horizon-cell">
+          <div class="horizon-badge">HORIZON 2</div>
+          <span class="horizon-period">Q2 2025</span>
+          <span class="horizon-theme">Linear Scalability</span>
+        </div>
+        <div class="horizon-cell horizon-focal">
+          <div class="horizon-badge badge-accent">HORIZON 3</div>
+          <span class="horizon-period period-accent">Q3 2025</span>
+          <span class="horizon-theme">Global Resilience</span>
+        </div>
+        <div class="horizon-cell">
+          <div class="horizon-badge">HORIZON 4</div>
+          <span class="horizon-period">Q4 2025</span>
+          <span class="horizon-theme">Autonomous Edge</span>
+        </div>
+      </div>
+
+      <!-- Tracks Grid -->
+      <div class="tracks-body">
+        <!-- Track 01 -->
+        <div class="roadmap-track-row">
+          <div class="track-info">
+            <span class="track-id">TRACK 01</span>
+            <h3 class="track-name">Consensus Engine</h3>
+            <p class="track-desc">Zero-copy state machine and distributed write-ahead log replication.</p>
+            <div class="track-tag tag-committed">ON SCHEDULE</div>
+          </div>
+          <div class="track-timeline">
+            <!-- Phase 1.1 -->
+            <div class="phase-block phase-span-1">
+              <div class="phase-bar bar-done">
+                <span class="phase-code">P1.1</span>
+                <span class="phase-title">io_uring WAL Ring</span>
+              </div>
+              <div class="milestone-pin">
+                <span class="pin-tick"></span>
+                <span class="pin-label">M1: Wire Protocol v2</span>
+              </div>
+            </div>
+            <!-- Phase 1.2 -->
+            <div class="phase-block phase-span-1">
+              <div class="phase-bar bar-active">
+                <span class="phase-code">P1.2</span>
+                <span class="phase-title">Raft Linearizable Core</span>
+              </div>
+              <div class="milestone-pin">
+                <span class="pin-tick tick-accent"></span>
+                <span class="pin-label pin-accent">M2: Sub-ms Commit</span>
+              </div>
+            </div>
+            <!-- Phase 1.3 spanning Q3-Q4 -->
+            <div class="phase-block phase-span-2">
+              <div class="phase-bar bar-planned">
+                <span class="phase-code">P1.3</span>
+                <span class="phase-title">Cross-Region Quorum Mesh</span>
+              </div>
+              <div class="milestone-pin">
+                <span class="pin-tick"></span>
+                <span class="pin-label">M3: Zero-Data-Loss Failover</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 02 (Focal Track) -->
+        <div class="roadmap-track-row track-row-focal">
+          <div class="track-info">
+            <span class="track-id id-accent">TRACK 02</span>
+            <h3 class="track-name">Data Fabric Core</h3>
+            <p class="track-desc">Off-heap columnar memory slabs and vectorized analytical kernel.</p>
+            <div class="track-tag tag-active">ACTIVE ACCELERATION</div>
+          </div>
+          <div class="track-timeline">
+            <!-- Phase 2.1 spanning Q1-Q2 -->
+            <div class="phase-block phase-span-2">
+              <div class="phase-bar bar-active-accent">
+                <span class="phase-code code-accent">P2.1</span>
+                <span class="phase-title">Immutable Slab Allocator</span>
+              </div>
+              <div class="milestone-pin">
+                <span class="pin-tick tick-accent"></span>
+                <span class="pin-label pin-accent">M4: Zero GC Allocation</span>
+              </div>
+            </div>
+            <!-- Phase 2.2 in Q3 -->
+            <div class="phase-block phase-span-1">
+              <div class="phase-bar bar-planned">
+                <span class="phase-code">P2.2</span>
+                <span class="phase-title">SIMD Query Compiler</span>
+              </div>
+              <div class="milestone-pin">
+                <span class="pin-tick"></span>
+                <span class="pin-label">M5: 10x Scan Throughput</span>
+              </div>
+            </div>
+            <!-- Phase 2.3 in Q4 -->
+            <div class="phase-block phase-span-1">
+              <div class="phase-bar bar-planned">
+                <span class="phase-code">P2.3</span>
+                <span class="phase-title">Tiered NVMe Cold Cache</span>
+              </div>
+              <div class="milestone-pin">
+                <span class="pin-tick"></span>
+                <span class="pin-label">M6: Petabyte Elastic Tier</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 03 -->
+        <div class="roadmap-track-row">
+          <div class="track-info">
+            <span class="track-id">TRACK 03</span>
+            <h3 class="track-name">Platform Governance</h3>
+            <p class="track-desc">Granular RBAC, audit attestation and automated tenant sharding.</p>
+            <div class="track-tag tag-planned">STAGED COMMIT</div>
+          </div>
+          <div class="track-timeline">
+            <!-- Phase 3.1 in Q1 -->
+            <div class="phase-block phase-span-1">
+              <div class="phase-bar bar-done">
+                <span class="phase-code">P3.1</span>
+                <span class="phase-title">Contract Linting IDL</span>
+              </div>
+              <div class="milestone-pin">
+                <span class="pin-tick"></span>
+                <span class="pin-label">M7: Schema Registry GA</span>
+              </div>
+            </div>
+            <!-- Phase 3.2 spanning Q2-Q3 -->
+            <div class="phase-block phase-span-2">
+              <div class="phase-bar bar-planned">
+                <span class="phase-code">P3.2</span>
+                <span class="phase-title">Hardware HSM Secret Enclaves</span>
+              </div>
+              <div class="milestone-pin">
+                <span class="pin-tick"></span>
+                <span class="pin-label">M8: SOC2 Type II Sign-off</span>
+              </div>
+            </div>
+            <!-- Phase 3.3 in Q4 -->
+            <div class="phase-block phase-span-1">
+              <div class="phase-bar bar-planned">
+                <span class="phase-code">P3.3</span>
+                <span class="phase-title">Autonomous Rebalancing</span>
+              </div>
+              <div class="milestone-pin">
+                <span class="pin-tick"></span>
+                <span class="pin-label">M9: Self-Healing Shards</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap Takeaways Strip -->
+      <div class="roadmap-summary-strip">
+        <div class="summary-col">
+          <span class="summary-tag">HORIZON 1 DELIVERABLE</span>
+          <p class="summary-text">Core engine latency reduced below 1.2ms with zero allocation runtime.</p>
+        </div>
+        <div class="summary-col col-accent-bound">
+          <span class="summary-tag tag-accent-text">HORIZON 2 DELIVERABLE</span>
+          <p class="summary-text">Production cluster scaling verified to 500k queries per second.</p>
+        </div>
+        <div class="summary-col">
+          <span class="summary-tag">HORIZONS 3 AND 4 TARGET</span>
+          <p class="summary-text">Global active-active deployment across 3 cloud regions with zero RPO.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deck Footer -->
+    <div class="deck-footer">
+      <span>ENTERPRISE SYSTEMS STRATEGY</span>
+      <span>HORIZON ROADMAP 2025</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-layout="timeline-roadmap"] {
+    padding: 64px 100px 48px 100px;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+  }
+
+  .roadmap-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+  }
+
+  .roadmap-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .roadmap-kicker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .roadmap-title {
+    font-family: var(--font-display);
+    font-size: 42px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 1450px;
+  }
+
+  .roadmap-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    min-height: 680px;
+  }
+
+  /* Horizon Header Row */
+  .horizons-header-row {
+    display: grid;
+    grid-template-columns: 280px repeat(4, 1fr);
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--surface-border);
+  }
+
+  .track-header-cell {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .horizon-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+
+  .horizon-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 12px;
+    border-left: 1px solid var(--surface-border-subtle, var(--surface-border));
+  }
+
+  .horizon-focal {
+    border-left-color: var(--accent);
+  }
+
+  .horizon-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .badge-accent {
+    color: var(--accent);
+  }
+
+  .horizon-period {
+    font-family: var(--font-primary);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .period-accent {
+    color: var(--accent);
+  }
+
+  .horizon-theme {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  /* Tracks Body */
+  .tracks-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 12px 0;
+  }
+
+  .roadmap-track-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--surface-border-subtle, var(--surface-border));
+    align-items: center;
+  }
+
+  .track-row-focal {
+    border-top-color: var(--accent);
+  }
+
+  .track-info {
+    display: flex;
+    flex-direction: column;
+    padding-right: 16px;
+  }
+
+  .track-id {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .id-accent {
+    color: var(--accent);
+  }
+
+  .track-name {
+    font-family: var(--font-primary);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .track-desc {
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .track-tag {
+    align-self: flex-start;
+    padding: 4px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-radius: var(--radius-sm, 3px);
+  }
+
+  .tag-committed {
+    background: transparent;
+    border: 1px solid var(--surface-border);
+    color: var(--text-muted);
+  }
+
+  .tag-active {
+    background: var(--accent-soft, rgba(255, 87, 34, 0.12));
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+
+  .tag-planned {
+    background: transparent;
+    border: 1px dashed var(--surface-border);
+    color: var(--text-muted);
+  }
+
+  /* Track Timeline Grid */
+  .track-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .phase-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .phase-span-1 {
+    grid-column: span 1;
+  }
+
+  .phase-span-2 {
+    grid-column: span 2;
+  }
+
+  .phase-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--surface-border);
+    background: transparent;
+  }
+
+  .bar-done {
+    border-color: var(--surface-border);
+    background: var(--surface-subtle, transparent);
+  }
+
+  .bar-active {
+    border-color: var(--surface-border);
+    border-left: 3px solid var(--text);
+  }
+
+  .bar-active-accent {
+    border-color: var(--accent);
+    background: var(--accent-soft, rgba(255, 87, 34, 0.08));
+    border-left: 3px solid var(--accent);
+  }
+
+  .bar-planned {
+    border: 1px dashed var(--surface-border);
+    background: transparent;
+  }
+
+  .phase-code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .code-accent {
+    color: var(--accent);
+  }
+
+  .phase-title {
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .milestone-pin {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 4px;
+  }
+
+  .pin-tick {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .tick-accent {
+    background: var(--accent);
+  }
+
+  .pin-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pin-accent {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Summary Strip */
+  .roadmap-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--surface-border);
+    border-bottom: 1px solid var(--surface-border);
+    margin-top: 8px;
+  }
+
+  .summary-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .col-accent-bound {
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  .summary-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .tag-accent-text {
+    color: var(--accent);
+  }
+
+  .summary-text {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  /* Deck Footer */
+  .deck-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding-top: 12px;
+    border-top: 1px solid var(--surface-border-subtle, var(--surface-border));
+  }
+</style>

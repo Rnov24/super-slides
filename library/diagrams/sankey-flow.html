@@ -1,0 +1,229 @@
+<!--
+  Diagram: Sankey Flow (Proportional Volume Allocation and Conservation)
+  Slide Job: Visualise multi-stage throughput distribution, branch routing, and volume conservation where connector ribbon width is strictly proportional to volume.
+  Slots: {{ stage_nodes }}, {{ flow_ribbons }}, {{ throughput_pills }}
+  Avoid-List: Zero box-shadow / drop-shadow, zero elevation shadows, zero crossing lines, zero em-dashes. Must adhere to 4px grid and opaque halo pills.
+-->
+
+<section class="diagram-spec" data-diagram="sankey-flow">
+  <div class="diagram-frame">
+    <svg class="diagram-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="sk-title sk-desc">
+      <title id="sk-title">Sankey Flow: Multi-Tenant Traffic Routing</title>
+      <desc id="sk-desc">Proportional flow diagram conserving 1,000,000 req/s from Edge Ingress through Routing Gateway (600k Edge Cache, 400k Origin Compute) to L1 RAM Cache (350k), L2 NVMe Cache (250k), GPU Cluster (300k), and CPU Runtime (100k).</desc>
+      <defs>
+        <pattern id="sf-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-opacity="0.25"/>
+        </pattern>
+      </defs>
+
+      <!-- Background Grid -->
+      <rect width="1200" height="675" fill="url(#sf-grid)" rx="8" />
+
+      <!-- HEADER SPECIFICATION -->
+      <g transform="translate(60, 40)">
+        <text x="0" y="0" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.1em" fill="var(--accent)">
+          PROPORTIONAL VOLUME ALLOCATION
+        </text>
+        <text x="0" y="28" font-family="var(--font-primary)" font-size="22" font-weight="700" fill="var(--text)">
+          Multi-Tenant Traffic Routing and Resource Conservation
+        </text>
+        <text x="0" y="52" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+          <tspan x="0" dy="0">Ingress request volume flows through cache layers</tspan>
+          <tspan x="0" dy="20">to compute sinks with conserved bandwidth</tspan>
+        </text>
+      </g>
+
+      <!-- SUMMARY BADGE (Top Right) -->
+      <g transform="translate(804, 36)">
+        <rect x="0" y="0" width="336" height="60" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+        <circle cx="20" cy="22" r="5" fill="var(--accent)" />
+        <text x="36" y="26" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">
+          1,000,000 REQ/S CONSERVED
+        </text>
+        <text x="36" y="46" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+          100% Volume Accounted Across Tiers
+        </text>
+      </g>
+
+      <!-- COLUMN HEADERS -->
+      <!-- Column 1 Header -->
+      <g transform="translate(120, 144)">
+        <text x="12" y="0" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">STAGE 01</text>
+        <text x="12" y="20" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Edge Ingress</text>
+      </g>
+
+      <!-- Column 2 Header -->
+      <g transform="translate(520, 144)">
+        <text x="12" y="0" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">STAGE 02</text>
+        <text x="12" y="20" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Routing Gateway</text>
+      </g>
+
+      <!-- Column 3 Header -->
+      <g transform="translate(920, 124)">
+        <text x="12" y="0" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">STAGE 03</text>
+        <text x="12" y="20" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Execution Sinks</text>
+      </g>
+
+      <!-- ======================================================== -->
+      <!-- FLOW RIBBONS LAYER (Rendered before nodes and pills)    -->
+      <!-- ======================================================== -->
+
+      <!-- Ribbon 1-A: Ingress to Cache (600k req/s, 240px height) -->
+      <path d="M 144 180 C 332 180, 332 180, 520 180 L 520 420 C 332 420, 332 420, 144 420 Z"
+            fill="var(--state-committed, #34d399)" fill-opacity="0.22"
+            stroke="var(--state-committed, #34d399)" stroke-width="1" stroke-opacity="0.4" />
+
+      <!-- Ribbon 1-B: Ingress to Origin (400k req/s, 160px height) -->
+      <path d="M 144 420 C 332 420, 332 452, 520 452 L 520 612 C 332 612, 332 580, 144 580 Z"
+            fill="var(--accent)" fill-opacity="0.20"
+            stroke="var(--accent)" stroke-width="1" stroke-opacity="0.4" />
+
+      <!-- Ribbon 2-A1: Cache to L1 RAM (350k req/s, 140px height) -->
+      <path d="M 544 180 C 732 180, 732 160, 920 160 L 920 300 C 732 300, 732 320, 544 320 Z"
+            fill="var(--state-committed, #34d399)" fill-opacity="0.28"
+            stroke="var(--state-committed, #34d399)" stroke-width="1" stroke-opacity="0.5" />
+
+      <!-- Ribbon 2-A2: Cache to L2 NVMe (250k req/s, 100px height) -->
+      <path d="M 544 320 C 732 320, 732 320, 920 320 L 920 420 C 732 420, 732 420, 544 420 Z"
+            fill="var(--state-committed, #34d399)" fill-opacity="0.20"
+            stroke="var(--state-committed, #34d399)" stroke-width="1" stroke-opacity="0.4" />
+
+      <!-- Ribbon 2-B1: Origin to GPU Workers (300k req/s, 120px height) -->
+      <path d="M 544 452 C 732 452, 732 440, 920 440 L 920 560 C 732 560, 732 572, 544 572 Z"
+            fill="var(--accent)" fill-opacity="0.26"
+            stroke="var(--accent)" stroke-width="1" stroke-opacity="0.5" />
+
+      <!-- Ribbon 2-B2: Origin to CPU Runtime (100k req/s, 40px height) -->
+      <path d="M 544 572 C 732 572, 732 580, 920 580 L 920 620 C 732 620, 732 612, 544 612 Z"
+            fill="var(--text-muted)" fill-opacity="0.18"
+            stroke="var(--text-muted)" stroke-width="1" stroke-opacity="0.3" />
+
+      <!-- ======================================================== -->
+      <!-- STAGE NODES (Vertical Anchor Bars)                       -->
+      <!-- ======================================================== -->
+
+      <!-- Node 1: Ingress (Total 1,000k) -->
+      <g>
+        <rect x="120" y="180" width="24" height="400" rx="4" fill="var(--surface-border)" />
+        <rect x="124" y="184" width="16" height="392" rx="2" fill="var(--surface)" />
+      </g>
+
+      <!-- Node 2-A: Edge Cache Hits (600k) -->
+      <g>
+        <rect x="520" y="180" width="24" height="240" rx="4" fill="var(--state-committed, #34d399)" />
+      </g>
+
+      <!-- Node 2-B: Origin Compute (400k) -->
+      <g>
+        <rect x="520" y="452" width="24" height="160" rx="4" fill="var(--accent)" />
+      </g>
+
+      <!-- Node 3-A: L1 Memory Cache (350k) -->
+      <g>
+        <rect x="920" y="160" width="24" height="140" rx="4" fill="var(--state-committed, #34d399)" />
+        <text x="956" y="224" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">L1 RAM CACHE</text>
+        <text x="956" y="246" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Sub-0.2ms latency</text>
+      </g>
+
+      <!-- Node 3-B: L2 NVMe Cache (250k) -->
+      <g>
+        <rect x="920" y="320" width="24" height="100" rx="4" fill="var(--state-committed, #34d399)" />
+        <text x="956" y="364" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">L2 NVMe CACHE</text>
+        <text x="956" y="386" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Sub-1.2ms latency</text>
+      </g>
+
+      <!-- Node 3-C: GPU Workers (300k) -->
+      <g>
+        <rect x="920" y="440" width="24" height="120" rx="4" fill="var(--accent)" />
+        <text x="956" y="494" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">GPU CLUSTER</text>
+        <text x="956" y="516" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">SIMD inference pool</text>
+      </g>
+
+      <!-- Node 3-D: CPU Fallback Runtime (100k) -->
+      <g>
+        <rect x="920" y="580" width="24" height="40" rx="4" fill="var(--text-muted)" />
+        <text x="956" y="596" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">CPU RUNTIME</text>
+        <text x="956" y="618" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Cold path tasks</text>
+      </g>
+
+      <!-- ======================================================== -->
+      <!-- OPAQUE HALO THROUGHPUT PILLS (Midpoint metrics)          -->
+      <!-- ======================================================== -->
+
+      <!-- Ribbon 1-A Pill: 600k (60%) -->
+      <g transform="translate(248, 284)">
+        <rect width="168" height="32" rx="16" fill="var(--surface)" stroke="var(--state-committed, #34d399)" stroke-width="1.5" />
+        <text x="84" y="21" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">
+          600k req/s (60%)
+        </text>
+      </g>
+
+      <!-- Ribbon 1-B Pill: 400k (40%) -->
+      <g transform="translate(248, 500)">
+        <rect width="168" height="32" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+        <text x="84" y="21" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">
+          400k req/s (40%)
+        </text>
+      </g>
+
+      <!-- Ribbon 2-A1 Pill: 350k (35%) -->
+      <g transform="translate(648, 224)">
+        <rect width="168" height="32" rx="16" fill="var(--surface)" stroke="var(--state-committed, #34d399)" stroke-width="1.5" />
+        <text x="84" y="21" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">
+          350k req/s (35%)
+        </text>
+      </g>
+
+      <!-- Ribbon 2-A2 Pill: 250k (25%) -->
+      <g transform="translate(648, 356)">
+        <rect width="168" height="32" rx="16" fill="var(--surface)" stroke="var(--state-committed, #34d399)" stroke-width="1.5" />
+        <text x="84" y="21" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">
+          250k req/s (25%)
+        </text>
+      </g>
+
+      <!-- Ribbon 2-B1 Pill: 300k (30%) -->
+      <g transform="translate(648, 492)">
+        <rect width="168" height="32" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+        <text x="84" y="21" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">
+          300k req/s (30%)
+        </text>
+      </g>
+
+      <!-- Ribbon 2-B2 Pill: 100k (10%) -->
+      <g transform="translate(648, 580)">
+        <rect width="168" height="32" rx="16" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <text x="84" y="21" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">
+          100k req/s (10%)
+        </text>
+      </g>
+
+    </svg>
+  </div>
+</section>
+
+<style>
+  .diagram-spec {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .diagram-frame {
+    width: 100%;
+    max-height: 720px;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .diagram-svg {
+    display: block;
+    max-width: 100%;
+    max-height: 720px;
+    width: auto;
+    height: 100%;
+  }
+</style>

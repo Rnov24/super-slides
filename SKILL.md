@@ -54,6 +54,16 @@ The generator selects its execution mode directly from the user's initial prompt
 | State walkthrough, empirical case study | `split-canvas.html` | `node-link-graph.html` / anatomy | `path-draw`, `data-table`, `diff-block` |
 | Sequential pipeline, protocol, roadmap | `horizontal-track.html` / `full-diagram.html` | `pipeline-flow.html` / `sequence-flow.html` | `micro-connector-flow`, `roadmap-grid` |
 | Telemetry curves, quadrant, before/after | `full-diagram.html` | `data-charts.html` / `matrix-2x2.html` / `before-after-delta.html` | `path-draw`, `bar-grow` |
+| Multi-track delivery, milestone roadmap | `timeline-roadmap.html` | None (multi-track grid & pins) | `micro-stagger-group` |
+| Calibrated artifact comparison, before/after | `visual-compare.html` | None (calibrated 2:1 frames) | `focus-dim` |
+| Systems dynamics, feedback flywheel | `full-diagram.html` | `causal-loop-diagram.html` | `loop-cycle` |
+| Cumulative variance, attribution walk | `full-diagram.html` | `waterfall-bridge.html` | `bar-grow` |
+| Code migration, syntax evolution diff | `split-canvas.html` | None (monospace diff block) | `code-diff.css` |
+| Multi-criteria evaluation, trade-off matrix | `comparison-scorecard.html` | None (criteria rows + glyphs) | `micro-stagger-group` |
+| Multi-metric health, operational scorecard | `kpi-dashboard.html` | None (4x2 grid with spine bars) | `micro-stagger-group` |
+| Proportional volume, throughput conservation | `full-diagram.html` | `sankey-flow.html` | `stream-drift` |
+| Stage-gated drop-off, conversion filter | `full-diagram.html` | `conversion-funnel.html` | `bar-grow` |
+| Stratified capabilities, trust pyramid | `full-diagram.html` | `tier-pyramid.html` | `focus-dim` |
 
 ### Phase 1: Narrative Scripting & Story Spine
 
@@ -67,8 +77,8 @@ The generator selects its execution mode directly from the user's initial prompt
 ### Phase 2: Visual Taste Discovery & Token Definition
 
 1. Read `references/02-visual-taste.md`.
-2. Propose or select one of the 8 themes using system stacks or base64 fonts (see `references/02-visual-taste.md` for tokens and contrast):
-   - Dark: `bold-signal`, `forest-editorial`, `cobalt-blueprint`, `midnight-plum`. Light: `editorial-cream`, `ink-paper`, `apple-clean`, `warm-terracotta`.
+2. Propose or select one of the 9 themes using system stacks or base64 fonts (see `references/02-visual-taste.md` for tokens and contrast):
+   - Dark: `bold-signal`, `forest-editorial`, `cobalt-blueprint`, `midnight-plum`. Light: `editorial-cream`, `ink-paper`, `apple-clean`, `warm-terracotta`, `sage-calm`.
 3. Define the complete semantic token contract in `:root`: `--bg`, `--bg-gradient`, `--surface`, `--surface-border`, `--surface-border-subtle`, `--text`, `--text-muted`, `--accent`, `--accent-ink`, `--accent-on`, `--accent-soft`, `--accent-alt`, `--accent-alt-soft`, `--state-*`, `--series-1..3`, `--font-display`, `--font-primary`, `--font-mono`, `--font-code`, `--radius-*`.
 4. Validate WCAG 4.5:1 contrast across all text elements (use `--accent-ink` for small accent labels on light/surface backgrounds, `--accent-on` on solid `--accent` fills).
 5. Map layouts, diagrams, and patterns to narrative beats.
@@ -76,9 +86,9 @@ The generator selects its execution mode directly from the user's initial prompt
 
 ### Phase 3: Modular Assembly & Layout Construction
 
-1. Read `library/README.md` (8 themes, 9 layouts, 9 diagrams, 8 CSS patterns) and start from `templates/deck-skeleton.html` (use `examples/library-showcase.html` as the library-composed golden deck reference).
+1. Read `library/README.md` (9 themes, 13 layouts, 14 diagrams, 9 CSS patterns) and start from `templates/deck-skeleton.html` (use `examples/library-showcase.html` as the library-composed golden deck reference).
 2. **Font & `<style>` Assembly Order** inside `<head><style>`:
-   - First, inline required base64 `@font-face` CSS from `library/fonts/` **inside `<style>`** at the `<!-- FONTS: ... -->` marker (`bold-signal` / `warm-terracotta` -> `archivo-black.css` + `space-grotesk.css` or `dm-sans.css`; `editorial-cream` / `midnight-plum` -> `sora.css` + `dm-sans.css`; `forest-editorial` -> `dm-sans.css`; `cobalt-blueprint` -> `space-grotesk.css`; `ink-paper` and `apple-clean` -> system stacks).
+   - First, inline required base64 `@font-face` CSS from `library/fonts/` **inside `<style>`** at the `<!-- FONTS: ... -->` marker (`bold-signal` / `warm-terracotta` -> `archivo-black.css` + `space-grotesk.css` or `dm-sans.css`; `editorial-cream` / `midnight-plum` -> `sora.css` + `dm-sans.css`; `forest-editorial` -> `dm-sans.css`; `cobalt-blueprint` -> `space-grotesk.css`; `ink-paper`, `apple-clean`, and `sage-calm` -> system stacks).
    - Second, replace the default `:root` token block in `deck-skeleton.html` with the chosen `library/themes/*.css` `:root` block, **preserving** `--deck-scale`, `--fade-out-ms`, `--fade-in-ms`, `--stagger-ms`, and defining both `--font-mono` and `--font-code`.
    - Third, extract `<style>` blocks from used `library/layouts/*.html`, `library/patterns/*.css`, and `library/animations/state-motion.css` into `<head><style>`, deduplicating shared `.deck-footer`, `.diagram-frame`, and `.data-table` rules. Set `data-motion="calm"` or `"brisk"` on `#deck-viewport` (do NOT inline `crossfade.css`; `deck-skeleton.html` already includes the crossfade engine).
 3. Mount selected `<section class="slide" data-layout="...">` blocks inside `.deck-canvas` and add `slide-current` to Slide 1.

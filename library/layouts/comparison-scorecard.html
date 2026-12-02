@@ -1,0 +1,424 @@
+<!--
+  Layout: Comparison Scorecard (Multi-Criteria Strategic Evaluation Matrix)
+  Slide Job: Evaluate 3 to 4 competing architectural options, vendors, or system tiers across 4 to 6 standardized criteria with discrete rating indicators and winning option highlight.
+  Slots: {{ kicker }}, {{ title }}, {{ criteria_rows }}, {{ option_columns }}, {{ verdict_callout }}
+  Avoid-List: Never enclose rows or options in card containers; separate via 1px horizontal and vertical hairlines. Zero box-shadow, zero em-dashes.
+-->
+
+<section class="slide" data-layout="comparison-scorecard" tabindex="-1">
+  <div class="scorecard-stage">
+    <!-- Header -->
+    <div class="scorecard-header">
+      <span class="scorecard-kicker">STRATEGIC ARCHITECTURAL TRADEOFF MATRIX</span>
+      <h2 class="scorecard-title">Multi-Criteria Evaluation of Distributed Storage Engines</h2>
+    </div>
+
+    <!-- Main Comparison Grid Table -->
+    <div class="scorecard-table">
+      <!-- Header Row -->
+      <div class="scorecard-row row-head">
+        <div class="scorecard-cell cell-criteria">
+          <span class="col-head-label">EVALUATION CRITERIA</span>
+          <span class="col-head-sub">Weighted requirements</span>
+        </div>
+        <div class="scorecard-cell cell-option">
+          <div class="option-pill pill-muted">OPTION A</div>
+          <h3 class="option-name">Ad-Hoc Gossip Mesh</h3>
+          <span class="option-sub">Legacy eventual consistency</span>
+        </div>
+        <div class="scorecard-cell cell-option col-accent-bound">
+          <div class="option-pill pill-accent">RECOMMENDED OPTION B</div>
+          <h3 class="option-name name-accent">Raft Log Consensus</h3>
+          <span class="option-sub sub-accent">Deterministic commit core</span>
+        </div>
+        <div class="scorecard-cell cell-option">
+          <div class="option-pill pill-muted">OPTION C</div>
+          <h3 class="option-name">Cloud Spanner SaaS</h3>
+          <span class="option-sub">Fully managed external tier</span>
+        </div>
+      </div>
+
+      <!-- Criterion Row 1 -->
+      <div class="scorecard-row">
+        <div class="scorecard-cell cell-criteria">
+          <span class="crit-title">Write Latency (P99)</span>
+          <span class="crit-desc">Target: sub-5ms commit under peak ingest</span>
+        </div>
+        <div class="scorecard-cell">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="none" stroke="var(--text-muted)" stroke-width="1.5"/>
+              <path d="M 8 1 A 7 7 0 0 1 8 15 Z" fill="var(--text-muted)"/>
+            </svg>
+            <span class="rating-text">14ms (Jitter at high load)</span>
+          </div>
+        </div>
+        <div class="scorecard-cell col-accent-bound">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+            </svg>
+            <span class="rating-text text-bold">2.4ms (Kernel io_uring ring)</span>
+          </div>
+        </div>
+        <div class="scorecard-cell">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="none" stroke="var(--text-muted)" stroke-width="1.5"/>
+              <path d="M 8 1 A 7 7 0 0 1 8 15 Z" fill="var(--text-muted)"/>
+            </svg>
+            <span class="rating-text">9.8ms (Multi-region transit)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Criterion Row 2 -->
+      <div class="scorecard-row">
+        <div class="scorecard-cell cell-criteria">
+          <span class="crit-title">Partition Tolerance</span>
+          <span class="crit-desc">Strict invariant: RPO = 0, no split-brain</span>
+        </div>
+        <div class="scorecard-cell">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="none" stroke="var(--state-rejected, #ef4444)" stroke-width="1.5"/>
+            </svg>
+            <span class="rating-text text-neg">Silent divergent forks</span>
+          </div>
+        </div>
+        <div class="scorecard-cell col-accent-bound">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+            </svg>
+            <span class="rating-text text-bold">Quorum guarantees linearizability</span>
+          </div>
+        </div>
+        <div class="scorecard-cell">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+            </svg>
+            <span class="rating-text">Atomic clocks ensure sync</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Criterion Row 3 -->
+      <div class="scorecard-row">
+        <div class="scorecard-cell cell-criteria">
+          <span class="crit-title">Operational Complexity</span>
+          <span class="crit-desc">Observability, upgrades, and runbook burden</span>
+        </div>
+        <div class="scorecard-cell">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="none" stroke="var(--text-muted)" stroke-width="1.5"/>
+              <path d="M 8 1 A 7 7 0 0 1 8 15 Z" fill="var(--text-muted)"/>
+            </svg>
+            <span class="rating-text">Frequent manual reconcile</span>
+          </div>
+        </div>
+        <div class="scorecard-cell col-accent-bound">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+            </svg>
+            <span class="rating-text text-bold">Single binary, zero external deps</span>
+          </div>
+        </div>
+        <div class="scorecard-cell">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+            </svg>
+            <span class="rating-text">Zero operator maintenance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Criterion Row 4 -->
+      <div class="scorecard-row">
+        <div class="scorecard-cell cell-criteria">
+          <span class="crit-title">Licensing and Run Cost</span>
+          <span class="crit-desc">Annual operational expenditure at scale</span>
+        </div>
+        <div class="scorecard-cell">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+            </svg>
+            <span class="rating-text">Open source, compute only</span>
+          </div>
+        </div>
+        <div class="scorecard-cell col-accent-bound">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/>
+            </svg>
+            <span class="rating-text text-bold">Zero license fees, low compute</span>
+          </div>
+        </div>
+        <div class="scorecard-cell">
+          <div class="rating-block">
+            <svg class="glyph-icon" viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="7" fill="none" stroke="var(--state-rejected, #ef4444)" stroke-width="1.5"/>
+            </svg>
+            <span class="rating-text text-neg">480k USD annual cloud fees</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verdict Banner Strip -->
+    <div class="verdict-banner">
+      <div class="verdict-tag">EXECUTIVE RECOMMENDATION</div>
+      <p class="verdict-text">
+        Option B (Raft Log Consensus) satisfies all five mission-critical criteria: sub-3ms commit latency, mathematical partition safety, and self-hosted governance with zero annual license fees.
+      </p>
+      <div class="verdict-badge">UNANIMOUS SIGNOFF</div>
+    </div>
+
+    <!-- Deck Footer -->
+    <div class="deck-footer">
+      <span>STRATEGIC ARCHITECTURE EVALUATION</span>
+      <span>SCORECARD MATRIX 04 / 08</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-layout="comparison-scorecard"] {
+    padding: 64px 100px 48px 100px;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+  }
+
+  .scorecard-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+  }
+
+  .scorecard-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .scorecard-kicker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .scorecard-title {
+    font-family: var(--font-display);
+    font-size: 42px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 1450px;
+  }
+
+  /* Table Grid */
+  .scorecard-table {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--surface-border);
+    margin-bottom: 20px;
+    min-height: 560px;
+  }
+
+  .scorecard-row {
+    display: grid;
+    grid-template-columns: 380px repeat(3, 1fr);
+    border-bottom: 1px solid var(--surface-border-subtle, var(--surface-border));
+    align-items: stretch;
+  }
+
+  .scorecard-row:not(.row-head) {
+    flex: 1;
+  }
+
+  .row-head {
+    border-bottom: 2px solid var(--surface-border);
+    padding: 8px 0;
+    flex-shrink: 0;
+  }
+
+  .scorecard-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  .col-accent-bound {
+    border-left: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+    background: var(--accent-soft, rgba(255, 87, 34, 0.04));
+  }
+
+  .cell-criteria {
+    padding-left: 0;
+  }
+
+  .col-head-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .col-head-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .option-pill {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 6px;
+    border-radius: var(--radius-sm, 3px);
+    margin-bottom: 6px;
+  }
+
+  .pill-muted {
+    border: 1px solid var(--surface-border);
+    color: var(--text-muted);
+    background: transparent;
+  }
+
+  .pill-accent {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft, rgba(255, 87, 34, 0.12));
+  }
+
+  .option-name {
+    font-family: var(--font-primary);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+
+  .name-accent {
+    color: var(--text);
+  }
+
+  .option-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .sub-accent {
+    color: var(--accent);
+  }
+
+  .crit-title {
+    font-family: var(--font-primary);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .crit-desc {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--text-muted);
+  }
+
+  .rating-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .glyph-icon {
+    flex-shrink: 0;
+  }
+
+  .rating-text {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .text-bold {
+    font-weight: 600;
+  }
+
+  .text-neg {
+    color: var(--state-rejected, #ef4444);
+  }
+
+  /* Verdict Banner */
+  .verdict-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 24px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft, rgba(255, 87, 34, 0.08));
+    margin-bottom: 16px;
+  }
+
+  .verdict-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .verdict-text {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .verdict-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 6px 12px;
+    background: var(--accent);
+    color: var(--accent-ink, #ffffff);
+    flex-shrink: 0;
+    border-radius: var(--radius-sm, 3px);
+  }
+
+  /* Deck Footer */
+  .deck-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding-top: 12px;
+    border-top: 1px solid var(--surface-border-subtle, var(--surface-border));
+  }
+</style>

@@ -1,0 +1,195 @@
+<!--
+  Diagram: Waterfall Bridge (Stepwise Cumulative Variance Walk)
+  Slide Job: Reconcile baseline anchor to ending total through floating positive increments and negative decrements (e.g. latency budget attribution or financial walk).
+  Slots: {{ start_anchor }}, {{ intermediate_steps }}, {{ end_anchor }}, {{ variance_labels }}
+  Avoid-List: Zero box-shadow / drop-shadow, zero elevation shadows, zero em-dashes. Must adhere to 4px grid, 1px dashed connector hairlines, and opaque halo pills.
+-->
+
+<section class="diagram-spec" data-diagram="waterfall-bridge">
+  <div class="diagram-frame">
+    <svg class="diagram-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="wb-title wb-desc">
+      <title id="wb-title">Waterfall Bridge: P99 Ingress Latency Reconciliation</title>
+      <desc id="wb-desc">Waterfall chart reconciling cold ingress baseline at 240ms to the 120ms P99 SLA target across route pruning (-64ms), zero-copy slabs (-48ms), TLS handshake (+28ms), and ring channels (-36ms).</desc>
+      <defs>
+        <pattern id="wb-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--surface-border)" stroke-width="1" stroke-opacity="0.25"/>
+        </pattern>
+      </defs>
+
+      <!-- Background Grid -->
+      <rect width="1200" height="675" fill="url(#wb-grid)" rx="8" />
+
+      <!-- HEADER SPECIFICATION -->
+      <g transform="translate(60, 40)">
+        <text x="0" y="0" font-family="var(--font-mono)" font-size="14" font-weight="700" letter-spacing="0.1em" fill="var(--accent)">
+          LATENCY ATTRIBUTION WALK
+        </text>
+        <text x="0" y="28" font-family="var(--font-primary)" font-size="22" font-weight="700" fill="var(--text)">
+          P99 Ingress Path Reconciliation (240ms to 120ms)
+        </text>
+        <text x="0" y="52" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+          <tspan x="0" dy="0">Cumulative breakdown of wire-level latency contributions</tspan>
+          <tspan x="0" dy="20">across kernel and runtime boundaries</tspan>
+        </text>
+      </g>
+
+      <!-- SUMMARY BADGE (Top Right) -->
+      <g transform="translate(804, 36)">
+        <rect x="0" y="0" width="336" height="64" rx="6" fill="var(--surface)" stroke="var(--state-committed, #34d399)" stroke-width="1.5" />
+        <circle cx="20" cy="24" r="5" fill="var(--state-committed, #34d399)" />
+        <text x="36" y="28" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">
+          -120 MS NET REDUCTION (-50.0%)
+        </text>
+        <text x="36" y="48" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">
+          Production P99 SLA Target Achieved
+        </text>
+      </g>
+
+      <!-- LEGEND ROW -->
+      <g transform="translate(60, 140)">
+        <rect x="0" y="0" width="12" height="12" rx="2" fill="var(--surface-border)" />
+        <text x="20" y="12" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">Anchor Baseline / Total</text>
+
+        <rect x="244" y="0" width="12" height="12" rx="2" fill="var(--state-committed, #34d399)" />
+        <text x="264" y="12" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">Latency Reduction (Savings)</text>
+
+        <rect x="524" y="0" width="12" height="12" rx="2" fill="var(--accent)" />
+        <text x="544" y="12" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">Protocol Overhead (Addition)</text>
+
+        <line x1="812" y1="6" x2="840" y2="6" stroke="var(--surface-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+        <text x="852" y="12" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">Step Reconciliation Hairline</text>
+      </g>
+
+      <!-- LATENCY SCALE HORIZONTAL GUIDELINES -->
+      <g>
+        <line x1="68" y1="280" x2="1140" y2="280" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.4" />
+        <text x="60" y="284" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">240ms</text>
+
+        <line x1="68" y1="360" x2="1140" y2="360" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.4" />
+        <text x="60" y="364" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">160ms</text>
+
+        <line x1="68" y1="440" x2="1140" y2="440" stroke="var(--surface-border)" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.4" />
+        <text x="60" y="444" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">80ms</text>
+
+        <line x1="68" y1="520" x2="1140" y2="520" stroke="var(--surface-border)" stroke-width="2" />
+        <text x="60" y="524" text-anchor="end" font-family="var(--font-mono)" font-size="14" fill="var(--text-muted)">0ms</text>
+      </g>
+
+      <!-- ======================================================== -->
+      <!-- 1PX DASHED HORIZONTAL CONNECTOR HAIRLINES               -->
+      <!-- ======================================================== -->
+
+      <!-- Connector 1: Bar 1 Top (y=280) -> Bar 2 Top (y=280) -->
+      <line x1="208" y1="280" x2="264" y2="280" stroke="var(--surface-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+      <!-- Connector 2: Bar 2 Bottom (y=344) -> Bar 3 Top (y=344) -->
+      <line x1="376" y1="344" x2="432" y2="344" stroke="var(--surface-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+      <!-- Connector 3: Bar 3 Bottom (y=392) -> Bar 4 Bottom (y=392) -->
+      <line x1="544" y1="392" x2="600" y2="392" stroke="var(--surface-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+      <!-- Connector 4: Bar 4 Top (y=364) -> Bar 5 Top (y=364) -->
+      <line x1="712" y1="364" x2="768" y2="364" stroke="var(--surface-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+      <!-- Connector 5: Bar 5 Bottom (y=400) -> Bar 6 Top (y=400) -->
+      <line x1="880" y1="400" x2="948" y2="400" stroke="var(--surface-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+      <!-- ======================================================== -->
+      <!-- BARS & HALO VALUE PILLS                                  -->
+      <!-- ======================================================== -->
+
+      <!-- BAR 1: STARTING BASELINE ANCHOR (240ms) -->
+      <g>
+        <rect x="96" y="280" width="112" height="240" fill="var(--surface-border)" rx="4" />
+        <rect x="112" y="236" width="80" height="28" rx="14" fill="var(--surface)" stroke="var(--surface-border)" stroke-width="1.5" />
+        <text x="152" y="256" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text)">240 ms</text>
+
+        <text x="152" y="552" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">BASELINE V1</text>
+        <text x="152" y="576" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Cold Ingress</text>
+        <text x="152" y="600" text-anchor="middle" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Uncached path</text>
+      </g>
+
+      <!-- BAR 2: STEP 1 (ROUTE PRUNING: -64ms) -->
+      <g>
+        <rect x="264" y="280" width="112" height="64" fill="var(--state-committed, #34d399)" rx="4" />
+        <rect x="280" y="236" width="80" height="28" rx="14" fill="var(--surface)" stroke="var(--state-committed, #34d399)" stroke-width="1.5" />
+        <text x="320" y="256" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">-64 ms</text>
+
+        <text x="320" y="552" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">STEP 01</text>
+        <text x="320" y="576" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Route Pruning</text>
+        <text x="320" y="600" text-anchor="middle" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Bypass proxy hop</text>
+      </g>
+
+      <!-- BAR 3: STEP 2 (ZERO-COPY ARENA: -48ms) -->
+      <g>
+        <rect x="432" y="344" width="112" height="48" fill="var(--state-committed, #34d399)" rx="4" />
+        <rect x="448" y="300" width="80" height="28" rx="14" fill="var(--surface)" stroke="var(--state-committed, #34d399)" stroke-width="1.5" />
+        <text x="488" y="320" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">-48 ms</text>
+
+        <text x="488" y="552" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">STEP 02</text>
+        <text x="488" y="576" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Zero-Copy Slabs</text>
+        <text x="488" y="600" text-anchor="middle" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Eliminate GC churn</text>
+      </g>
+
+      <!-- BAR 4: STEP 3 (TLS 1.3 HANDSHAKE OVERHEAD: +28ms) -->
+      <g>
+        <rect x="600" y="364" width="112" height="28" fill="var(--accent)" rx="4" />
+        <rect x="616" y="320" width="80" height="28" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+        <text x="656" y="340" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">+28 ms</text>
+
+        <text x="656" y="552" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">STEP 03</text>
+        <text x="656" y="576" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">TLS Handshake</text>
+        <text x="656" y="600" text-anchor="middle" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">mTLS cert verify</text>
+      </g>
+
+      <!-- BAR 5: STEP 4 (RING CHANNELS: -36ms) -->
+      <g>
+        <rect x="768" y="364" width="112" height="36" fill="var(--state-committed, #34d399)" rx="4" />
+        <rect x="784" y="320" width="80" height="28" rx="14" fill="var(--surface)" stroke="var(--state-committed, #34d399)" stroke-width="1.5" />
+        <text x="824" y="340" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--state-committed, #34d399)">-36 ms</text>
+
+        <text x="824" y="552" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-muted)">STEP 04</text>
+        <text x="824" y="576" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="600" fill="var(--text)">Ring Channels</text>
+        <text x="824" y="600" text-anchor="middle" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Lock-free queues</text>
+      </g>
+
+      <!-- BAR 6: ENDING TARGET ANCHOR (120ms) -->
+      <g>
+        <rect x="948" y="400" width="136" height="120" fill="var(--accent)" rx="4" />
+        <rect x="966" y="352" width="100" height="32" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+        <text x="1016" y="373" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--accent)">120 ms</text>
+
+        <text x="1016" y="552" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--accent)">NET TARGET</text>
+        <text x="1016" y="576" text-anchor="middle" font-family="var(--font-primary)" font-size="14" font-weight="700" fill="var(--text)">P99 SLA Bound</text>
+        <text x="1016" y="600" text-anchor="middle" font-family="var(--font-primary)" font-size="14" fill="var(--text-muted)">Sub-150ms budget</text>
+      </g>
+
+    </svg>
+  </div>
+</section>
+
+<style>
+  .diagram-spec {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .diagram-frame {
+    width: 100%;
+    max-height: 720px;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md, 8px);
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .diagram-svg {
+    display: block;
+    max-width: 100%;
+    max-height: 720px;
+    width: auto;
+    height: 100%;
+  }
+</style>

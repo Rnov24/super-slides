@@ -1,0 +1,90 @@
+/*
+ * Theme: Sage Calm (Botanical Organic & Low-Glare Executive Precision)
+ * Required Fonts: none (uses native system font stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)
+ *
+ * NOTE: Uses the native system font stack exclusively.
+ * 100% zero-network by construction without external or embedded font files.
+ *
+ * Accent Budget:
+ * - Calming pale sage and soft linen surfaces: 82% to 90%
+ * - Deep botanical sage accent (#3d6b52): 6% to 10%
+ * - Supporting forest pine secondary (#2b5c54): <= 5%
+ * - Deep slate ink typography (#1b2824): High contrast, low ocular fatigue
+ * - Rule: Maximum 2 strong accent focal points per content slide.
+ *
+ * Avoid-List (What this theme must NEVER do):
+ * - Never switch to pitch black #000000 or harsh digital dark backgrounds.
+ * - Never use box-shadows or elevation drop-shadows.
+ * - Never use em-dashes anywhere in comments, text, or tokens.
+ * - Never import external custom font files; strictly adhere to native system stacks.
+ * - Never introduce high-saturation digital neon colors (cyan, magenta, electric yellow).
+ * - Never crowd margins; maintain generous lateral breathing room.
+ */
+
+:root,
+.theme-sage-calm {
+  /* -- Tier 1: Primitives (Raw values, rarely edited) -- */
+  --primitive-sage-50:              #f4f6f2;
+  --primitive-sage-100:             #e8ece5;
+  --primitive-sage-200:             #d4ddd0;
+  --primitive-sage-300:             #b8c7b2;
+  --primitive-sage-400:             #8fa687;
+  --primitive-sage-500:             #67865e;
+  --primitive-sage-700:             #3d6b52;
+  --primitive-sage-800:             #2b4e3b;
+  --primitive-sage-900:             #1b2824;
+  --primitive-white:                #ffffff;
+  --primitive-slate-muted:          #52665e;
+  --primitive-pine-alt:             #2b5c54;
+  --primitive-pine-soft:            rgba(43, 92, 84, 0.12);
+  --primitive-sage-soft:            rgba(61, 107, 82, 0.12);
+  --primitive-green-committed:      #2e7d32;
+  --primitive-red-rejected:         #c62828;
+
+  /* -- Tier 2: Semantic Tokens (Consumed by components) -- */
+  --bg:                             #f4f6f2;
+  --bg-gradient:                    radial-gradient(circle at 50% 20%, #ffffff 0%, #f4f6f2 100%);
+  --surface:                        #ffffff;
+  --surface-subtle:                 #edf1ea;
+  --surface-border:                 rgba(27, 40, 36, 0.12);
+  --surface-border-subtle:          rgba(27, 40, 36, 0.06);
+  --text:                           #1b2824;
+  --text-muted:                     #52665e;
+  --accent:                         #3d6b52;
+  --accent-soft:                    rgba(61, 107, 82, 0.12);
+  --accent-ink:                     var(--primitive-sage-800); /* dark sage, reads on light bg/surface */
+  --accent-on:                      #ffffff;
+  --accent-alt:                     #2b5c54;
+  --accent-alt-soft:                var(--primitive-pine-soft);
+
+  /* Algorithmic and State tokens */
+  --state-idle:                     rgba(27, 40, 36, 0.18);
+  --state-candidate:                var(--accent-alt);
+  --state-active:                   var(--accent);
+  --state-committed:                var(--primitive-green-committed);
+  --state-rejected:                 var(--primitive-red-rejected);
+
+  /* Multi-series chart tokens */
+  --series-1:                       #3d6b52;
+  --series-2:                       #2b5c54;
+  --series-3:                       #9c5a2e;
+
+  /* Typography tokens (System typography stack, zero network requests) */
+  --font-display:                   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-primary:                   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:                      "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-code:                      var(--font-mono);
+
+  /* Spacing and radius primitives */
+  --radius-sm:                      4px;
+  --radius-md:                      8px;
+  --radius-lg:                      12px;
+}
+
+/* -- Tier 3: Component Token Derivations --
+ * Components derive values from semantic tokens:
+ * - Botanical chips / tags: background: var(--accent-soft); color: var(--accent);
+ * - Structural hairlines: border: 1px solid var(--surface-border);
+ * - Highlight numerals: color: var(--accent); font-weight: 700;
+ * - Primary buttons / badges: background: var(--accent); color: var(--accent-on);
+ */

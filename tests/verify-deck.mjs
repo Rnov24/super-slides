@@ -481,7 +481,7 @@ console.log('\n--- Checking Themes & WCAG Contrast (library/themes/*.css) ---');
 const themesDir = join(root, 'library/themes');
 if (existsSync(themesDir)) {
   const themeFiles = readdirSync(themesDir).filter(f => f.endsWith('.css')).sort();
-  check('library/themes/ contains 8 theme presets', themeFiles.length === 8);
+  check('library/themes/ contains 9 theme presets', themeFiles.length === 9);
   for (const t of themeFiles) {
     const content = readFileSync(join(themesDir, t), 'utf8');
     const missing = REQUIRED_TOKENS.filter(tok => !new RegExp(`${tok}\\s*:`).test(content));
@@ -505,6 +505,18 @@ if (existsSync(themesDir)) {
       check(`Theme ${t} documents Required Fonts header`, false);
     }
   }
+
+  // Explicit assertion for sage-calm.css
+  const sagePath = join(themesDir, 'sage-calm.css');
+  check('Theme sage-calm.css exists', existsSync(sagePath));
+  if (existsSync(sagePath)) {
+    const sageContent = readFileSync(sagePath, 'utf8');
+    const hasSageAccentInk = /--accent-ink\s*:\s*var\(--primitive-sage-800\)/i.test(sageContent);
+    check('Theme sage-calm.css defines dark sage --accent-ink (reads on light bg/surface)', hasSageAccentInk);
+    const hasSageAccentOn = /--accent-on\s*:\s*#ffffff/i.test(sageContent);
+    check('Theme sage-calm.css defines white --accent-on (#ffffff)', hasSageAccentOn);
+    check('Theme sage-calm.css documents system font stack', /Required Fonts:\s*none/i.test(sageContent));
+  }
 } else {
   check('library/themes/ exists', false);
 }
@@ -516,6 +528,10 @@ if (existsSync(motionPath)) {
   const content = readFileSync(motionPath, 'utf8');
   const hasPrimitives = [/\.path-draw\b/, /\.bar-grow\b/, /\.node-beacon\b/, /\.focus-dim\b/, /\.stagger-item\b/].every(r => r.test(content));
   check('state-motion.css contains 5 micro-primitives (path-draw, bar-grow, node-beacon, focus-dim, stagger)', hasPrimitives);
+
+  const hasLoopCycle = /\.loop-cycle\b/.test(content);
+  const hasStreamDrift = /\.stream-drift\b/.test(content);
+  check('state-motion.css contains loop-cycle and stream-drift primitives', hasLoopCycle && hasStreamDrift);
 
   const hasStates = [/\.state-idle\b/, /\.state-candidate\b/, /\.state-active\b/, /\.state-committed\b/, /\.state-rejected\b/].every(r => r.test(content));
   check('state-motion.css contains 5 state classes (idle, candidate, active, committed, rejected)', hasStates);
@@ -531,7 +547,7 @@ if (existsSync(patternsDir)) {
   const expectedPatterns = [
     'accent-focal-block.css', 'callout-strip.css', 'code-block.css',
     'data-table.css', 'diff-block.css', 'metric-cards.css',
-    'roadmap-grid.css', 'timeline-rail.css'
+    'roadmap-grid.css', 'timeline-rail.css', 'code-diff.css'
   ];
   for (const p of expectedPatterns) {
     check(`Pattern ${p} exists`, existsSync(join(patternsDir, p)));
@@ -548,7 +564,9 @@ const diagramsDir = join(root, 'library/diagrams');
 const expectedLayouts = [
   'pole-hero.html', 'pole-stat.html', 'open-columns.html', 'numbered-rows.html',
   'split-canvas.html', 'horizontal-track.html', 'full-diagram.html',
-  'bento-grid.html', 'statement-quote.html'
+  'bento-grid.html', 'statement-quote.html',
+  'timeline-roadmap.html', 'visual-compare.html',
+  'comparison-scorecard.html', 'kpi-dashboard.html'
 ];
 for (const l of expectedLayouts) {
   const full = join(layoutsDir, l);
@@ -566,10 +584,43 @@ for (const l of expectedLayouts) {
   check(`Layout ${l} valid (data-layout, balanced tags, SVG >=14px & in viewBox)`, exists && ok, detail);
 }
 
+// Layout-specific assertions
+if (existsSync(join(layoutsDir, 'timeline-roadmap.html'))) {
+  const trContent = readFileSync(join(layoutsDir, 'timeline-roadmap.html'), 'utf8');
+  check('timeline-roadmap.html declares data-layout="timeline-roadmap"', trContent.includes('data-layout="timeline-roadmap"'));
+  check('timeline-roadmap.html contains roadmap-content and horizons-header-row',
+    trContent.includes('roadmap-content') && trContent.includes('horizons-header-row'));
+}
+
+if (existsSync(join(layoutsDir, 'visual-compare.html'))) {
+  const vcContent = readFileSync(join(layoutsDir, 'visual-compare.html'), 'utf8');
+  check('visual-compare.html declares data-layout="visual-compare"', vcContent.includes('data-layout="visual-compare"'));
+  check('visual-compare.html contains compare-grid and frame-locked',
+    vcContent.includes('compare-grid') && vcContent.includes('frame-locked'));
+}
+
+if (existsSync(join(layoutsDir, 'comparison-scorecard.html'))) {
+  const csContent = readFileSync(join(layoutsDir, 'comparison-scorecard.html'), 'utf8');
+  check('comparison-scorecard.html declares data-layout="comparison-scorecard"',
+    csContent.includes('data-layout="comparison-scorecard"'));
+  check('comparison-scorecard.html contains scorecard-table and cell-criteria',
+    csContent.includes('scorecard-table') && csContent.includes('cell-criteria'));
+}
+
+if (existsSync(join(layoutsDir, 'kpi-dashboard.html'))) {
+  const kpiContent = readFileSync(join(layoutsDir, 'kpi-dashboard.html'), 'utf8');
+  check('kpi-dashboard.html declares data-layout="kpi-dashboard"',
+    kpiContent.includes('data-layout="kpi-dashboard"'));
+  check('kpi-dashboard.html contains kpi-grid and spine-committed',
+    kpiContent.includes('kpi-grid') && kpiContent.includes('spine-committed'));
+}
+
 const expectedDiagrams = [
   'node-link-graph.html', 'data-charts.html', 'mechanism-anatomy.html',
   'counter-example.html', 'pipeline-flow.html', 'architecture-stack.html',
-  'matrix-2x2.html', 'sequence-flow.html', 'before-after-delta.html'
+  'matrix-2x2.html', 'sequence-flow.html', 'before-after-delta.html',
+  'causal-loop-diagram.html', 'waterfall-bridge.html',
+  'sankey-flow.html', 'conversion-funnel.html', 'tier-pyramid.html'
 ];
 for (const d of expectedDiagrams) {
   const full = join(diagramsDir, d);
@@ -596,6 +647,57 @@ for (const d of expectedDiagrams) {
     ].filter(Boolean).join('; ');
   }
   check(`Diagram ${d} valid (role/aria-labelledby/title/desc, balanced tags, SVG >=14px & in viewBox)`, exists && ok, detail);
+}
+
+// Diagram-specific assertions
+if (existsSync(join(diagramsDir, 'causal-loop-diagram.html'))) {
+  const cldContent = readFileSync(join(diagramsDir, 'causal-loop-diagram.html'), 'utf8');
+  check('causal-loop-diagram.html declares data-diagram="causal-loop-diagram"',
+    cldContent.includes('data-diagram="causal-loop-diagram"'));
+  check('causal-loop-diagram.html contains 1200x675 viewBox',
+    /viewBox=["']0 0 1200 675["']/.test(cldContent));
+}
+
+if (existsSync(join(diagramsDir, 'waterfall-bridge.html'))) {
+  const wbContent = readFileSync(join(diagramsDir, 'waterfall-bridge.html'), 'utf8');
+  check('waterfall-bridge.html declares data-diagram="waterfall-bridge"',
+    wbContent.includes('data-diagram="waterfall-bridge"'));
+  check('waterfall-bridge.html contains 1200x675 viewBox',
+    /viewBox=["']0 0 1200 675["']/.test(wbContent));
+}
+
+if (existsSync(join(diagramsDir, 'sankey-flow.html'))) {
+  const sfContent = readFileSync(join(diagramsDir, 'sankey-flow.html'), 'utf8');
+  check('sankey-flow.html declares data-diagram="sankey-flow"',
+    sfContent.includes('data-diagram="sankey-flow"'));
+  check('sankey-flow.html contains 1200x675 viewBox',
+    /viewBox=["']0 0 1200 675["']/.test(sfContent));
+}
+
+if (existsSync(join(diagramsDir, 'conversion-funnel.html'))) {
+  const cfContent = readFileSync(join(diagramsDir, 'conversion-funnel.html'), 'utf8');
+  check('conversion-funnel.html declares data-diagram="conversion-funnel"',
+    cfContent.includes('data-diagram="conversion-funnel"'));
+  check('conversion-funnel.html contains 1200x675 viewBox',
+    /viewBox=["']0 0 1200 675["']/.test(cfContent));
+}
+
+if (existsSync(join(diagramsDir, 'tier-pyramid.html'))) {
+  const tpContent = readFileSync(join(diagramsDir, 'tier-pyramid.html'), 'utf8');
+  check('tier-pyramid.html declares data-diagram="tier-pyramid"',
+    tpContent.includes('data-diagram="tier-pyramid"'));
+  check('tier-pyramid.html contains 1200x675 viewBox',
+    /viewBox=["']0 0 1200 675["']/.test(tpContent));
+}
+
+// CSS Patterns Verification: code-diff.css
+check('Pattern code-diff.css exists', existsSync(join(patternsDir, 'code-diff.css')));
+if (existsSync(join(patternsDir, 'code-diff.css'))) {
+  const diffCss = readFileSync(join(patternsDir, 'code-diff.css'), 'utf8');
+  check('Pattern code-diff.css defines .code-diff container', /\.code-diff\b/.test(diffCss));
+  check('Pattern code-diff.css defines diff line additions and deletions',
+    /\.diff-add\b/.test(diffCss) && /\.diff-del\b/.test(diffCss));
+  check('Pattern code-diff.css enforces font floor >= 16px', /font-size:\s*(?:1[6-9]|[2-9][0-9])px/.test(diffCss));
 }
 
 // Quality Checks across library/
