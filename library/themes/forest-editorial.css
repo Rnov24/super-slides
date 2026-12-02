@@ -1,0 +1,77 @@
+/*
+ * Theme: Forest Editorial (Botanical Moss Dark & Warm Terracotta)
+ * Required Fonts: dm-sans.css
+ *
+ * Accent Budget:
+ * - Deep moss canvas and pine surfaces: 80% to 90%
+ * - Warm terracotta amber accent (#d97736): 5% to 10%
+ * - Botanical jade secondary (#6ec4a7): <= 5%
+ * - Rule: Maximum 2 strong accent focal points per content slide.
+ *
+ * Avoid-List (What this theme must NEVER do):
+ * - Never switch to harsh pure black #000000 or bright white canvas modes.
+ * - Never introduce neon lime or electric magenta colors.
+ * - Never add drop shadows or blurred card layers.
+ * - Never pair serif display headers with light-contrast body text (< 4.5:1).
+ */
+
+:root,
+.theme-forest-editorial {
+  /* -- Tier 1: Primitives -- */
+  --primitive-moss-950:     #0e1a15;
+  --primitive-moss-900:     #16261f;
+  --primitive-moss-800:     #263d33;
+  --primitive-moss-700:     #345245;
+  --primitive-sage-400:     #a3b8ae;
+  --primitive-ivory-100:    #f4f1ea;
+  --primitive-amber-500:    #d97736;
+  --primitive-amber-300:    #f39c5e;
+  --primitive-amber-900:    rgba(217, 119, 54, 0.16);
+  --primitive-jade-400:     #6ec4a7;
+  --primitive-jade-900:     rgba(110, 196, 167, 0.14);
+  --primitive-emerald-400:  #4ade80;
+  --primitive-rose-400:     #fb7185;
+
+  /* -- Tier 2: Semantic Tokens -- */
+  --bg:                     var(--primitive-moss-950);
+  --bg-gradient:            radial-gradient(ellipse at 25% 15%, #1c3127 0%, #0e1a15 70%);
+  --surface:                var(--primitive-moss-900);
+  --surface-border:         var(--primitive-moss-800);
+  --surface-border-subtle:  var(--primitive-moss-700);
+  --text:                   var(--primitive-ivory-100);
+  --text-muted:             var(--primitive-sage-400);
+  --accent:                 var(--primitive-amber-500);
+  --accent-soft:            var(--primitive-amber-900);
+  --accent-ink:             var(--primitive-amber-300);
+  --accent-on:              var(--primitive-moss-950);
+  --accent-alt:             var(--primitive-jade-400);
+  --accent-alt-soft:        var(--primitive-jade-900);
+
+  /* Algorithmic, State & Chart Series tokens */
+  --state-idle:             var(--primitive-moss-700);
+  --state-candidate:        var(--primitive-jade-400);
+  --state-active:           var(--primitive-amber-500);
+  --state-committed:        var(--primitive-emerald-400);
+  --state-rejected:         var(--primitive-rose-400);
+  --series-1:               #f39c5e;
+  --series-2:               #6ec4a7;
+  --series-3:               #93c5fd;
+
+  /* Typography tokens */
+  --font-display:           Georgia, "Iowan Old Style", "Times New Roman", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", serif;
+  --font-display-weight:    700;
+  --font-primary:           'DM Sans', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-mono:              "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
+  --font-code:              var(--font-mono);
+
+  /* Spacing and radius primitives */
+  --radius-sm:              4px;
+  --radius-md:              8px;
+  --radius-lg:              12px;
+}
+
+/* -- Tier 3: Component Token Derivations --
+ * - Editorial callouts: border-left: 4px solid var(--accent);
+ * - Hairline dividers: border-color: var(--surface-border);
+ * - Warm serif emphasis: font-family: var(--font-display); color: var(--accent-ink);
+ */

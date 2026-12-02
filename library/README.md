@@ -20,13 +20,15 @@ This library replaces monolithic layout boxes with unboxed spatial layouts (`lib
 | Sequential pipeline, processing lifecycle | `horizontal-track.html` | `pipeline-flow.html` | `micro-connector-flow` |
 | Telemetry curves, quadrant positioning | `full-diagram.html` | `data-charts.html` / `matrix-2x2.html` | `path-draw`, `bar-grow` |
 | Invariant rule with counter-example, principle | `split-canvas.html` | `counter-example.html` | `callout-strip.css`, `.quote-callout` |
-| Phased roadmap, milestone horizon | `open-columns.html` (`.cols-asymmetric` / `.cols-agenda`) | None (1px hairlines) | `roadmap-grid.css` |
+| Phased roadmap, milestone horizon | `open-columns.html` (`.cols-asymmetric` / `.cols-agenda`) | None (1px hairlines) | `roadmap-grid.css`, `timeline-rail.css` |
+| Asymmetric focal capability + 4 supporting modules | `bento-grid.html` | Optional compact SVG | `metric-cards.css`, `micro-stagger-group` |
+| Chapter pivot, thesis quote, invariant pause | `statement-quote.html` | None (pure display + quote) | `.headline-accent em`, `.quote-callout` |
 
 ---
 
 ## 2. Complete Layout and Diagram Catalog
 
-### The 7 Spatial Layouts (`library/layouts/`)
+### The 9 Spatial Layouts (`library/layouts/`)
 1. `pole-hero.html`: Open-field opening and closing pole slide; bold thesis with generous breathing room and bottom spatial anchoring.
 2. `pole-stat.html`: Giant number (220px+) paired with a sharp, unambiguous causal thesis and baseline delta chip.
 3. `open-columns.html`: 2 or 3 open columns separated by 1px vertical hairlines without card boxes; includes `.cols-asymmetric` (`1.15fr 1fr 0.85fr`) and `.cols-agenda` (`1.5fr 1fr 1fr` with spanning lead column).
@@ -34,6 +36,8 @@ This library replaces monolithic layout boxes with unboxed spatial layouts (`lib
 5. `split-canvas.html`: Asymmetrical 42/58 division; supports `.locked-stage` for zero-jump state traces and borderless `.stage-frame` (opt-in `.diagram-frame--bordered`).
 6. `horizontal-track.html`: Linear 3 to 4 stage pipeline sequence joined by horizontal connector arrows.
 7. `full-diagram.html`: Concise header plus 75% screen height dedicated exclusively to an inline SVG stage with borderless `.full-diagram-canvas` (opt-in `.diagram-frame--bordered`).
+8. `bento-grid.html`: Asymmetric 3-column / 2-row bento composition (`1.35fr 1fr 1fr`) with spanning focal anchor tile, 1px hairline tiles, and `.micro-stagger-group` support.
+9. `statement-quote.html`: Editorial pull-quote / chapter divider layout supporting `.headline-accent em`, `.quote-callout`, and optional canvas utilities (`.slide-grid-bg`, `.slide-grain`, `.slide-surface`).
 
 ### The 9 High-Precision SVG Diagram Archetypes (`library/diagrams/`)
 All 9 diagrams use borderless `.diagram-frame` by default (opt-in `.diagram-frame--bordered`) and expose `<title>`, `<desc>`, and `aria-labelledby` for accessibility.
@@ -47,13 +51,15 @@ All 9 diagrams use borderless `.diagram-frame` by default (opt-in `.diagram-fram
 8. `sequence-flow.html`: 4-actor protocol/interaction sequence diagram with lifelines, activation bars, sync/async/return markers, and an `ALT` combined fragment.
 9. `before-after-delta.html`: Synchronized v1 vs Changes Ledger vs v2 structural diff diagram pairing `+`/`-`/`Δ` and solid/dashed encodings.
 
-### The 6 CSS Micro-Patterns (`library/patterns/`)
+### The 8 CSS Micro-Patterns (`library/patterns/`)
 1. `accent-focal-block.css`: Single full-bleed accent-colored block (`var(--accent)` with `var(--accent-on)` text); max 1 per deck.
 2. `data-table.css`: Projector-optimized table with >= 20px font floor, tabular numbers, and total/delta summary rows.
 3. `callout-strip.css`: Strategic conclusion or operational SLA banner strip with a solid accent border, plus `.quote-callout` (`.quote-text`, `.quote-source`) for editorial pull-quotes.
 4. `code-block.css`: Projector-legible >= 18px monospace code and CLI trace block with `.code-line.is-focal` highlighting, plus `.code-block--terminal` (`.term-dots`) chrome.
 5. `diff-block.css`: Monospace unified diff block (`.diff-block`, `.diff-add`, `.diff-del`, `.diff-ctx`) using semantic committed/rejected tokens with `+`/`-` prefixes.
 6. `roadmap-grid.css`: Hairline-divided 3- or 4-column Now/Next/Later roadmap grid (`.roadmap-grid`, `.roadmap-now`, `.roadmap-next`, `.roadmap-later`).
+7. `metric-cards.css`: Projector-legible KPI scorecard strip (`.metric-strip`, `.metric-strip--hairline`, `.metric-tile`, `.metric-value`, `.metric-label`, `.metric-delta` with tabular numbers and `.is-positive`/`.is-negative` states).
+8. `timeline-rail.css`: Vertical or horizontal (`.timeline-rail--horizontal`) milestone spine (`.timeline-rail`, `.timeline-item`, `.timeline-marker`, `.timeline-date`, `.timeline-title`, `.timeline-desc`).
 
 ---
 
@@ -73,6 +79,18 @@ Themes define semantic tokens only. Decks select exactly ONE theme across all sl
 - `apple-clean.css` (Minimalist Swiss Precision):
   - Required Fonts: none (uses native system font stack: -apple-system, SF Pro).
   - Canvas: `#fbfbfd` (clean neutral), graphite ink, signature blue accent (`#0066cc`).
+- `forest-editorial.css` (Botanical Moss Dark & Warm Terracotta):
+  - Required Fonts: `dm-sans.css` (paired with native Georgia/Iowan Old Style serif display).
+  - Canvas: `#0e1a15` (deep moss forest), ivory ink (`#f4f1ea`), warm terracotta amber accent (`#d97736`), jade secondary (`#6ec4a7`).
+- `cobalt-blueprint.css` (Architectural Navy & Drafting Cyan):
+  - Required Fonts: `space-grotesk.css`
+  - Canvas: `#081326` (deep navy blueprint), crisp white ink (`#f8fafc`), electric cyan accent (`#38bdf8`), gold secondary (`#facc15`).
+- `warm-terracotta.css` (Warm Sand Linen & Burnt Sienna):
+  - Required Fonts: `archivo-black.css`, `dm-sans.css`
+  - Canvas: `#f6efe5` (warm sand linen), espresso ink (`#2c1f17`), burnt sienna accent (`#b84722`), patina secondary (`#2c6e63`).
+- `midnight-plum.css` (Deep Charcoal-Plum & Burnished Gold):
+  - Required Fonts: `sora.css`, `dm-sans.css`
+  - Canvas: `#14101a` (deep charcoal-plum), alabaster ink (`#f6f3f8`), gold-amber accent (`#eab308`), coral secondary (`#f08080`).
 
 ---
 

@@ -1,0 +1,211 @@
+<!--
+  Layout: Bento Grid (Asymmetric 3-Column / 2-Row Composition)
+  Slide Job: Present a focal primary thesis or architecture alongside 4 crisp modular supporting modules with clear visual hierarchy.
+  Slots:
+    - {{ kicker }}: Context or scope label
+    - {{ title }}: Concise headline conclusion
+    - {{ focal_tile }}: Left tall anchor tile (spans 2 rows)
+    - {{ secondary_tiles }}: 4 right-side hairline tiles across 2 columns x 2 rows
+  Avoid-List:
+    - Never use box shadows or heavy blurred elevation; separate tiles via 1px hairline borders only.
+    - Never drop body copy or tile descriptions below 18px.
+    - Never fill all 5 tiles with equal visual weight; keep the spanning left tile as the unambiguous anchor.
+-->
+
+<section class="slide" data-layout="bento-grid" tabindex="-1">
+  <div class="bento-stage">
+    <div class="bento-header">
+      <span class="bento-kicker">PLATFORM ARCHITECTURE</span>
+      <h2 class="bento-title">Unified Edge Telemetry Without Coordination Overhead</h2>
+    </div>
+
+    <div class="bento-grid micro-stagger-group">
+      <article class="bento-tile bento-tile--focal stagger-item">
+        <div class="bento-eyebrow">CORE ENGINE</div>
+        <h3 class="bento-focal-heading">Deterministic Zero-Copy Ring Buffer</h3>
+        <p class="bento-body">
+          Ingests 1.4M events per second per node with bounded tail latency and zero garbage-collection pauses across burst windows.
+        </p>
+        <div class="bento-focal-stat">
+          <span class="bento-stat-num">0.4 ms</span>
+          <span class="bento-stat-lbl">P99 INGESTION LATENCY</span>
+        </div>
+      </article>
+
+      <article class="bento-tile stagger-item">
+        <div class="bento-eyebrow">TRANSPORT</div>
+        <h3 class="bento-tile-title">QUIC Multiplexed Streams</h3>
+        <p class="bento-body">Eliminates head-of-line blocking during transient packet loss across WAN links.</p>
+      </article>
+
+      <article class="bento-tile stagger-item">
+        <div class="bento-eyebrow">STORAGE</div>
+        <h3 class="bento-tile-title">WAL Segment Compaction</h3>
+        <p class="bento-body">Append-only segments flush sequentially to NVMe with CRC32C frame verification.</p>
+      </article>
+
+      <article class="bento-tile stagger-item">
+        <div class="bento-eyebrow">FAILOVER</div>
+        <h3 class="bento-tile-title">Autonomous Epoch Quorum</h3>
+        <p class="bento-body">Sub-second leader lease handoff preserves linearizability during rack maintenance.</p>
+      </article>
+
+      <article class="bento-tile stagger-item">
+        <div class="bento-eyebrow">OBSERVABILITY</div>
+        <h3 class="bento-tile-title">Inline Wire Tracing</h3>
+        <p class="bento-body">Captures span histograms directly in frame headers with zero sidecar proxies.</p>
+      </article>
+    </div>
+
+    <div class="deck-footer">
+      <span>PLATFORM ARCHITECTURE</span>
+      <span>04 / 08</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .slide[data-layout="bento-grid"] {
+    padding: 72px 100px 56px 100px;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+  }
+
+  .bento-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+    gap: 28px;
+  }
+
+  .bento-header {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bento-kicker {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 12px;
+  }
+
+  .bento-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: var(--font-display-weight, 400);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .bento-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .bento-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md, 8px);
+    box-sizing: border-box;
+  }
+
+  .bento-tile--focal {
+    grid-row: span 2;
+    padding: 36px;
+    background: var(--surface);
+    border-color: var(--accent);
+    border-left: 4px solid var(--accent);
+  }
+
+  .bento-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  .bento-focal-heading {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: var(--font-display-weight, 400);
+    line-height: 1.15;
+    color: var(--text);
+  }
+
+  .bento-tile-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: var(--font-display-weight, 400);
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .bento-body {
+    font-family: var(--font-primary);
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .bento-tile--focal .bento-body {
+    font-size: 21px;
+    color: var(--text);
+  }
+
+  .bento-focal-stat {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--surface-border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .bento-stat-num {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: var(--font-display-weight, 400);
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .bento-stat-lbl {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .deck-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--surface-border);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+</style>

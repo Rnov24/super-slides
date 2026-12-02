@@ -47,10 +47,11 @@ Note that cross-window presenter synchronization works only over `http://localho
 
 ## Modular Component Library
 
-`library/` provides 4 WCAG-verified themes, 7 unboxed spatial layouts, 9 inline SVG diagram archetypes (including `sequence-flow` and `before-after-delta`), and 6 CSS micro-patterns (`accent-focal-block`, `callout-strip`, `code-block`, `data-table`, `diff-block`, `roadmap-grid`).
+`library/` provides 8 WCAG-verified themes, 9 unboxed spatial layouts (including `bento-grid` and `statement-quote`), 9 inline SVG diagram archetypes (including `sequence-flow` and `before-after-delta`), and 8 CSS micro-patterns (`accent-focal-block`, `callout-strip`, `code-block`, `data-table`, `diff-block`, `metric-cards`, `roadmap-grid`, `timeline-rail`).
 
 ## Reference Example Decks
 
+- `examples/library-showcase.html`: 8-slide `cobalt-blueprint` golden deck composed directly from `library/` layouts, SVG diagrams, CSS micro-patterns, and surface utilities.
 - `examples/technical-architecture.html`: 8-slide dark engineering deck demonstrating crossfade motion, `data-transition="cut"`, `data-prevent-slide-swipe`, inline SVGs, and `#shortcut-hud`.
 - `examples/executive-pitch.html`: 6-slide warm editorial pitch deck demonstrating typographic hierarchy, numeric highlights, and offline font embedding.
 

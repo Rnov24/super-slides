@@ -1,0 +1,76 @@
+/*
+ * Theme: Cobalt Blueprint (Architectural Navy & Drafting Cyan)
+ * Required Fonts: space-grotesk.css
+ *
+ * Accent Budget:
+ * - Deep navy drafting canvas and structural surfaces: 82% to 92%
+ * - Electric cyan accent (#38bdf8): 5% to 10%
+ * - Drafting gold secondary (#facc15): <= 5%
+ * - Rule: Maximum 2 strong accent focal points per content slide.
+ *
+ * Avoid-List (What this theme must NEVER do):
+ * - Never switch to soft pastel or warm beige surfaces.
+ * - Never add drop shadows or blurred glassmorphism panels.
+ * - Never scatter multi-color badges across structural schematics.
+ */
+
+:root,
+.theme-cobalt-blueprint {
+  /* -- Tier 1: Primitives -- */
+  --primitive-navy-950:     #081326;
+  --primitive-navy-900:     #0f1f3d;
+  --primitive-navy-800:     #1e355e;
+  --primitive-navy-700:     #2c497d;
+  --primitive-steel-300:    #9fb3d1;
+  --primitive-white-100:    #f8fafc;
+  --primitive-cyan-400:     #38bdf8;
+  --primitive-cyan-300:     #5cd0ff;
+  --primitive-cyan-900:     rgba(56, 189, 248, 0.14);
+  --primitive-gold-400:     #facc15;
+  --primitive-gold-900:     rgba(250, 204, 21, 0.12);
+  --primitive-emerald-400:  #34d399;
+  --primitive-rose-400:     #fb7185;
+
+  /* -- Tier 2: Semantic Tokens -- */
+  --bg:                     var(--primitive-navy-950);
+  --bg-gradient:            radial-gradient(circle at 80% 20%, #142a52 0%, #081326 70%);
+  --surface:                var(--primitive-navy-900);
+  --surface-border:         var(--primitive-navy-800);
+  --surface-border-subtle:  var(--primitive-navy-700);
+  --text:                   var(--primitive-white-100);
+  --text-muted:             var(--primitive-steel-300);
+  --accent:                 var(--primitive-cyan-400);
+  --accent-soft:            var(--primitive-cyan-900);
+  --accent-ink:             var(--primitive-cyan-300);
+  --accent-on:              var(--primitive-navy-950);
+  --accent-alt:             var(--primitive-gold-400);
+  --accent-alt-soft:        var(--primitive-gold-900);
+
+  /* Algorithmic, State & Chart Series tokens */
+  --state-idle:             var(--primitive-navy-700);
+  --state-candidate:        var(--primitive-gold-400);
+  --state-active:           var(--primitive-cyan-400);
+  --state-committed:        var(--primitive-emerald-400);
+  --state-rejected:         var(--primitive-rose-400);
+  --series-1:               #5cd0ff;
+  --series-2:               #facc15;
+  --series-3:               #34d399;
+
+  /* Typography tokens */
+  --font-display:           'Space Grotesk', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-display-weight:    700;
+  --font-primary:           'Space Grotesk', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-mono:              "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
+  --font-code:              var(--font-mono);
+
+  /* Spacing and radius primitives */
+  --radius-sm:              4px;
+  --radius-md:              8px;
+  --radius-lg:              14px;
+}
+
+/* -- Tier 3: Component Token Derivations --
+ * - Blueprint grid lines: border-color: var(--surface-border);
+ * - Precision cyan signals: color: var(--accent-ink); border-color: var(--accent);
+ * - Terminal / schematic headers: font-family: var(--font-mono);
+ */

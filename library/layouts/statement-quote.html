@@ -1,0 +1,163 @@
+<!--
+  Layout: Statement Quote (Editorial Pull-Quote / Chapter Divider)
+  Slide Job: Pause narrative pacing with a high-contrast thesis quote, chapter pivot, or executive principle.
+  Slots:
+    - {{ kicker }}: Chapter index or thematic tag
+    - {{ quote }}: Primary statement or pull-quote (supports .headline-accent em highlight and .quote-callout)
+    - {{ attribution }}: Speaker, source, or architectural invariant ID
+    - {{ context_note }}: Bottom supporting operational takeaway (>= 18px)
+  Optional Surface Utilities:
+    - Combine .slide with .slide-surface, .slide-grid-bg, or .slide-grain from deck-skeleton.html for subtle canvas texture.
+  Avoid-List:
+    - Never bury the quote inside multi-column bullet grids or dense box prisons.
+    - Never use drop shadows or gradient text clips on the display headline.
+    - Never omit bottom attribution/context anchoring; maintain vertical R-11 span >= 65%.
+-->
+
+<section class="slide slide-grid-bg" data-layout="statement-quote" tabindex="-1">
+  <div class="statement-stage">
+    <div class="statement-top">
+      <span class="statement-kicker">CHAPTER 02 · ARCHITECTURAL INVARIANT</span>
+      <h2 class="statement-headline headline-accent">
+        Reliability is not a <em>post-incident</em> process; it is a property of topology.
+      </h2>
+    </div>
+
+    <div class="statement-bottom">
+      <blockquote class="quote-callout">
+        <p class="quote-text">
+          Every synchronous cross-region lock doubles blast radius while disguising latency debt as safety.
+        </p>
+        <cite class="quote-source">DISTRIBUTED SYSTEMS FIELD MANUAL · PRINCIPLE IV</cite>
+      </blockquote>
+
+      <div class="statement-meta-row">
+        <p class="statement-context">
+          Decoupling control-plane consensus from data-plane replication bounds recovery to milliseconds.
+        </p>
+        <span class="statement-badge">ZERO LOCK CASCADES</span>
+      </div>
+
+      <div class="deck-footer">
+        <span>ARCHITECTURAL PRINCIPLES</span>
+        <span>05 / 08</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .slide[data-layout="statement-quote"] {
+    padding: 72px 100px 56px 100px;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+  }
+
+  .statement-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+  }
+
+  .statement-top {
+    display: flex;
+    flex-direction: column;
+    max-width: 1520px;
+  }
+
+  .statement-kicker {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 28px;
+  }
+
+  .statement-headline {
+    font-family: var(--font-display);
+    font-size: 76px;
+    font-weight: var(--font-display-weight, 400);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .statement-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .statement-bottom .quote-callout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 8px 0 8px 28px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .statement-bottom .quote-text {
+    font-family: var(--font-primary);
+    font-size: 26px;
+    line-height: 1.38;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .statement-bottom .quote-source {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  .statement-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--surface-border);
+  }
+
+  .statement-context {
+    font-family: var(--font-primary);
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .statement-badge {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm, 4px);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    white-space: nowrap;
+  }
+
+  .deck-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--surface-border);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+</style>

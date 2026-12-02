@@ -217,6 +217,38 @@ function resolveThemeColors(css) {
   };
 }
 
+function checkThemeWcagContrast(css) {
+  const getHex = resolveThemeColors(css);
+  const bg = getHex('--bg');
+  const surf = getHex('--surface');
+  const acc = getHex('--accent');
+  const failures = [];
+  if (!bg || !surf || !acc) {
+    failures.push('Missing --bg/--surface/--accent hex');
+    return failures;
+  }
+  for (const tok of ['--text', '--text-muted', '--accent-ink', '--state-committed', '--state-rejected']) {
+    const fg = getHex(tok);
+    if (!fg) { failures.push(`${tok} unresolved`); continue; }
+    const rBg = contrastRatio(fg, bg);
+    const rSurf = contrastRatio(fg, surf);
+    if (rBg < 4.5 || rSurf < 4.5) {
+      failures.push(`${tok} (${rBg.toFixed(2)}:1 bg, ${rSurf.toFixed(2)}:1 surface < 4.5:1)`);
+    }
+  }
+  const accOn = getHex('--accent-on');
+  if (!accOn || contrastRatio(accOn, acc) < 4.5) {
+    failures.push(`--accent-on on --accent (${accOn ? contrastRatio(accOn, acc).toFixed(2) : 'missing'} < 4.5:1)`);
+  }
+  for (const sTok of ['--series-1', '--series-2', '--series-3']) {
+    const sHex = getHex(sTok);
+    if (!sHex || contrastRatio(sHex, bg) < 3.0 || contrastRatio(sHex, surf) < 3.0) {
+      failures.push(`${sTok} < 3.0:1`);
+    }
+  }
+  return failures;
+}
+
 function checkInlineScriptsValid(html, label) {
   const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
   if (scripts.length === 0) {
@@ -261,7 +293,7 @@ function verifySingleDeck(filePath, label, { requireSlides = true, requireTokens
   const badFontBlocks = fontFaceBlocks.filter(
     b => !/src:\s*url\(\s*["']?data:(?:font|application)\/(?:woff2|woff|x-font-woff);base64,/i.test(b)
   );
-  const needsEmbeddedFonts = requireEmbeddedFont || /--font-display\s*:\s*['"]?(?:Archivo Black|Sora)\b/i.test(codeOnly);
+  const needsEmbeddedFonts = requireEmbeddedFont || /--font-(?:display|primary)\s*:\s*['"]?(?:Archivo Black|Sora|Space Grotesk|DM Sans)\b/i.test(codeOnly);
   if (needsEmbeddedFonts) {
     check(`${label} has embedded base64 @font-face`, fontFaceBlocks.length > 0 && badFontBlocks.length === 0);
   } else {
@@ -298,6 +330,9 @@ function verifySingleDeck(filePath, label, { requireSlides = true, requireTokens
   if (requireTokens) {
     const missing = REQUIRED_TOKENS.filter(t => !new RegExp(`${t}\\s*:`).test(content));
     check(`${label} defines full shared token contract`, missing.length === 0, missing.length ? `Missing: ${missing.join(', ')}` : '');
+    const styleCss = [...content.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m => m[1]).join('\n');
+    const wcagFailures = checkThemeWcagContrast(styleCss);
+    check(`${label} passes WCAG 2.1 contrast (>=4.5:1 text/accent-on, >=3:1 series)`, wcagFailures.length === 0, wcagFailures.join('; '));
   }
 
   checkInlineScriptsValid(content, label);
@@ -410,9 +445,12 @@ if (existsSync(skeletonPath)) {
 const tokensPath = join(root, 'templates/tokens.css');
 if (existsSync(tokensPath)) {
   const tokensCss = readFileSync(tokensPath, 'utf8');
-  const canonicalThemes = ['bold-signal', 'editorial-cream', 'ink-paper', 'apple-clean'];
+  const canonicalThemes = [
+    'bold-signal', 'editorial-cream', 'ink-paper', 'apple-clean',
+    'forest-editorial', 'cobalt-blueprint', 'warm-terracotta', 'midnight-plum',
+  ];
   const missingPresets = canonicalThemes.filter(t => !tokensCss.includes(`data-theme="${t}"`));
-  check('templates/tokens.css defines all 4 canonical themes', missingPresets.length === 0, missingPresets.join(', '));
+  check('templates/tokens.css defines all 8 canonical themes', missingPresets.length === 0, missingPresets.join(', '));
   const missingTokensCss = REQUIRED_TOKENS.filter(t => !new RegExp(`${t}\\s*:`).test(tokensCss));
   check('templates/tokens.css defines full shared token contract', missingTokensCss.length === 0, missingTokensCss.join(', '));
   check('templates/tokens.css has zero em-dashes or mojibake', !/\u2014|\ufffd/.test(tokensCss));
@@ -443,40 +481,13 @@ console.log('\n--- Checking Themes & WCAG Contrast (library/themes/*.css) ---');
 const themesDir = join(root, 'library/themes');
 if (existsSync(themesDir)) {
   const themeFiles = readdirSync(themesDir).filter(f => f.endsWith('.css')).sort();
-  check('library/themes/ contains 4 theme presets', themeFiles.length === 4);
+  check('library/themes/ contains 8 theme presets', themeFiles.length === 8);
   for (const t of themeFiles) {
     const content = readFileSync(join(themesDir, t), 'utf8');
     const missing = REQUIRED_TOKENS.filter(tok => !new RegExp(`${tok}\\s*:`).test(content));
     check(`Theme ${t} defines full shared token contract`, missing.length === 0, missing.join(', '));
 
-    const getHex = resolveThemeColors(content);
-    const bg = getHex('--bg');
-    const surf = getHex('--surface');
-    const acc = getHex('--accent');
-    const contrastFailures = [];
-    if (bg && surf && acc) {
-      for (const tok of ['--text', '--text-muted', '--accent-ink', '--state-committed', '--state-rejected']) {
-        const fg = getHex(tok);
-        if (!fg) { contrastFailures.push(`${tok} unresolved`); continue; }
-        const rBg = contrastRatio(fg, bg);
-        const rSurf = contrastRatio(fg, surf);
-        if (rBg < 4.5 || rSurf < 4.5) {
-          contrastFailures.push(`${tok} (${rBg.toFixed(2)}:1 bg, ${rSurf.toFixed(2)}:1 surface < 4.5:1)`);
-        }
-      }
-      const accOn = getHex('--accent-on');
-      if (!accOn || contrastRatio(accOn, acc) < 4.5) {
-        contrastFailures.push(`--accent-on on --accent (${accOn ? contrastRatio(accOn, acc).toFixed(2) : 'missing'} < 4.5:1)`);
-      }
-      for (const sTok of ['--series-1', '--series-2', '--series-3']) {
-        const sHex = getHex(sTok);
-        if (!sHex || contrastRatio(sHex, bg) < 3.0 || contrastRatio(sHex, surf) < 3.0) {
-          contrastFailures.push(`${sTok} < 3.0:1`);
-        }
-      }
-    } else {
-      contrastFailures.push('Missing --bg/--surface/--accent hex');
-    }
+    const contrastFailures = checkThemeWcagContrast(content);
     check(`Theme ${t} passes WCAG 2.1 contrast (>=4.5:1 text/accent-on, >=3:1 series)`, contrastFailures.length === 0, contrastFailures.join('; '));
 
     const headerFontMatch = content.match(/Required Fonts:\s*([^\n\r*]+)/i);
@@ -519,7 +530,8 @@ const patternsDir = join(root, 'library/patterns');
 if (existsSync(patternsDir)) {
   const expectedPatterns = [
     'accent-focal-block.css', 'callout-strip.css', 'code-block.css',
-    'data-table.css', 'diff-block.css', 'roadmap-grid.css'
+    'data-table.css', 'diff-block.css', 'metric-cards.css',
+    'roadmap-grid.css', 'timeline-rail.css'
   ];
   for (const p of expectedPatterns) {
     check(`Pattern ${p} exists`, existsSync(join(patternsDir, p)));
@@ -535,7 +547,8 @@ const diagramsDir = join(root, 'library/diagrams');
 
 const expectedLayouts = [
   'pole-hero.html', 'pole-stat.html', 'open-columns.html', 'numbered-rows.html',
-  'split-canvas.html', 'horizontal-track.html', 'full-diagram.html'
+  'split-canvas.html', 'horizontal-track.html', 'full-diagram.html',
+  'bento-grid.html', 'statement-quote.html'
 ];
 for (const l of expectedLayouts) {
   const full = join(layoutsDir, l);
@@ -662,7 +675,7 @@ console.log('\n--- Checking Examples (examples/*.html) ---');
 const examplesDir = join(root, 'examples');
 if (existsSync(examplesDir)) {
   const exampleFiles = readdirSync(examplesDir).filter(f => f.endsWith('.html')).sort();
-  check('examples/ contains expected example decks (>= 2)', exampleFiles.length >= 2);
+  check('examples/ contains expected example decks (>= 3)', exampleFiles.length >= 3);
   for (const ef of exampleFiles) {
     verifySingleDeck(join(examplesDir, ef), `examples/${ef}`, { requireSlides: true, requireTokens: true, requireEmbeddedFont: true });
   }

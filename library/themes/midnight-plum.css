@@ -1,0 +1,76 @@
+/*
+ * Theme: Midnight Plum (Deep Charcoal-Plum & Burnished Gold)
+ * Required Fonts: sora.css, dm-sans.css
+ *
+ * Accent Budget:
+ * - Deep charcoal-plum canvas and surfaces: 82% to 92%
+ * - Warm gold-amber accent (#eab308): 5% to 10%
+ * - Dusty coral secondary (#f08080): <= 5%
+ * - Rule: Distinct warm editorial palette; strictly zero generic purple-cyan AI glow.
+ *
+ * Avoid-List (What this theme must NEVER do):
+ * - Never pair purple backgrounds with neon cyan gradients or glowing shadows.
+ * - Never use low-contrast violet body text on dark surfaces.
+ * - Never use drop-shadows or gradient-clipped display text.
+ */
+
+:root,
+.theme-midnight-plum {
+  /* -- Tier 1: Primitives -- */
+  --primitive-plum-950:     #14101a;
+  --primitive-plum-900:     #1e1827;
+  --primitive-plum-800:     #322840;
+  --primitive-plum-700:     #453857;
+  --primitive-heather-300:  #b2a6c2;
+  --primitive-alabaster:    #f6f3f8;
+  --primitive-gold-500:     #eab308;
+  --primitive-gold-400:     #facc15;
+  --primitive-gold-900:     rgba(234, 179, 8, 0.14);
+  --primitive-coral-400:    #f08080;
+  --primitive-coral-900:    rgba(240, 128, 128, 0.14);
+  --primitive-emerald-400:  #4ade80;
+  --primitive-rose-400:     #fb7185;
+
+  /* -- Tier 2: Semantic Tokens -- */
+  --bg:                     var(--primitive-plum-950);
+  --bg-gradient:            radial-gradient(circle at 70% 25%, #241c30 0%, #14101a 70%);
+  --surface:                var(--primitive-plum-900);
+  --surface-border:         var(--primitive-plum-800);
+  --surface-border-subtle:  var(--primitive-plum-700);
+  --text:                   var(--primitive-alabaster);
+  --text-muted:             var(--primitive-heather-300);
+  --accent:                 var(--primitive-gold-500);
+  --accent-soft:            var(--primitive-gold-900);
+  --accent-ink:             var(--primitive-gold-400);
+  --accent-on:              var(--primitive-plum-950);
+  --accent-alt:             var(--primitive-coral-400);
+  --accent-alt-soft:        var(--primitive-coral-900);
+
+  /* Algorithmic, State & Chart Series tokens */
+  --state-idle:             var(--primitive-plum-700);
+  --state-candidate:        var(--primitive-coral-400);
+  --state-active:           var(--primitive-gold-500);
+  --state-committed:        var(--primitive-emerald-400);
+  --state-rejected:         var(--primitive-rose-400);
+  --series-1:               #facc15;
+  --series-2:               #f08080;
+  --series-3:               #4ade80;
+
+  /* Typography tokens */
+  --font-display:           'Sora', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-display-weight:    700;
+  --font-primary:           'DM Sans', system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-mono:              "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
+  --font-code:              var(--font-mono);
+
+  /* Spacing and radius primitives */
+  --radius-sm:              4px;
+  --radius-md:              8px;
+  --radius-lg:              14px;
+}
+
+/* -- Tier 3: Component Token Derivations --
+ * - Burnished gold highlights: color: var(--accent-ink); border-color: var(--accent);
+ * - Alabaster legibility: color: var(--text);
+ * - Hairline architecture: border-color: var(--surface-border);
+ */

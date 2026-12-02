@@ -83,7 +83,7 @@ Rather than forcing all topics into an executive sales pitch, the generator clas
   - Architectural Shift -> `layouts/full-diagram.html` + `diagrams/matrix-2x2.html` / `diagrams/before-after-delta.html` or `layouts/split-canvas.html`
   - Component Topology -> `layouts/full-diagram.html` + `diagrams/architecture-stack.html` or `diagrams/mechanism-anatomy.html`
   - Data / State Flow -> `layouts/horizontal-track.html` or `layouts/full-diagram.html` + `diagrams/pipeline-flow.html` / `diagrams/sequence-flow.html`
-  - Verification & Benchmarks -> `layouts/full-diagram.html` + `diagrams/data-charts.html` (`patterns/diff-block.css` for config/code deltas)
+  - Verification & Benchmarks -> `layouts/full-diagram.html` + `diagrams/data-charts.html`, or `layouts/bento-grid.html` + `patterns/metric-cards.css` (`patterns/diff-block.css` for config/code deltas)
 
 ### Arc 3: Concept Explainer
 - **When to Use**: Core computer science concepts, scientific phenomena, cryptographic primitives, and design patterns.
@@ -112,12 +112,25 @@ Rather than forcing all topics into an executive sales pitch, the generator clas
   5. *Proof*: Customer validation, unit economics, and benchmark ROI.
   6. *Call to Action*: Immediate deployment roadmap, pilot scope, or capital ask.
 - **Preferred Component Mappings** (wrap `diagrams/*.html` inside a `layouts/*.html` `<section class="slide">`):
-  - Hook -> `layouts/pole-hero.html`
+  - Hook -> `layouts/pole-hero.html` or `layouts/statement-quote.html`
   - Problem -> `layouts/pole-stat.html` or `layouts/split-canvas.html`
   - Friction -> `layouts/open-columns.html`
-  - Solution -> `layouts/horizontal-track.html` or `patterns/accent-focal-block.css`
-  - Proof -> `layouts/full-diagram.html` + `diagrams/data-charts.html` or `layouts/open-columns.html`
-  - Call to Action -> `layouts/numbered-rows.html` + `patterns/callout-strip.css`
+  - Solution -> `layouts/horizontal-track.html`, `layouts/bento-grid.html`, or `patterns/accent-focal-block.css`
+  - Proof -> `layouts/full-diagram.html` + `diagrams/data-charts.html` or `patterns/metric-cards.css`
+  - Call to Action -> `layouts/numbered-rows.html` + `patterns/callout-strip.css`, `patterns/timeline-rail.css`, or `patterns/roadmap-grid.css`
+
+### Content-to-Layout / Pattern Quick-Reference Table
+
+| Slide Job / Content Pattern | Primary Layout (`library/layouts/`) | Paired Pattern / Diagram |
+| :--- | :--- | :--- |
+| Opening hook, closing thesis | `pole-hero.html` | Pure typography + bottom anchor chips |
+| Dominant headline metric | `pole-stat.html` | 220px+ figure + delta pill |
+| Pull quote, manifesto, chapter shift | `statement-quote.html` | `patterns/callout-strip.css` (`.quote-callout`), `.slide-grid-bg` |
+| Asymmetric KPI summary, 3-5 highlights | `bento-grid.html` | `patterns/metric-cards.css` (`.metric-strip`, `.metric-tile`) |
+| Trade-offs, 2-3 pillars, agenda | `open-columns.html` | `.cols-asymmetric`, `.cols-agenda` |
+| Ordered principles, ranked rules | `numbered-rows.html` | `patterns/diff-block.css` or `patterns/code-block.css` |
+| Phased milestones, rollout schedule | `numbered-rows.html` / `horizontal-track.html` | `patterns/timeline-rail.css`, `patterns/roadmap-grid.css` |
+| State trace, protocol, empirical study | `split-canvas.html` / `full-diagram.html` | `diagrams/node-link-graph.html`, `sequence-flow.html`, `before-after-delta.html` |
 
 ---
 
@@ -127,7 +140,7 @@ Rather than forcing all topics into an executive sales pitch, the generator clas
 - **The 1-Takeaway Rule**: Each slide conveys exactly one unambiguous, declarative conclusion.
 - **Density Mode Routing**:
   - **Speaker-Led (Default)**: Live talks and executive pitches. One focal claim per slide, generous whitespace, and narrative prose `<= 40` words per slide.
-  - **Reading-First (Async RFCs / Reviews)**: Detailed technical specs and handouts. Express denser facts using structured `layouts/numbered-rows.html`, `layouts/open-columns.html`, `patterns/data-table.css`, `patterns/diff-block.css`, or `patterns/roadmap-grid.css` while keeping narrative prose paragraphs `<= 40` words and body text `>= 18px`.
+  - **Reading-First (Async RFCs / Reviews)**: Detailed technical specs and handouts. Express denser facts using structured `layouts/numbered-rows.html`, `layouts/bento-grid.html`, `layouts/open-columns.html`, `patterns/data-table.css`, `patterns/diff-block.css`, `patterns/metric-cards.css`, `patterns/roadmap-grid.css`, or `patterns/timeline-rail.css` while keeping narrative prose paragraphs `<= 40` words and body text `>= 18px`.
 - **CJK / Non-Spaced Text Equivalency**: For Chinese, Japanese, or Korean decks, treat `~120` CJK characters as equivalent to `40` space-separated words under `R-15`.
 
 ---

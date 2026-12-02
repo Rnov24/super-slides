@@ -72,7 +72,8 @@ A monotonous presentation where every slide has identical visual density leads t
    - Quiet, high-impact slides featuring a single bold thesis (`layouts/pole-hero.html`) or giant open numbers 220px+ (`layouts/pole-stat.html`).
    - Spatial Anchoring for R-11: Pole slides satisfy R-11 (vertical span >= 65%) by using `padding: 72px 100px 56px` and `justify-content: space-between` to pin the top header near y=72px and bottom context/proof chips near y=800-880px, leaving the center open and uncluttered.
 2. **Analytical Slides**:
-   - Dense, structured slides presenting diagrams, matrices, comparison tables, or algorithmic traces (`layouts/split-canvas.html`, `layouts/open-columns.html`, `layouts/full-diagram.html`).
+   - Dense, structured slides presenting diagrams, KPI scorecards, timelines, comparison tables, or algorithmic traces (`layouts/split-canvas.html`, `layouts/bento-grid.html`, `layouts/open-columns.html`, `layouts/full-diagram.html`, paired with `patterns/metric-cards.css` or `patterns/timeline-rail.css`).
+   - Chapter shifts and manifesto pull quotes can break long analytical runs via `layouts/statement-quote.html` + `.quote-callout`.
 3. **Pacing Cadence**:
    - Avoid placing more than two analytical slides in succession without a pole or release slide to reset cognitive load.
 
@@ -90,18 +91,22 @@ Rules:
 
 ---
 
-## 2. The Four Theme Presets
+## 2. The Eight Theme Presets
 
 Every theme defines the full semantic token contract (`--bg`, `--bg-gradient`, `--surface`, `--surface-border`, `--surface-border-subtle`, `--text`, `--text-muted`, `--accent`, `--accent-ink`, `--accent-on`, `--accent-soft`, `--accent-alt`, `--accent-alt-soft`, `--state-*`, `--series-1`, `--series-2`, `--series-3`, `--font-display`, `--font-primary`, `--font-mono`, `--font-code`, `--radius-*`). Copy the full `:root` block from `library/themes/<theme>.css`.
 
 ### Theme Selection Matrix
 
-| Preset | Formality / Scheme | Best For | Avoid For | Chart Series (`--series-1..3`) |
-| :--- | :--- | :--- | :--- | :--- |
-| `bold-signal` | Medium / Dark | Architecture deep-dives, developer tools, system benchmarks | Bright-room academic handouts | `#ff7a4d`, `#60a5fa`, `#34d399` |
-| `editorial-cream` | High / Light | Executive pitches, strategic reviews, board decks | Terminal/CLI dark demos | `#9a3412`, `#1e40af`, `#15803d` |
-| `ink-paper` | High / Light | Research papers, algorithm proofs, policy memos | High-energy consumer launches | `#18181b`, `#1d4ed8`, `#0f766e` |
-| `apple-clean` | High / Light | Product updates, Swiss-minimal technical reviews | Retro/cyber aesthetic talks | `#0066cc`, `#5856d6`, `#1b7f37` |
+| Preset | Formality / Scheme | Best For | Avoid For | Required Fonts | Chart Series (`--series-1..3`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `bold-signal` | Medium / Dark | Architecture deep-dives, developer tools, system benchmarks | Bright-room academic handouts | `archivo-black.css`, `space-grotesk.css` | `#ff7a4d`, `#60a5fa`, `#34d399` |
+| `editorial-cream` | High / Light | Executive pitches, strategic reviews, board decks | Terminal/CLI dark demos | `sora.css`, `dm-sans.css` | `#9a3412`, `#1e40af`, `#15803d` |
+| `ink-paper` | High / Light | Research papers, algorithm proofs, policy memos | High-energy consumer launches | System serif stack | `#18181b`, `#1d4ed8`, `#0f766e` |
+| `apple-clean` | High / Light | Product updates, Swiss-minimal technical reviews | Retro/cyber aesthetic talks | System sans stack | `#0066cc`, `#5856d6`, `#1b7f37` |
+| `forest-editorial` | High / Dark | Sustainability reports, deep-tech strategy, research talks | Bright white paper handouts | `dm-sans.css` (+ Georgia serif) | `#f39c5e`, `#6ec4a7`, `#93c5fd` |
+| `cobalt-blueprint` | Medium / Dark | Systems schematics, API/protocol specs, technical showcases | Warm literary storytelling | `space-grotesk.css` | `#5cd0ff`, `#facc15`, `#34d399` |
+| `warm-terracotta` | Medium / Light | Design systems, product craft, founder narratives | Cold sterile compliance audits | `archivo-black.css`, `dm-sans.css` | `#9c3716`, `#2c6e63`, `#7c4d2b` |
+| `midnight-plum` | High / Dark | AI/ML architecture, evening keynotes, fintech strategy | Print-heavy white spreadsheets | `sora.css`, `dm-sans.css` | `#facc15`, `#f08080`, `#4ade80` |
 
 *(In Interactive Co-Design Mode Gate 2, if the user is undecided on style, generate 2-3 minimal single-slide HTML previews using `templates/deck-skeleton.html` + different `library/themes/*.css` presets for visual comparison, then delete the preview files before final delivery.)*
 
@@ -159,6 +164,34 @@ Every theme defines the full semantic token contract (`--bg`, `--bg-gradient`, `
   - `--accent-ink`: `#004c99` (7.73:1+)
   - `--accent-on`: `#ffffff` (5.57:1 on `--accent`)
   - `--state-committed`: `#1b7f37` (5.08:1), `--state-rejected`: `#d70015` (5.38:1)
+
+### Preset 5: Forest Editorial (Botanical Dark Serif & Amber)
+- **Mood**: Grounded, authoritative dark editorial with warm copper highlights.
+- **Fonts**: Georgia/serif display + `dm-sans.css` (400)
+- **Key Tokens** (`library/themes/forest-editorial.css`):
+  - `--bg`: `#0e1a15`, `--surface`: `#16261f`, `--surface-border`: `#263d33`, `--text`: `#f4f1ea`, `--text-muted`: `#a3b8ae`
+  - `--accent`: `#d97736`, `--accent-ink`: `#f39c5e`, `--accent-on`: `#0e1a15`, `--accent-alt`: `#6ec4a7`
+
+### Preset 6: Cobalt Blueprint (Architectural Navy & Cyan)
+- **Mood**: Crisp engineering precision and high-contrast schematic clarity.
+- **Fonts**: `space-grotesk.css` (400-700)
+- **Key Tokens** (`library/themes/cobalt-blueprint.css`):
+  - `--bg`: `#081326`, `--surface`: `#0f1f3d`, `--surface-border`: `#1e355e`, `--text`: `#f8fafc`, `--text-muted`: `#9fb3d1`
+  - `--accent`: `#38bdf8`, `--accent-ink`: `#5cd0ff`, `--accent-on`: `#081326`, `--accent-alt`: `#facc15`
+
+### Preset 7: Warm Terracotta (Linen Light & Burnt Sienna)
+- **Mood**: Tactile warm paper craft paired with bold geometric display type.
+- **Fonts**: `archivo-black.css` (400), `dm-sans.css` (400)
+- **Key Tokens** (`library/themes/warm-terracotta.css`):
+  - `--bg`: `#f6efe5`, `--surface`: `#fdfaf5`, `--surface-border`: `#e2d5c3`, `--text`: `#2c1f17`, `--text-muted`: `#695548`
+  - `--accent`: `#b84722`, `--accent-ink`: `#9c3716`, `--accent-on`: `#fdfaf5`, `--accent-alt`: `#2c6e63`
+
+### Preset 8: Midnight Plum (Deep Aubergine & Warm Gold)
+- **Mood**: High-contrast dark keynote palette without generic neon-purple glow.
+- **Fonts**: `sora.css` (700), `dm-sans.css` (400)
+- **Key Tokens** (`library/themes/midnight-plum.css`):
+  - `--bg`: `#14101a`, `--surface`: `#1e1827`, `--surface-border`: `#322840`, `--text`: `#f6f3f8`, `--text-muted`: `#b2a6c2`
+  - `--accent`: `#eab308`, `--accent-ink`: `#facc15`, `--accent-on`: `#14101a`, `--accent-alt`: `#f08080`
 
 ---
 
